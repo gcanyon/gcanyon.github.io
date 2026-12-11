@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="foldline-build" content="17">
+<title>Foldline</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2eb;--card:#fffdf8;--ink:#202925;--muted:#5b655e;--line:#dcded2;--green:#294e3c;--tint:#e6ede2;--accent:#bd4c2e;--shadow:0 15px 50px #20292514;font:15px/1.45 system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}[hidden]{display:none!important}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:var(--card);border-radius:9px;font-weight:650;padding:.55rem .8rem;min-height:38px}button:hover:not(:disabled){border-color:var(--green);background:var(--tint)}button:disabled{opacity:.45;cursor:default}button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button.primary:hover,button[aria-pressed=true]:hover{background:#375d4b;color:white}button.quiet{border-color:transparent;background:transparent}button.danger{color:#a22f29}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #579378;outline-offset:2px}input,textarea,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;max-width:100%}textarea{resize:vertical}h1,h2,h3,p{margin:0}small,.muted{color:var(--muted)}.mono{font-family:ui-monospace,Menlo,monospace}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:12px}.spacer{flex:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px max(18px,calc((100% - 1120px)/2));background:var(--card)}.wordmark{display:flex;align-items:center;gap:9px;font:700 29px/1 Georgia,serif;letter-spacing:-.05em;color:var(--green);white-space:nowrap}.mark{display:block;width:29px;height:29px;flex:none}nav{display:flex;gap:4px}nav button{padding:6px 13px}#main{max-width:1120px;margin:auto;padding:24px 18px 28px}.intro{padding:14px 0 23px;display:grid;gap:8px}.intro h1{font:700 clamp(32px,6vw,54px)/1.02 Georgia,serif;letter-spacing:-.04em}.intro p{max-width:560px;color:var(--muted)}.search{min-width:min(100%,250px)}.groups{margin-top:16px;display:grid;gap:13px}.thumb{width:62px;height:40px;flex:none;border-radius:6px;background:var(--tint)}.empty{padding:12px;color:var(--muted)}.solved{color:#20563b;font-weight:750}.edit-actions{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.workspace{display:grid;gap:12px}.workspace h1{font:700 clamp(24px,4vw,38px)/1.03 Georgia,serif;overflow-wrap:anywhere;letter-spacing:-.03em}.targets{display:grid;grid-template-columns:1fr 1fr;gap:9px}.target{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px}.target canvas{width:100%;height:70px;min-width:0}.target span{font-size:.78rem;font-weight:740;color:var(--muted)}.timeline{display:grid;gap:7px;background:var(--card);border:1px solid var(--line);padding:8px;border-radius:12px}.sequence{display:flex;overflow-x:auto;gap:3px;align-items:center;min-height:34px;scrollbar-width:thin;padding:2px}.sequence button{font-family:ui-monospace,monospace;min-height:30px;padding:2px 7px;white-space:nowrap}.sequence .future{color:#6f746e;background:#efefea}.sequence .position{border-color:#3a7154;box-shadow:inset 0 -3px #3a7154}.sequence .blocked{border-color:#c75238}.timeline .row button,.controls button{font-size:.85rem;padding:5px 9px}.board{position:relative;overflow:hidden;border:1px solid #becbbe;border-radius:14px;background:#e9eee4;box-shadow:inset 0 0 45px #3d59490b}.board canvas{display:block;width:100%;height:clamp(270px,47dvh,640px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}.board canvas:active{cursor:grabbing}.board-label{pointer-events:none;position:absolute;bottom:9px;left:10px;padding:4px 8px;background:#fffdf0e8;border-radius:6px;font-size:.75rem;font-weight:650}.controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.message{min-height:1.4em;font-size:.9rem;font-weight:650;color:var(--green)}.message.error,.error{color:#9b341d}.notice{background:#fef0d4;border-bottom:1px solid #e1c997;padding:8px 20px}.editor-panels{display:grid;gap:12px}.panel{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.editor .board canvas{height:145px}.goal-edit canvas{height:150px;cursor:crosshair;touch-action:manipulation}.palette{display:flex;gap:5px;flex-wrap:wrap}.palette button{width:38px;padding:0;border:2px solid white;box-shadow:0 0 0 1px #aab2a9;text-shadow:0 1px 2px #ffffffbf;color:#16201a}.palette button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}.shape-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr));grid-auto-rows:max-content;align-content:start;gap:7px;max-height:52vh;overflow:auto;padding:4px}.shape-grid button{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px auto;align-content:start;min-width:0;width:100%;overflow:hidden;padding:4px;font-size:.79rem}.shape-preview{position:relative;overflow:hidden;min-width:0}.shape-preview canvas{position:absolute;inset:0;display:block;width:100%;height:100%}.shape-name{overflow-wrap:anywhere}.shape-grid .selected{border-color:var(--green);background:var(--tint)}dialog{width:min(710px,calc(100% - 26px));max-height:calc(100dvh - 26px);overflow:auto;border:1px solid var(--line);border-radius:17px;padding:17px;background:var(--card);color:var(--ink);box-shadow:var(--shadow)}dialog::backdrop{background:#172b24a0}dialog h2{font:700 26px Georgia,serif}dialog .actions{justify-content:flex-end;margin-top:10px}dialog label{display:grid;gap:4px}dialog .check{display:flex;align-items:center;gap:8px}dialog textarea{width:100%;min-height:75px}.help p{margin:8px 0}.warning{color:#9b341d}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:570px){header{padding:8px 10px;gap:4px}.wordmark{font-size:24px;gap:5px}.mark{width:23px;height:23px}nav button{font-size:.85rem;padding:4px 8px;min-height:34px}#help{padding:4px 8px;min-height:34px}#main{padding:14px 9px 20px}.workspace{gap:8px}.target{padding:3px 7px;grid-template-columns:1fr;text-align:center;gap:0}.target canvas{height:57px}.target span{line-height:1.1}.timeline .row{gap:4px}.controls button{min-height:38px}.goal-edit canvas{height:120px}}
+/* The puzzle library follows Lightyard's expandable group / puzzle / attempt tree. */
+.tree-set{border:1px solid #cbd2c5;border-radius:13px;background:#f6f7f0}
+.tree-row{display:flex;align-items:center;gap:5px;padding:4px 7px;min-width:0}
+.tree-row>button{min-height:35px}
+.tree-row>.tree-primary{flex:1;display:flex;align-items:center;text-align:left;gap:10px;min-width:0;padding:8px;border-color:transparent;background:transparent}
+.tree-primary:hover:not(:disabled){background:#e5ece0}
+.tree-group-row{background:#ecf1e7;border-radius:12px}
+.tree-primary .tree-copy{display:grid;gap:1px;flex:1;min-width:0;overflow-wrap:anywhere}
+.tree-name{display:block;font-weight:750}
+.tree-name-line{display:flex;align-items:center;gap:7px;min-width:0}
+.tree-meta{font-size:.77rem;font-weight:500;color:var(--muted)}
+.tree-stars{display:flex;align-items:center;gap:2px;flex-wrap:wrap;font-size:.96rem;line-height:1.25;color:#737d73}
+.tree-star{color:#737d73}.tree-star.done{color:#996022}
+.tree-chevron{display:grid;place-items:center;flex:none;width:20px;color:#46644e;font-size:1.1rem;line-height:1}
+.tree-chevron::before{content:'›';transition:transform .14s}.tree-primary[aria-expanded=true] .tree-chevron::before{transform:rotate(90deg)}
+.tree-body{display:grid;gap:6px;padding:6px 9px 10px 23px;border-top:1px solid #d2d9cc}
+.tree-puzzle{border:1px solid #d8dfd1;border-left:3px solid #adc4ad;border-radius:9px;background:var(--card)}
+.tree-puzzle .thumb{width:66px;height:48px;border:1px solid #d8dfd1}
+.tree-branch{display:grid;padding:4px 10px 5px 55px;border-top:1px solid #dce4d7;background:#f3f6ef;border-radius:0 0 8px 8px}
+.tree-branch .tree-row+.tree-row{border-top:1px solid #dce4d7}
+.tree-branch .thumb{width:56px;height:38px}
+.tree-new .tree-name{color:var(--green)}.tree-menu{padding:2px 8px;flex:none}
+.tree-drag{touch-action:none;cursor:grab;background:transparent;border-color:transparent;color:#5b655e;font-size:1.15rem;padding:2px 6px}
+.tree-insert-line{position:fixed;z-index:18;height:3px;background:#36704d;border-radius:2px;transform:translateY(-50%);pointer-events:none}
+.tree-source{opacity:.6}
+.reverse-inset{position:absolute;top:0;right:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fcfdf5f5;border-left:1px solid #8ea692;border-bottom:1px solid #8ea692;border-radius:0 13px 0 9px;overflow:hidden;pointer-events:none;box-shadow:-2px 3px 8px #3043391a}
+.reverse-label{font-size:clamp(.62rem,1.65vw,.76rem);font-weight:700;line-height:1.15;color:#425b48;white-space:nowrap;padding:4px 7px 0;text-align:right}
+.board .reverse-inset canvas{min-width:0;min-height:0;height:100%;width:100%}
+.reverse-resize{position:absolute;bottom:1px;left:1px;min-width:25px;min-height:25px;padding:0 3px;border-color:#a4baaa;background:#f4f7ed;cursor:nesw-resize;pointer-events:auto;touch-action:none;color:var(--green);font-weight:800}
+.goal-edit .target{grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;text-align:left;padding:8px}
+.goal-sequence{width:100%;letter-spacing:.085em}
+.goal-sequence[aria-invalid=true]{border-color:var(--accent)}
+.goal-entry-error{font-size:.76rem;overflow-wrap:anywhere}
+.solve-targets .target{position:relative;padding-inline-end:44px}
+.goal-align{position:absolute;top:5px;right:5px;width:32px;min-height:32px;padding:0;font-size:1.25rem;line-height:1}
+@media(max-width:570px){
+  .solve-targets .target{padding-inline:7px}
+  .solve-targets .target>span{display:grid;place-items:center;min-height:28px;padding-inline:31px}
+  .goal-align{top:3px;min-height:28px}
+}
+.puzzle-description{font-size:.84rem}.near-miss{color:#80551e;font-weight:700;text-decoration:underline dotted;text-underline-offset:.18em;cursor:help}
+button.wordmark{border:0;background:transparent;padding:2px 0}
+button.wordmark:hover{background:transparent;color:#3f704f}
+#dialog:has(.about-content){width:min(500px,calc(100% - 26px));text-align:center}
+#dialog:has(.about-content)>h2{font-size:clamp(36px,9vw,54px);letter-spacing:-.05em;color:var(--green)}
+#dialog:has(.about-content) .actions{justify-content:center;margin-top:18px}
+.about-content{justify-items:center;gap:8px}
+.about-mark{display:block;width:min(100%,340px);height:146px}
+.about-credit{font-weight:700}.about-version{font-size:.85rem;color:var(--muted)}
+#dialog[open]:has(.help-grid){display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#dialog:has(.help-grid)>.stack{overflow:auto;padding-inline:3px}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.help-card{display:grid;align-content:start;gap:6px;min-width:0;padding:10px;background:#f6f8f1;border:1px solid #dee5d9;border-radius:9px}
+.help-card h3{font-size:.92rem;color:var(--green)}
+.help-card p{margin:0;font-size:.85rem}
+.help-card canvas{display:block;width:100%;height:92px;background:#e9eee4;border-radius:6px}
+.help-card button{min-height:30px;font-size:.79rem;padding:3px 8px}
+@media(max-width:510px){.help-grid{grid-template-columns:1fr}}
+.tooltip{position:fixed;z-index:20;max-width:240px;padding:5px 8px;border-radius:6px;background:#243b30;color:#fffdf4;font-size:.76rem;pointer-events:none}
+.victory{position:relative;overflow:hidden;justify-items:center;text-align:center;padding:12px 0 4px}
+.victory-art{position:absolute;inset:0;pointer-events:none}
+.victory-art i{position:absolute;left:50%;top:50%;width:7px;height:10px;background:var(--paint);opacity:0;animation:paper-confetti 900ms ease-out forwards}
+@keyframes paper-confetti{0%{transform:rotate(var(--angle)) translateX(0);opacity:.95}100%{transform:rotate(var(--angle)) translateX(var(--distance)) rotate(165deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.victory-art,.tree-chevron::before{animation:none;transition:none}.victory-art{display:none}}
+@media(max-width:570px){.tree-body{padding-left:9px}.tree-branch{padding-left:16px}.tree-row{gap:2px;padding-inline:4px}.tree-row>.tree-primary{gap:6px;padding:6px}.tree-puzzle .thumb{width:52px;height:38px}.tree-branch .thumb{width:44px;height:32px}}
+</style>
+</head>
+<body>
+<header><button type="button" class="wordmark" id="about" aria-label="About Foldline" title="About Foldline"><canvas class="mark" id="foldlineMark" width="96" height="96" aria-hidden="true"></canvas>Foldline</button><nav aria-label="Main"><button id="solveNav" title="Browse puzzle groups and solution attempts">Solve</button><button id="createNav" title="Create and edit puzzles and groups">Create</button></nav><button id="help" class="quiet" aria-label="Help" title="Read the folding and camera controls">Help</button></header>
+<div id="notice" class="notice row" role="status" hidden=""></div>
+<main id="main"></main>
+<dialog id="dialog"></dialog>
+<input id="fileInput" type="file" accept="application/json,.json" hidden="">
+<!--CATALOG_START--><script type="application/json" id="embedded">{"key":"f293d6fd-0fb4-487a-9509-1e930cbc14c3","catalog":{"groups":[{"id":"first-folds","name":"First Folds"},{"id":"d911d11c-bfaa-49ee-a6b1-bf31ab614e94","name":"Aardvark"},{"id":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"4-Triangle Goals"},{"id":"a94e153a-a828-4189-8755-d192a3b282af","name":"5-Triangle Goals"},{"id":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"6-Triangle Goals"},{"id":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"7-Triangle Goals"},{"id":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"8-Triangle Goals"}],"puzzles":[{"id":"overlap","groupId":"first-folds","name":"First fold","description":"Drag across the crease to bring one triangle over the other. Use Flip to check the other side.","strip":"RB","goal":[{"v":[[1,1],[0,1],[1,0]],"front":"R","back":"B"}]},{"id":"two-tone","groupId":"first-folds","name":"Two-tone packet","description":"The colors on the underside matter.","strip":"BBRY","goal":[{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"R","back":"Y"}]},{"id":"hex","groupId":"first-folds","name":"Blue hexagon","description":"Make a six-triangle hexagon.","strip":"BBBBBBBB","goal":[{"v":[[2,1],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[2,0],[2,1],[3,0]],"front":"B","back":"B"},{"v":[[3,0],[3,1],[2,1]],"front":"B","back":"B"},{"v":[[2,2],[1,2],[2,1]],"front":"B","back":"B"},{"v":[[1,2],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[3,1],[2,1],[2,2]],"front":"B","back":"B"}]},{"id":"braid","groupId":"first-folds","name":"Across the stack","description":"Fold the long strip into a compact two-sided shape.","strip":"RGRYYCCBRG","goal":[{"v":[[2,1],[1,1],[2,0]],"front":"R","back":"Y"},{"v":[[2,0],[2,1],[3,0]],"front":"Y","back":"Y"},{"v":[[3,0],[3,1],[2,1]],"front":"C","back":"C"},{"v":[[2,2],[1,2],[2,1]],"front":"G","back":"R"},{"v":[[1,2],[2,1],[1,1]],"front":"G","back":"G"},{"v":[[3,1],[2,1],[2,2]],"front":"B","back":"B"}]},{"id":"half-hex","groupId":"first-folds","name":"Half a hexagon","description":"Build a hexagon, then fold across one of the straight creases to fold the stack in half.","strip":"BBBBBBBBBB","goal":[{"v":[[2,0],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[2,1],[3,0],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[1,2],[2,1]],"front":"B","back":"B"}]},{"id":"04d703a8-f01d-44ee-8958-0ee5dd5eb67d","groupId":"d911d11c-bfaa-49ee-a6b1-bf31ab614e94","name":"Untitled puzzle","description":"","strip":"GGBBYYMMCCRRRRRRRRRRRRRRRR","goal":[{"v":[[1,0],[0,1],[0,0]],"front":"R","back":"R"},{"v":[[0,0],[1,0],[1,-1]],"front":"R","back":"R"},{"v":[[0,1],[1,1],[1,0]],"front":"R","back":"R"},{"v":[[1,0],[1,-1],[2,-1]],"front":"R","back":"R"},{"v":[[1,1],[1,0],[2,0]],"front":"R","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"R","back":"R"}]},{"id":"cf9a4a76-da9f-42be-b708-76699130f7a1","groupId":"d911d11c-bfaa-49ee-a6b1-bf31ab614e94","name":"Untitled puzzle","description":"","strip":"GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBG","goal":[{"v":[[1,0],[0,1],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,0],[1,-1]],"front":"B","back":"B"},{"v":[[1,1],[0,2],[0,1]],"front":"B","back":"B"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"B"},{"v":[[0,2],[1,2],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"B"},{"v":[[2,0],[1,1],[1,0]],"front":"B","back":"B"},{"v":[[2,-1],[1,0],[2,0]],"front":"B","back":"B"},{"v":[[1,2],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-4-1-red-ribbon","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Red Ribbon","description":"","strip":"RBRRB","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-4-2-sunset-chevron","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Sunset Chevron","description":"","strip":"RRYYRY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"R"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"}]},{"id":"goal-pack-4-3-confetti-triangle","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Confetti Triangle","description":"","strip":"MCCYMMYC","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"C"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"M","back":"C"},{"v":[[1,0],[2,-1],[2,0]],"front":"C","back":"C"}]},{"id":"goal-pack-4-4-turn-signal","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Turn Signal","description":"","strip":"RYBGGRYB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"B"}]},{"id":"goal-pack-4-5-harlequin","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Harlequin","description":"","strip":"RRGBYGRBY","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[0,2]],"front":"B","back":"Y"},{"v":[[1,0],[1,1],[0,1]],"front":"R","back":"G"}]},{"id":"goal-pack-5-1-lakeside","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Lakeside","description":"","strip":"BYBBYY","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"B"},{"v":[[1,0],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-5-2-little-house","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Little House","description":"","strip":"BYRBRYBY","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-5-3-market-arch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Market Arch","description":"","strip":"RRGGBRYB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"R"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"Y"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"}]},{"id":"goal-pack-5-4-prism-hook","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Prism Hook","description":"","strip":"RGCYBGRYBC","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"R"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"C","back":"B"}]},{"id":"goal-pack-5-5-midnight-arch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Midnight Arch","description":"","strip":"BMBCBYMBCY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"M","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"C"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"M","back":"B"}]},{"id":"goal-pack-6-1-yellow-slipper","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Yellow Slipper","description":"","strip":"GGGYYYG","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"G","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-6-2-patchwork-hexagon","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Patchwork Hexagon","description":"","strip":"RRGBRGBG","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"R"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"B"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"G","back":"G"}]},{"id":"goal-pack-6-3-garden-sphinx","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Garden Sphinx","description":"","strip":"BGRGGYBBYR","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"B","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,-1],[3,0]],"front":"R","back":"R"}]},{"id":"goal-pack-6-4-paper-crown","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Paper Crown","description":"","strip":"RYBBGYRGRBY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"R"},{"v":[[1,1],[2,0],[1,0]],"front":"B","back":"G"},{"v":[[2,0],[1,0],[2,-1]],"front":"G","back":"R"},{"v":[[2,1],[1,1],[2,0]],"front":"B","back":"Y"},{"v":[[3,0],[2,0],[2,1]],"front":"R","back":"R"}]},{"id":"goal-pack-6-5-kaleidoscope-snake","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Kaleidoscope Snake","description":"","strip":"GYCMYCGBYYC","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"C","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"C"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"M"},{"v":[[2,-2],[1,-2],[1,-1]],"front":"Y","back":"C"}]},{"id":"goal-pack-2-4-ink-stamp","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Ink Stamp","description":"7 starting triangles · Parallelogram.","strip":"WWKWKKK","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"K","back":"W"},{"v":[[2,-1],[1,-1],[1,0]],"front":"W","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"K"},{"v":[[2,-1],[2,0],[3,-1]],"front":"K","back":"K"}]},{"id":"goal-pack-2-4-signal-flag","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Signal Flag","description":"7 starting triangles · Large Triangle.","strip":"RRRYYYY","goal":[{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"R"},{"v":[[2,0],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-4-jade-pennant","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Jade Pennant","description":"8 starting triangles · Chevron.","strip":"GGCCCWWW","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"C","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"W","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"W","back":"C"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"G"}]},{"id":"goal-pack-2-4-citrus-peel","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Citrus Peel","description":"8 starting triangles · Large Triangle.","strip":"WYWGGWGY","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"W","back":"Y"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"G"},{"v":[[0,2],[1,1],[0,1]],"front":"W","back":"W"}]},{"id":"goal-pack-2-4-blue-ember","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Blue Ember","description":"9 starting triangles · Chevron.","strip":"YRYBBBBYR","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"Y"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-4-rosette","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Rosette","description":"9 starting triangles · Parallelogram.","strip":"WMRMWRWRR","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"W","back":"R"},{"v":[[2,1],[2,0],[1,1]],"front":"R","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"M","back":"W"},{"v":[[1,0],[0,1],[1,1]],"front":"R","back":"M"}]},{"id":"goal-pack-2-4-lagoon-flag","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Lagoon Flag","description":"10 starting triangles · Parallelogram.","strip":"WGBWGGBGBC","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"W"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"B"},{"v":[[2,0],[2,-1],[3,-1]],"front":"C","back":"C"},{"v":[[1,-1],[0,0],[1,0]],"front":"W","back":"G"}]},{"id":"goal-pack-2-4-lantern-glass","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Lantern Glass","description":"10 starting triangles · Chevron.","strip":"CRKKKRYKKR","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"C"}]},{"id":"goal-pack-2-4-kite-festival","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Kite Festival","description":"11 starting triangles · Large Triangle.","strip":"MRYWMWBYWWB","goal":[{"v":[[2,-2],[2,-1],[1,-1]],"front":"B","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"W"},{"v":[[1,-1],[1,0],[0,0]],"front":"W","back":"B"},{"v":[[2,-1],[2,0],[1,0]],"front":"R","back":"Y"}]},{"id":"goal-pack-2-4-paintbox-seal","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Paintbox Seal","description":"12 starting triangles · Parallelogram.","strip":"WGRMYMMCRKBY","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"M","back":"C"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"R"},{"v":[[1,0],[1,-1],[0,0]],"front":"W","back":"G"},{"v":[[2,0],[2,-1],[3,-1]],"front":"B","back":"Y"}]},{"id":"goal-pack-2-5-harbor-flag","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Harbor Flag","description":"9 starting triangles · Pistol.","strip":"WWWWWBBBW","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"W","back":"B"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"B","back":"B"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"W","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"W","back":"W"}]},{"id":"goal-pack-2-5-cherry-cream","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Cherry Cream","description":"9 starting triangles · Trapezoid.","strip":"WWWWRRRWW","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"R","back":"W"},{"v":[[1,0],[1,1],[2,0]],"front":"R","back":"R"},{"v":[[1,1],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[2,0],[2,1],[3,0]],"front":"W","back":"W"}]},{"id":"goal-pack-2-5-bamboo-shade","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bamboo Shade","description":"10 starting triangles · House.","strip":"GGKYYYYKKK","goal":[{"v":[[2,0],[2,-1],[3,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,0],[2,-1]],"front":"Y","back":"K"},{"v":[[2,-1],[1,0],[1,-1]],"front":"K","back":"G"},{"v":[[1,0],[1,-1],[0,0]],"front":"K","back":"K"},{"v":[[2,-2],[1,-1],[2,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-2-5-overcast-sky","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Overcast Sky","description":"10 starting triangles · Arch.","strip":"BCBKCCCKCK","goal":[{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"C"},{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"K"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"C"}]},{"id":"goal-pack-2-5-bramble-patch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bramble Patch","description":"11 starting triangles · House.","strip":"GMKMGMGGMKG","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"G","back":"M"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"G","back":"G"},{"v":[[2,-1],[2,-2],[1,-1]],"front":"M","back":"K"},{"v":[[1,-1],[2,-1],[1,0]],"front":"K","back":"G"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"G"}]},{"id":"goal-pack-2-5-mosaic-gate","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Mosaic Gate","description":"11 starting triangles · Pistol.","strip":"KRKCKRYKYCY","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"K","back":"R"},{"v":[[2,-1],[3,-2],[2,-2]],"front":"Y","back":"Y"},{"v":[[3,-1],[2,-1],[3,-2]],"front":"C","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"R","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"C"}]},{"id":"goal-pack-2-5-tidal-pool","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Tidal Pool","description":"12 starting triangles · Trapezoid.","strip":"WBGGCCWBCWGC","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"C"},{"v":[[1,0],[1,1],[2,0]],"front":"W","back":"W"},{"v":[[1,1],[2,0],[2,1]],"front":"G","back":"G"},{"v":[[2,0],[2,1],[3,0]],"front":"C","back":"C"}]},{"id":"goal-pack-2-5-candlelight","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Candlelight","description":"12 starting triangles · Arch.","strip":"RYMWMWWWWMMR","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"M","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"W","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"W","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"R","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-5-kingfisher","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Kingfisher","description":"13 starting triangles · Pistol.","strip":"YGRCGBCBGRCCG","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"C","back":"C"},{"v":[[2,0],[2,1],[1,1]],"front":"G","back":"B"},{"v":[[2,1],[1,1],[1,2]],"front":"G","back":"R"}]},{"id":"goal-pack-2-5-tesserae","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Tesserae","description":"14 starting triangles · House.","strip":"RGYCBGWBKRCGKM","goal":[{"v":[[1,-1],[2,-1],[1,0]],"front":"G","back":"B"},{"v":[[2,-1],[1,0],[2,0]],"front":"W","back":"C"},{"v":[[1,0],[2,0],[1,1]],"front":"B","back":"R"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"Y"},{"v":[[3,-1],[2,0],[2,-1]],"front":"M","back":"K"}]},{"id":"goal-pack-2-6-two-tone-tile","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Two-Tone Tile","description":"10 starting triangles · Shoe.","strip":"WBBBBWWWBB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"B","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"B","back":"W"},{"v":[[3,-1],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-2-6-watermelon-slice","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Watermelon Slice","description":"10 starting triangles · Bar.","strip":"RGGGGRRGGG","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"G","back":"G"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"},{"v":[[3,-1],[3,0],[2,0]],"front":"G","back":"R"},{"v":[[3,0],[4,-1],[3,-1]],"front":"G","back":"R"}]},{"id":"goal-pack-2-6-lilac-window","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Lilac Window","description":"11 starting triangles · Hexagon.","strip":"MMWWMMMWBBB","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"M"},{"v":[[1,-1],[1,0],[2,-1]],"front":"M","back":"M"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"B"},{"v":[[2,0],[1,0],[1,1]],"front":"B","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"B","back":"W"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"W"}]},{"id":"goal-pack-2-6-dune-grass","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Dune Grass","description":"11 starting triangles · Chevron.","strip":"KGGYGYKGYGK","goal":[{"v":[[1,-1],[2,-2],[2,-1]],"front":"G","back":"K"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"Y","back":"Y"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"G"},{"v":[[3,-2],[3,-1],[4,-2]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"Y"}]},{"id":"goal-pack-2-6-coral-reef","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Coral Reef","description":"12 starting triangles · Club.","strip":"CRCRCRCRRBCR","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"C","back":"R"},{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"R","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[2,0],[2,1]],"front":"C","back":"C"},{"v":[[2,0],[2,1],[3,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-6-blue-jay","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Blue Jay","description":"12 starting triangles · Yacht.","strip":"WCWBKBKBCCBW","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"W","back":"B"},{"v":[[1,0],[2,0],[2,-1]],"front":"C","back":"K"},{"v":[[2,0],[1,1],[1,0]],"front":"K","back":"B"},{"v":[[0,1],[0,0],[1,0]],"front":"W","back":"W"},{"v":[[0,0],[1,0],[1,-1]],"front":"C","back":"C"},{"v":[[2,-1],[3,-1],[2,0]],"front":"B","back":"W"}]},{"id":"goal-pack-2-6-persimmon-leaf","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Persimmon Leaf","description":"13 starting triangles · Pistol.","strip":"YWGGRGWRWYYGW","goal":[{"v":[[3,-1],[2,-1],[3,-2]],"front":"W","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"W"},{"v":[[1,-2],[1,-1],[2,-2]],"front":"W","back":"Y"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"G"},{"v":[[2,-1],[3,-2],[2,-2]],"front":"R","back":"G"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-6-stained-glass","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Stained Glass","description":"13 starting triangles · Sphinx.","strip":"RKCRKRBYCYBCR","goal":[{"v":[[2,-1],[3,-2],[3,-1]],"front":"K","back":"R"},{"v":[[3,-1],[2,-1],[2,0]],"front":"B","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"C"},{"v":[[3,-1],[3,0],[2,0]],"front":"R","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"Y"}]},{"id":"goal-pack-2-6-aurora-crown","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Aurora Crown","description":"14 starting triangles · Snake.","strip":"WBCBGMWGWCMGMB","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"W","back":"G"},{"v":[[2,-1],[2,0],[1,0]],"front":"C","back":"C"},{"v":[[2,0],[1,0],[1,1]],"front":"M","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"G","back":"M"},{"v":[[2,0],[3,-1],[3,0]],"front":"G","back":"W"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-6-prism-garden","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Prism Garden","description":"15 starting triangles · Crown.","strip":"WCWCCKWMWGBKYMR","goal":[{"v":[[2,0],[3,0],[2,1]],"front":"G","back":"B"},{"v":[[2,0],[2,-1],[1,0]],"front":"C","back":"C"},{"v":[[2,0],[1,1],[2,1]],"front":"W","back":"K"},{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"Y"},{"v":[[1,1],[1,0],[0,1]],"front":"M","back":"M"},{"v":[[1,0],[0,1],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-7-sailcloth","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Sailcloth","description":"11 starting triangles.","strip":"WWBBWWWBBBB","goal":[{"v":[[1,0],[1,-1],[0,0]],"front":"B","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"W","back":"W"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"W"},{"v":[[2,0],[2,-1],[3,-1]],"front":"B","back":"W"},{"v":[[1,0],[2,0],[2,-1]],"front":"B","back":"W"},{"v":[[2,-1],[1,0],[1,-1]],"front":"B","back":"B"},{"v":[[1,1],[1,0],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-7-marigold","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Marigold","description":"11 starting triangles.","strip":"YYKKYYKKKKK","goal":[{"v":[[3,-2],[2,-2],[2,-1]],"front":"K","back":"Y"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"K","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"K"},{"v":[[4,-1],[3,-1],[4,-2]],"front":"Y","back":"Y"},{"v":[[3,-1],[4,-2],[3,-2]],"front":"Y","back":"K"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"K","back":"Y"}]},{"id":"goal-pack-2-7-juniper-trail","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Juniper Trail","description":"12 starting triangles.","strip":"CCGGGGCCCKGG","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"G"},{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"C","back":"C"},{"v":[[2,-1],[2,0],[3,-1]],"front":"K","back":"K"},{"v":[[2,0],[3,-1],[3,0]],"front":"G","back":"G"},{"v":[[3,-1],[3,0],[4,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-2-7-clay-roof","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Clay Roof","description":"12 starting triangles · Strip 7.","strip":"RYRYYWYWRRWY","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"R","back":"R"},{"v":[[2,0],[3,-1],[3,0]],"front":"R","back":"R"},{"v":[[3,-1],[3,0],[4,-1]],"front":"W","back":"W"},{"v":[[3,0],[4,-1],[4,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-7-twilight-finch","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Twilight Finch","description":"13 starting triangles.","strip":"CCMBMCMBCMCBM","goal":[{"v":[[2,0],[1,0],[2,-1]],"front":"M","back":"B"},{"v":[[2,-2],[3,-3],[3,-2]],"front":"C","back":"M"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"B","back":"B"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"M","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"M"},{"v":[[1,-1],[1,0],[0,0]],"front":"M","back":"C"},{"v":[[2,-3],[2,-2],[3,-3]],"front":"C","back":"C"}]},{"id":"goal-pack-2-7-dragon-fruit","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Dragon Fruit","description":"13 starting triangles.","strip":"WMMKGMWKGGWGK","goal":[{"v":[[2,1],[2,0],[3,0]],"front":"W","back":"G"},{"v":[[0,2],[1,2],[1,1]],"front":"W","back":"W"},{"v":[[1,2],[1,1],[2,1]],"front":"M","back":"M"},{"v":[[1,1],[2,1],[2,0]],"front":"M","back":"G"},{"v":[[2,0],[1,1],[1,0]],"front":"W","back":"W"},{"v":[[1,1],[1,0],[0,1]],"front":"G","back":"G"},{"v":[[1,0],[0,1],[0,0]],"front":"K","back":"K"}]},{"id":"goal-pack-2-7-lemon-current","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Lemon Current","description":"14 starting triangles.","strip":"YCBBYCYWYCYYWY","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"C","back":"Y"},{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"B"},{"v":[[1,-1],[2,-1],[2,-2]],"front":"B","back":"B"},{"v":[[2,-1],[2,-2],[3,-2]],"front":"Y","back":"C"},{"v":[[2,-1],[3,-1],[3,-2]],"front":"W","back":"C"},{"v":[[3,0],[3,-1],[2,0]],"front":"Y","back":"W"},{"v":[[2,-1],[3,-1],[2,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-7-firefly-grove","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Firefly Grove","description":"14 starting triangles.","strip":"GCKMKYCGYMCKGY","goal":[{"v":[[4,-1],[3,-1],[3,0]],"front":"Y","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"M","back":"K"},{"v":[[2,0],[1,0],[2,-1]],"front":"K","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"C","back":"M"},{"v":[[2,0],[3,-1],[3,0]],"front":"C","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"G"},{"v":[[0,1],[1,0],[1,1]],"front":"C","back":"C"}]},{"id":"goal-pack-2-7-glasshouse","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Glasshouse","description":"15 starting triangles.","strip":"WRYCWYGRYRRWYWG","goal":[{"v":[[1,-1],[0,0],[1,0]],"front":"Y","back":"R"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"C"},{"v":[[0,1],[1,1],[1,0]],"front":"Y","back":"W"},{"v":[[2,-1],[1,0],[1,-1]],"front":"W","back":"W"},{"v":[[2,0],[1,1],[2,1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,0],[2,1]],"front":"G","back":"W"},{"v":[[1,0],[2,0],[1,1]],"front":"R","back":"G"}]},{"id":"goal-pack-2-7-paper-carnival","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Paper Carnival","description":"16 starting triangles.","strip":"MWCKWRKMKGYYCGRB","goal":[{"v":[[2,-1],[2,-2],[1,-1]],"front":"K","back":"W"},{"v":[[1,0],[1,-1],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"M","back":"K"},{"v":[[4,-2],[3,-1],[3,-2]],"front":"M","back":"M"},{"v":[[3,-1],[3,-2],[2,-1]],"front":"W","back":"W"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"C","back":"C"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"B"}]},{"id":"goal-pack-2-8-moonlit-sail","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Moonlit Sail","description":"13 starting triangles.","strip":"KKKKBBBBBBBBB","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"B","back":"B"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"K"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[2,0],[2,1]],"front":"B","back":"B"},{"v":[[2,0],[2,1],[3,0]],"front":"B","back":"B"},{"v":[[2,1],[3,0],[3,1]],"front":"B","back":"B"},{"v":[[3,0],[3,1],[4,0]],"front":"B","back":"B"},{"v":[[1,0],[0,0],[1,-1]],"front":"K","back":"B"}]},{"id":"goal-pack-2-8-green-banner","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Green Banner","description":"13 starting triangles.","strip":"GGWWWWWGGWWWW","goal":[{"v":[[1,-1],[2,-2],[2,-1]],"front":"G","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"G"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[4,-2]],"front":"W","back":"W"},{"v":[[3,-1],[4,-2],[4,-1]],"front":"W","back":"W"},{"v":[[4,-2],[4,-1],[5,-2]],"front":"W","back":"W"},{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"W","back":"G"}]},{"id":"goal-pack-2-8-snowmelt","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Snowmelt","description":"14 starting triangles.","strip":"BBBBWCCCWBCCCC","goal":[{"v":[[3,0],[2,0],[2,1]],"front":"C","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"B"},{"v":[[2,1],[1,1],[1,2]],"front":"W","back":"W"},{"v":[[1,1],[1,2],[0,2]],"front":"B","back":"C"},{"v":[[0,2],[1,1],[0,1]],"front":"C","back":"C"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"B"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-8-orchard-light","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Orchard Light","description":"14 starting triangles.","strip":"YRYGYGGRGYRGYR","goal":[{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"G","back":"G"},{"v":[[2,1],[1,1],[2,0]],"front":"G","back":"R"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"G"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-hibiscus","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Hibiscus","description":"15 starting triangles · Strip 8.","strip":"MRWMWRWRMRWMRWR","goal":[{"v":[[2,-1],[1,-1],[1,0]],"front":"R","back":"W"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"W","back":"W"},{"v":[[2,0],[3,-1],[3,0]],"front":"M","back":"M"},{"v":[[3,-1],[3,0],[4,-1]],"front":"R","back":"R"},{"v":[[3,0],[4,-1],[4,0]],"front":"W","back":"W"},{"v":[[4,-1],[4,0],[5,-1]],"front":"R","back":"R"},{"v":[[1,0],[0,0],[1,-1]],"front":"M","back":"W"}]},{"id":"goal-pack-2-8-brook-trout","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Brook Trout","description":"15 starting triangles.","strip":"KGBBCKCGCKGBKCB","goal":[{"v":[[2,0],[3,0],[3,-1]],"front":"K","back":"G"},{"v":[[2,0],[3,0],[2,1]],"front":"K","back":"G"},{"v":[[2,1],[2,0],[1,1]],"front":"B","back":"B"},{"v":[[2,0],[1,1],[1,0]],"front":"K","back":"K"},{"v":[[1,1],[1,0],[0,1]],"front":"C","back":"C"},{"v":[[1,0],[0,1],[0,0]],"front":"B","back":"B"},{"v":[[3,-1],[4,-1],[4,-2]],"front":"B","back":"C"},{"v":[[3,0],[3,-1],[4,-1]],"front":"G","back":"K"}]},{"id":"goal-pack-2-8-autumn-canopy","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Autumn Canopy","description":"16 starting triangles.","strip":"KRGKRGRGKYKYGKKG","goal":[{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"},{"v":[[2,0],[3,-1],[3,0]],"front":"K","back":"K"},{"v":[[3,-1],[3,0],[4,-1]],"front":"K","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"K","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"G","back":"R"}]},{"id":"goal-pack-2-8-harbor-lights","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Harbor Lights","description":"16 starting triangles.","strip":"WCRWBYWRCRYBWYBR","goal":[{"v":[[2,-2],[3,-3],[2,-3]],"front":"B","back":"W"},{"v":[[3,-3],[3,-2],[2,-2]],"front":"B","back":"R"},{"v":[[2,0],[3,-1],[2,-1]],"front":"W","back":"W"},{"v":[[3,-1],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"W","back":"R"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-woven-spectrum","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Woven Spectrum","description":"17 starting triangles.","strip":"BYCYBWRCBBYRMWBMC","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"Y"},{"v":[[3,-1],[3,0],[2,0]],"front":"M","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[1,1],[1,2],[2,1]],"front":"C","back":"M"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"W"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"C"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-kaleidoscope-compass","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Kaleidoscope Compass","description":"18 starting triangles.","strip":"RCWCKMGMCWCWBYYGKR","goal":[{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"W"},{"v":[[3,1],[2,1],[3,0]],"front":"M","back":"G"},{"v":[[1,1],[2,0],[1,0]],"front":"B","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"C"}]},{"id":"foldline-end-goals-4-folded-note","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Folded Note","description":"7 starting triangles · Parallelogram.","strip":"RCMYGBW","goal":[{"v":[[1,-1],[2,-1],[1,0]],"front":"Y","back":"M"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"B"},{"v":[[1,-1],[0,0],[1,0]],"front":"R","back":"C"},{"v":[[2,0],[2,-1],[3,-1]],"front":"W","back":"W"}]},{"id":"foldline-end-goals-4-split-ticket","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Split Ticket","description":"7 starting triangles · Chevron.","strip":"GMYMRCW","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[1,0]],"front":"W","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-4-threaded-kite","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Threaded Kite","description":"8 starting triangles · Large Triangle.","strip":"KRYRMBGW","goal":[{"v":[[1,1],[0,1],[0,2]],"front":"R","back":"B"},{"v":[[1,0],[1,1],[0,1]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"W"},{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"R"}]},{"id":"foldline-end-goals-4-corner-pocket","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Corner Pocket","description":"8 starting triangles · Parallelogram.","strip":"KRYRMBWG","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"B","back":"M"},{"v":[[0,0],[1,0],[1,-1]],"front":"R","back":"K"},{"v":[[2,0],[2,-1],[3,-1]],"front":"W","back":"G"}]},{"id":"foldline-end-goals-4-ribbon-clip","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Ribbon Clip","description":"9 starting triangles · Chevron.","strip":"KWBGCCYGM","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"M","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"K","back":"W"}]},{"id":"foldline-end-goals-4-patchwork-pennant","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Patchwork Pennant","description":"9 starting triangles · Large Triangle.","strip":"WRKCBCYCM","goal":[{"v":[[0,1],[0,2],[1,1]],"front":"B","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"W","back":"R"},{"v":[[1,0],[1,1],[0,1]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"M"}]},{"id":"foldline-end-goals-4-two-seams","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Two Seams","description":"10 starting triangles · Parallelogram.","strip":"BCYCGGGRWK","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"G","back":"K"},{"v":[[2,0],[1,1],[2,1]],"front":"G","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"B"},{"v":[[1,0],[0,1],[1,1]],"front":"Y","back":"C"}]},{"id":"foldline-end-goals-4-folded-bookmark","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Folded Bookmark","description":"10 starting triangles · Chevron.","strip":"MBWGCBCKCY","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"G"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"C","back":"K"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"M"}]},{"id":"foldline-end-goals-4-pinwheel-point","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Pinwheel Point","description":"11 starting triangles · Large Triangle.","strip":"BMKMYRRMCWG","goal":[{"v":[[2,-1],[2,0],[1,0]],"front":"M","back":"C"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"W"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"B","back":"G"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"K"}]},{"id":"foldline-end-goals-4-four-corners","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Four Corners","description":"12 starting triangles · Chevron.","strip":"BRYCMCCCRWRK","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"K"},{"v":[[2,0],[1,0],[2,-1]],"front":"W","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"Y"}]},{"id":"foldline-end-goals-5-letterpress","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Letterpress","description":"9 starting triangles · Trapezoid.","strip":"RGMGKCWBY","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"K"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"W"},{"v":[[2,1],[2,0],[3,0]],"front":"Y","back":"Y"},{"v":[[0,1],[0,0],[1,0]],"front":"R","back":"G"},{"v":[[0,1],[1,1],[1,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-bookplate","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bookplate","description":"9 starting triangles · Pistol.","strip":"MYKRYWCGB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"Y","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"M"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"K"}]},{"id":"foldline-end-goals-5-gatefold","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Gatefold","description":"10 starting triangles · House.","strip":"YMKGCKWRGB","goal":[{"v":[[2,-2],[1,-1],[2,-1]],"front":"K","back":"M"},{"v":[[2,-1],[1,0],[1,-1]],"front":"R","back":"G"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"C"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"Y","back":"Y"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"B"}]},{"id":"foldline-end-goals-5-paper-lantern","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Paper Lantern","description":"10 starting triangles · Arch.","strip":"GWRMBYMYKC","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"B","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"C","back":"Y"},{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"W","back":"G"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"foldline-end-goals-5-gable-tile","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Gable Tile","description":"11 starting triangles · Pistol.","strip":"BGMGWRGGWYC","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"W","back":"R"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"C"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-brass-catch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Brass Catch","description":"11 starting triangles · Trapezoid.","strip":"YWGWKMMRMBC","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"M","back":"R"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"M"},{"v":[[1,0],[0,1],[0,0]],"front":"W","back":"G"},{"v":[[1,1],[1,0],[0,1]],"front":"Y","back":"M"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"}]},{"id":"foldline-end-goals-5-spindle","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Spindle","description":"12 starting triangles · House.","strip":"BYGYRWYKYCKM","goal":[{"v":[[1,0],[1,1],[2,0]],"front":"K","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"Y","back":"G"},{"v":[[1,1],[0,1],[0,2]],"front":"M","back":"Y"},{"v":[[1,2],[0,2],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[0,0],[0,1]],"front":"R","back":"Y"}]},{"id":"foldline-end-goals-5-envelope-seal","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Envelope Seal","description":"12 starting triangles · Arch.","strip":"MGKYGBGGBYRW","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"W","back":"G"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"B"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-ribbon-loom","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Ribbon Loom","description":"13 starting triangles · Trapezoid.","strip":"YCBCRCWGCGRKM","goal":[{"v":[[2,0],[1,1],[1,0]],"front":"M","back":"C"},{"v":[[2,1],[2,0],[1,1]],"front":"K","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"Y"},{"v":[[1,0],[0,1],[1,1]],"front":"B","back":"C"},{"v":[[3,0],[2,1],[2,0]],"front":"R","back":"G"}]},{"id":"foldline-end-goals-5-cross-stitch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Cross Stitch","description":"14 starting triangles · Pistol.","strip":"GMYCRCWYYCWWKB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"M","back":"W"},{"v":[[2,1],[1,1],[1,2]],"front":"K","back":"W"},{"v":[[0,2],[1,1],[0,1]],"front":"G","back":"Y"},{"v":[[1,1],[1,2],[0,2]],"front":"B","back":"C"}]},{"id":"foldline-end-goals-6-tile-press","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Tile Press","description":"10 starting triangles · Bar.","strip":"RGKWMKBYKC","goal":[{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"C"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"K","back":"G"},{"v":[[2,1],[1,1],[2,0]],"front":"M","back":"W"}]},{"id":"foldline-end-goals-6-window-latch","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Window Latch","description":"10 starting triangles · Shoe.","strip":"BYCMRYWGMK","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[3,-1],[2,-1],[2,0]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"M"}]},{"id":"foldline-end-goals-6-folded-fan","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Folded Fan","description":"11 starting triangles · Club.","strip":"YKMBCBRBWKG","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"C","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"R","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"W"},{"v":[[2,1],[3,0],[2,0]],"front":"K","back":"Y"},{"v":[[3,0],[2,0],[3,-1]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-6-porch-light","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Porch Light","description":"11 starting triangles · Hexagon.","strip":"CWKBGWYBWRM","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"M"},{"v":[[2,0],[1,0],[1,1]],"front":"B","back":"B"}]},{"id":"foldline-end-goals-6-tin-carousel","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Tin Carousel","description":"12 starting triangles · Sphinx.","strip":"MGCYBBBKBRBW","goal":[{"v":[[1,-1],[2,-1],[2,-2]],"front":"C","back":"B"},{"v":[[1,0],[1,-1],[2,-1]],"front":"G","back":"B"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"B"},{"v":[[3,-1],[2,0],[3,0]],"front":"B","back":"W"},{"v":[[0,0],[1,0],[1,-1]],"front":"M","back":"M"},{"v":[[2,-1],[3,-1],[2,0]],"front":"R","back":"B"}]},{"id":"foldline-end-goals-6-rooftop-quilt","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Rooftop Quilt","description":"12 starting triangles · Chevron.","strip":"BYKYRYCMYMWG","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"G","back":"M"},{"v":[[4,-2],[3,-2],[3,-1]],"front":"W","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"Y"}]},{"id":"foldline-end-goals-6-pavilion","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Pavilion","description":"13 starting triangles · Snake.","strip":"BYWYKCCCCCGMR","goal":[{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"G"},{"v":[[1,-1],[0,0],[1,0]],"front":"B","back":"Y"},{"v":[[1,-1],[2,-1],[1,0]],"front":"Y","back":"W"},{"v":[[2,-1],[1,0],[2,0]],"front":"K","back":"K"},{"v":[[1,1],[2,1],[2,0]],"front":"C","back":"M"},{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"R"}]},{"id":"foldline-end-goals-6-glass-lantern","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Glass Lantern","description":"13 starting triangles · Butterfly.","strip":"GWMRMKKBKKCMY","goal":[{"v":[[2,-1],[3,-2],[2,-2]],"front":"R","back":"M"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"W","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"C"},{"v":[[1,-1],[1,0],[0,0]],"front":"B","back":"K"},{"v":[[1,-2],[1,-1],[2,-2]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"M","back":"Y"}]},{"id":"foldline-end-goals-6-ribbonwork","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Ribbonwork","description":"14 starting triangles · Pistol.","strip":"MKWKCGCKRCCKBY","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"G","back":"K"},{"v":[[2,1],[2,0],[1,1]],"front":"B","back":"C"},{"v":[[2,0],[1,1],[1,0]],"front":"Y","back":"C"},{"v":[[3,-1],[2,0],[2,-1]],"front":"M","back":"M"},{"v":[[2,-1],[1,0],[2,0]],"front":"R","back":"K"},{"v":[[1,-1],[2,-1],[1,0]],"front":"K","back":"W"}]},{"id":"foldline-end-goals-6-mosaic-wheel","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Mosaic Wheel","description":"15 starting triangles · Yacht.","strip":"KCRCGBCGCCCWYGM","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"G","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[2,1],[1,1],[2,0]],"front":"W","back":"C"},{"v":[[2,0],[1,0],[2,-1]],"front":"G","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"R"}]},{"id":"foldline-end-goals-7-paper-caravan","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Paper Caravan","description":"11 starting triangles.","strip":"YCKCBCCRCGM","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"B"},{"v":[[1,1],[2,1],[2,0]],"front":"R","back":"C"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"},{"v":[[2,0],[3,0],[3,-1]],"front":"G","back":"G"},{"v":[[3,0],[3,-1],[4,-1]],"front":"M","back":"M"},{"v":[[0,1],[0,0],[1,0]],"front":"Y","back":"C"},{"v":[[0,1],[1,1],[1,0]],"front":"C","back":"K"}]},{"id":"foldline-end-goals-7-canvas-pocket","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Canvas Pocket","description":"11 starting triangles.","strip":"KBRBMBYGBWC","goal":[{"v":[[1,0],[1,-1],[0,0]],"front":"B","back":"R"},{"v":[[0,0],[1,0],[0,1]],"front":"B","back":"B"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"M"},{"v":[[2,-1],[1,0],[1,-1]],"front":"K","back":"K"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"W"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"},{"v":[[1,1],[1,0],[2,0]],"front":"Y","back":"G"}]},{"id":"foldline-end-goals-7-market-canopy","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Market Canopy","description":"12 starting triangles · Strip 7.","strip":"WYBBKBGCBBRM","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"G","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"B","back":"C"},{"v":[[4,0],[3,0],[4,-1]],"front":"W","back":"W"},{"v":[[3,0],[4,-1],[3,-1]],"front":"Y","back":"B"},{"v":[[3,-1],[3,0],[2,0]],"front":"B","back":"K"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-7-switchback","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Switchback","description":"12 starting triangles.","strip":"MBYCBKBGCRBW","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"C","back":"B"},{"v":[[0,1],[1,0],[1,1]],"front":"K","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"G","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"B","back":"W"},{"v":[[2,0],[1,0],[2,-1]],"front":"C","back":"R"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"M"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"foldline-end-goals-7-brocade","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Brocade","description":"13 starting triangles.","strip":"GWRYCYWKYWMYB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"Y","back":"K"},{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"M","back":"W"},{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"R"}]},{"id":"foldline-end-goals-7-footbridge","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Footbridge","description":"13 starting triangles.","strip":"YMRWMKMKGKBMC","goal":[{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"K"},{"v":[[2,1],[2,2],[3,1]],"front":"Y","back":"M"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"M","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"K","back":"M"},{"v":[[0,1],[1,0],[0,0]],"front":"M","back":"C"}]},{"id":"foldline-end-goals-7-patchwork-sail","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Patchwork Sail","description":"14 starting triangles.","strip":"RKYMKWKMKMGCKB","goal":[{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"W"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"M"},{"v":[[0,2],[1,1],[0,1]],"front":"G","back":"M"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[2,1],[3,0],[2,0]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"K","back":"B"},{"v":[[2,0],[2,1],[1,1]],"front":"M","back":"K"}]},{"id":"foldline-end-goals-7-threaded-passage","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Threaded Passage","description":"14 starting triangles.","strip":"KMRMCGCCMWMBMY","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"G"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"B","back":"C"},{"v":[[3,-1],[4,-2],[3,-2]],"front":"W","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"M"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"M"}]},{"id":"foldline-end-goals-7-trellis","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Trellis","description":"15 starting triangles.","strip":"CBKRGRBRBBRRMWY","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"R","back":"G"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[2,1],[1,2],[1,1]],"front":"Y","back":"R"},{"v":[[2,2],[2,1],[1,2]],"front":"W","back":"B"},{"v":[[0,1],[0,0],[1,0]],"front":"C","back":"B"},{"v":[[1,0],[0,1],[1,1]],"front":"K","back":"R"},{"v":[[3,1],[2,2],[2,1]],"front":"M","back":"R"}]},{"id":"foldline-end-goals-7-spiral-stair","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Spiral Stair","description":"16 starting triangles.","strip":"GKCKWKMKMMKBMYKR","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"W"},{"v":[[1,1],[2,1],[2,0]],"front":"Y","back":"M"},{"v":[[2,1],[1,2],[1,1]],"front":"M","back":"K"},{"v":[[0,1],[0,0],[1,0]],"front":"G","back":"K"},{"v":[[0,1],[1,1],[1,0]],"front":"K","back":"C"},{"v":[[1,2],[1,1],[0,2]],"front":"M","back":"B"},{"v":[[2,0],[3,0],[2,1]],"front":"R","back":"K"}]},{"id":"foldline-end-goals-8-twin-sails","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Twin Sails","description":"13 starting triangles.","strip":"YWKWCMWWBWWRG","goal":[{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"W"},{"v":[[1,-1],[1,0],[0,0]],"front":"W","back":"W"},{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"W"},{"v":[[2,0],[2,1],[3,0]],"front":"Y","back":"W"},{"v":[[3,0],[2,0],[3,-1]],"front":"K","back":"K"},{"v":[[2,0],[3,-1],[2,-1]],"front":"W","back":"C"},{"v":[[2,0],[1,0],[2,-1]],"front":"W","back":"M"},{"v":[[0,1],[1,0],[1,1]],"front":"G","back":"G"}]},{"id":"foldline-end-goals-8-survey-flag","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Survey Flag","description":"13 starting triangles.","strip":"GMKBMYYRYMCYW","goal":[{"v":[[4,-2],[3,-2],[3,-1]],"front":"M","back":"B"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"Y","back":"Y"},{"v":[[3,-1],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[1,0]],"front":"R","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"M"},{"v":[[3,-1],[3,0],[4,-1]],"front":"G","back":"M"},{"v":[[4,-1],[3,-1],[4,-2]],"front":"K","back":"K"}]},{"id":"foldline-end-goals-8-tile-bridge","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Tile Bridge","description":"14 starting triangles.","strip":"CKWBMKBKKRBYBG","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"M"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[1,1],[2,1],[1,2]],"front":"K","back":"K"},{"v":[[1,2],[2,2],[2,1]],"front":"R","back":"K"},{"v":[[3,1],[2,2],[3,2]],"front":"B","back":"G"},{"v":[[0,1],[0,0],[1,0]],"front":"C","back":"K"},{"v":[[1,0],[0,1],[1,1]],"front":"W","back":"B"},{"v":[[2,1],[3,1],[2,2]],"front":"Y","back":"B"}]},{"id":"foldline-end-goals-8-weathervane","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Weathervane","description":"14 starting triangles.","strip":"MGCGRBGBGGYGKW","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"B"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"G"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"B","back":"G"},{"v":[[3,-1],[3,0],[2,0]],"front":"K","back":"G"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"M"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"G"}]},{"id":"foldline-end-goals-8-banner-relay","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Banner Relay","description":"15 starting triangles · Strip 8.","strip":"MKCKYGKGKWKGRKB","goal":[{"v":[[2,-1],[3,-1],[2,0]],"front":"G","back":"K"},{"v":[[2,0],[3,0],[3,-1]],"front":"W","back":"K"},{"v":[[4,-1],[3,0],[4,0]],"front":"R","back":"K"},{"v":[[4,0],[4,-1],[5,-1]],"front":"B","back":"B"},{"v":[[3,0],[3,-1],[4,-1]],"front":"K","back":"G"},{"v":[[1,-1],[0,0],[1,0]],"front":"M","back":"K"},{"v":[[1,0],[1,-1],[2,-1]],"front":"C","back":"K"},{"v":[[1,0],[2,0],[2,-1]],"front":"G","back":"Y"}]},{"id":"foldline-end-goals-8-harbor-weave","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Harbor Weave","description":"15 starting triangles.","strip":"YGMRRCRGRRBGKRW","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"R","back":"G"},{"v":[[2,0],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[3,1],[4,0],[3,0]],"front":"G","back":"Y"},{"v":[[4,0],[3,0],[4,-1]],"front":"M","back":"M"},{"v":[[3,0],[4,-1],[3,-1]],"front":"R","back":"R"},{"v":[[3,-1],[3,0],[2,0]],"front":"C","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"G","back":"K"}]},{"id":"foldline-end-goals-8-cornerstones","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Cornerstones","description":"16 starting triangles.","strip":"CRBGRKRKRKRWKYKM","goal":[{"v":[[0,1],[0,2],[1,1]],"front":"R","back":"K"},{"v":[[0,2],[1,1],[1,2]],"front":"K","back":"K"},{"v":[[1,2],[2,1],[1,1]],"front":"W","back":"R"},{"v":[[2,0],[2,1],[3,0]],"front":"K","back":"M"},{"v":[[1,1],[2,0],[2,1]],"front":"Y","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"C","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"G","back":"K"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"R"}]},{"id":"foldline-end-goals-8-workshop-window","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Workshop Window","description":"16 starting triangles.","strip":"MBYKCCYCCCWCYGYR","goal":[{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"C"},{"v":[[2,1],[3,0],[2,0]],"front":"B","back":"C"},{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"W"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[0,0]],"front":"R","back":"R"},{"v":[[2,0],[1,0],[1,1]],"front":"Y","back":"C"},{"v":[[2,-1],[2,0],[3,-1]],"front":"C","back":"K"},{"v":[[3,1],[2,1],[3,0]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-8-paper-tapestry","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Paper Tapestry","description":"17 starting triangles.","strip":"GRCYYMYYYYCYKCWYB","goal":[{"v":[[3,-2],[4,-2],[3,-1]],"front":"Y","back":"G"},{"v":[[4,-2],[4,-3],[3,-2]],"front":"C","back":"R"},{"v":[[4,-2],[3,-1],[4,-1]],"front":"M","back":"Y"},{"v":[[3,-1],[3,-2],[2,-1]],"front":"Y","back":"Y"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"C","back":"C"},{"v":[[2,-1],[2,-2],[1,-1]],"front":"Y","back":"K"},{"v":[[1,-1],[0,0],[1,0]],"front":"B","back":"Y"},{"v":[[2,-1],[1,0],[1,-1]],"front":"W","back":"C"}]},{"id":"foldline-end-goals-8-compass-weave","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Compass Weave","description":"18 starting triangles.","strip":"MGKBKKYKKKKYKKWCKR","goal":[{"v":[[3,0],[3,-1],[2,0]],"front":"B","back":"K"},{"v":[[3,0],[2,1],[2,0]],"front":"Y","back":"K"},{"v":[[2,1],[2,0],[1,1]],"front":"K","back":"R"},{"v":[[1,1],[1,0],[2,0]],"front":"C","back":"K"},{"v":[[0,1],[1,1],[1,0]],"front":"W","back":"K"},{"v":[[0,0],[1,0],[0,1]],"front":"K","back":"Y"},{"v":[[4,-1],[3,0],[3,-1]],"front":"K","back":"G"},{"v":[[4,-2],[3,-1],[4,-1]],"front":"M","back":"M"}]}],"attempts":[],"letters":true,"creaseNumbers":true,"triangleDepth":true,"instructions":true,"alignSideB":false,"reverse":{"on":true,"w":0.26730920176996686,"h":0.31852425094199394}}}</script><!--CATALOG_END-->
+<script>
+'use strict';
+const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+const main = $('main'), dialog = $('dialog');
+const ROOT = Math.sqrt(3)/2;
+const PALETTE = {R:['Red','#e15b46'],G:['Green','#60a66c'],B:['Blue','#4e79cf'],Y:['Yellow','#efbe52'],M:['Magenta','#cf68a8'],C:['Cyan','#51bdc5'],W:['White','#fff9ea'],K:['Black','#354038']};
+const COUNTS = [0,1,1,1,3,4,12,24,66,160,448];
+const MAX_GOAL_SIZE=COUNTS.length-1;
+const TAU = Math.PI*2;
+const FOLD_STEP_MS=245;
+const mod = (n,m) => (n%m+m)%m;
+const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
+const copy = value => JSON.parse(JSON.stringify(value));
+const id = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2);
+const string = (value,fallback) => String(value ?? '').trim().slice(0,120) || fallback;
+function node(tag,cls,text){
+  const n=document.createElement(tag);
+  if(cls) n.className=cls;
+  if(text!=null) n.textContent=text;
+  return n;
+}
+function button(label,task,cls='',title=''){
+  const b=node('button',cls,label); b.type='button';
+  if(title||label) b.title=title||label;
+  b.onclick=task;
+  return b;
+}
+function append(parent,...children){parent.append(...children); return parent;}
+function pointCompare(a,b){return a[0]-b[0] || a[1]-b[1];}
+function pointKey(p){return p.join(',');}
+function triKey(t){return [...t].sort(pointCompare).map(pointKey).join(';');}
+function edges(t){return [[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]];}
+function edgeKey(a,b){return [a,b].sort(pointCompare).map(pointKey).join(';');}
+function midpoint(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
+function avg(t){return [(t[0][0]+t[1][0]+t[2][0])/3,(t[0][1]+t[1][1]+t[2][1])/3];}
+function eq(a,b){return a[0]===b[0] && a[1]===b[1];}
+function xy([x,y]){return [x+y/2,-y*ROOT];}
+function rotateLattice([x,y]){return [-y,x+y];}
+function mirrorLattice([x,y]){return [-x-y,y];}
+function transformLattice(p,turns,flip){
+  if(flip) p=mirrorLattice(p);
+  for(let i=0;i<turns;i++) p=rotateLattice(p);
+  return p;
+}
+function normalize(tris){
+  const anchor=tris.flat().sort(pointCompare)[0];
+  return {anchor,tris:tris.map(t=>t.map(([x,y])=>[x-anchor[0],y-anchor[1]]))};
+}
+function canonicalShape(tris){
+  let best=null;
+  for(let i=0;i<12;i++){
+    const transformed=normalize(tris.map(t=>t.map(p=>transformLattice(p,i%6,i>=6)))).tris;
+    const sorted=transformed.map(t=>[triKey(t),t]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+    const key=sorted.map(v=>v[0]).join('|');
+    if(!best||key<best.key) best={key,tris:sorted.map(v=>v[1])};
+  }
+  return best;
+}
+function axis(a,b){
+  if(a[0]===b[0]) return [0,a[0]];
+  if(a[1]===b[1]) return [1,a[1]];
+  return [2,a[0]+a[1]];
+}
+function height([x,y], [family,offset]){
+  return (family===0?x:family===1?y:x+y)-offset;
+}
+function reflected(p,line){
+  const [x,y]=p, [family]=line, delta=height(p,line);
+  if(family===0) return [x-2*delta,y+delta];
+  if(family===1) return [x+delta,y-2*delta];
+  return [x-delta,y-delta];
+}
+function straight(count){
+  const vertices=Array.from({length:count+2},(_,i)=>[Math.floor(i/2),i%2]);
+  return Array.from({length:count},(_,i)=>vertices.slice(i,i+3));
+}
+function stateFrom(tiles,stacks=null){
+  const keys=tiles.map(triKey);
+  if(!stacks) stacks=new Map(keys.map((key,i)=>[key,[i]]));
+  return {tiles,keys,stacks};
+}
+function hinge(state,index){
+  return state.tiles[index-1].slice(1);
+}
+function isBent(state,index){return state.keys[index-1]===state.keys[index];}
+function commandText(c){
+  return (c.open?'~':'')+c.index+(c.side==='R'?'R':'')+(c.down?'D':'');
+}
+function parseCommands(text){
+  if(!text.trim()) return [];
+  return text.trim().split(/[\s,]+/).map(part=>{
+    const hit=/^(~?)([1-9]\d*)([LR]?)([UD]?)$/i.exec(part);
+    if(!hit||!Number.isSafeInteger(Number(hit[2]))) throw Error('Invalid step '+part+'. Use 2, 5RD or ~5.');
+    return {index:Number(hit[2]),side:hit[3].toUpperCase()==='R'?'R':'L',down:hit[4].toUpperCase()==='D',open:!!hit[1]};
+  });
+}
+// A single action rotates one or more panels about one lattice line. Every
+// off-axis hinge constrains the two incident triangles to move together.
+// Each moving stack has to leave from its exposed side. Closing those
+// constraints gives the smallest legal moving set for a requested hinge.
+function planFold(state,command){
+  const {tiles,keys,stacks}=state;
+  const {index,side,down,open}=command;
+  if(index<1||index>=tiles.length) return {error:'That crease is outside the strip.'};
+  if(open&&!isBent(state,index)) return {error:'That crease is already flat.'};
+  if(!open&&isBent(state,index)) return {error:'That crease is folded. Double-tap it to unfold.'};
+  const source=side==='R'?index:index-1, fixed=side==='R'?index-1:index;
+  const [a,b]=hinge(state,index), line=axis(a,b);
+  const onAxis=(p,q)=>height(p,line)===0&&height(q,line)===0;
+  const location=tiles.map((_,i)=>i);
+  for(let i=1;i<tiles.length;i++){
+    if(!onAxis(...hinge(state,i))) location[i]=location[i-1];
+  }
+  const members=new Map();
+  location.forEach((component,i)=>{
+    if(!members.has(component)) members.set(component,[]);
+    members.get(component).push(i);
+  });
+  const moving=new Set(), queue=[];
+  function include(i){
+    for(const part of members.get(location[i])){
+      if(!moving.has(part)){moving.add(part);queue.push(part);}
+    }
+  }
+  include(source);
+  for(let k=0;k<queue.length;k++){
+    const i=queue[k], stack=stacks.get(keys[i]), at=stack.indexOf(i);
+    for(const part of (down?stack.slice(0,at):stack.slice(at+1))) include(part);
+  }
+  if(moving.has(fixed)) return {error:'The layers are locked at that crease.'};
+  const nextTiles=tiles.map((t,i)=>moving.has(i)?t.map(p=>reflected(p,line)):t);
+  const nextStacks=new Map();
+  for(const [key,stack] of stacks){
+    const staying=stack.filter(i=>!moving.has(i));
+    if(staying.length) nextStacks.set(key,staying);
+  }
+  for(const stack of stacks.values()){
+    const lift=stack.filter(i=>moving.has(i)).reverse();
+    if(!lift.length) continue;
+    const key=triKey(nextTiles[lift[0]]);
+    const base=nextStacks.get(key)||[];
+    nextStacks.set(key,down?[...lift,...base]:[...base,...lift]);
+  }
+  const next=stateFrom(nextTiles,nextStacks);
+  if(crossedHinges(next)) return {error:'That move would thread one layer through another.'};
+  const creases=[];
+  for(let i=1;i<tiles.length;i++){
+    if(moving.has(i-1)!==moving.has(i)) creases.push(i);
+  }
+  return {state:next,moving,creases,axis:[a,b],down};
+}
+// Look at each shared edge end-on. The two incident stacks provide the
+// circular order of layer ends. Interleaved hinge pairs would cross.
+function crossedHinges(state){
+  const connections=new Map(), ranks=new Map();
+  for(const stack of state.stacks.values()) stack.forEach((i,rank)=>ranks.set(i,rank));
+  for(let i=1;i<state.tiles.length;i++){
+    const [a,b]=hinge(state,i),line=axis(a,b),key=edgeKey(a,b);
+    const position=part=>{
+      const sign=Math.sign(height(avg(state.tiles[part]),line));
+      const level=ranks.get(part)+1;
+      return sign>0?level:-level;
+    };
+    const pair=[position(i-1),position(i)].sort((a,b)=>a-b);
+    if(!connections.has(key)) connections.set(key,[]);
+    const others=connections.get(key);
+    for(const [low,high] of others){
+      if((pair[0]>low&&pair[0]<high)!==(pair[1]>low&&pair[1]<high)) return true;
+    }
+    others.push(pair);
+  }
+  return false;
+}
+function faceTiles(state,strip){
+  return [...state.stacks.values()].map(stack=>{
+    const first=stack[0],last=stack.at(-1);
+    return {v:state.tiles[last],front:strip[last],back:strip[first]};
+  });
+}
+function alignedFaces(cells,turns,mirror){
+  const {tris}=normalize(cells.map(c=>c.v.map(p=>transformLattice(p,turns,mirror))));
+  return tris.map((t,i)=>[triKey(t),cells[i].front,cells[i].back]);
+}
+function faceSignature(faces,swap){
+  return faces.map(([key,front,back])=>key+':'+(swap?back+front:front+back)).sort().join('|');
+}
+function goalSignature(cells,turns=0,flip=false){
+  return faceSignature(alignedFaces(cells,turns,flip),flip);
+}
+function goalOptions(goal){
+  const options=new Set();
+  for(const mirror of [false,true]) for(let turns=0;turns<6;turns++){
+    const faces=alignedFaces(goal,turns,mirror);
+    options.add(faceSignature(faces,false));
+    options.add(faceSignature(faces,true));
+  }
+  return options;
+}
+function matchesGoal(state,puzzle){
+  return state.stacks.size===puzzle.goal.length
+    &&goalOptions(puzzle.goal).has(goalSignature(faceTiles(state,puzzle.strip)));
+}
+const NEAR_MISS={
+  rotated:['Sides need different rotations','Each side matches on its own, but the two sides need different rotations. Find a fold that lets one turn of the paper line up both sides.'],
+  oneColor:['One color off','The outline matches, and only one visible triangle color across the two sides differs from the closest orientation of the goal.'],
+  oneFace:['One side matches','One side lines up with its goal. The other side still has a different color pattern in that same orientation.'],
+  twoColors:['Two colors off','The outline matches, and only two visible triangle colors across the two sides differ from the closest orientation of the goal.'],
+  shape:['Shape matches','The outline lines up with the goal. Check the visible triangle colors on both sides.']
+};
+function nearMiss(state,puzzle){
+  if(state.stacks.size!==puzzle.goal.length) return null;
+  const board=new Map(alignedFaces(faceTiles(state,puzzle.strip),0,false)
+    .map(([key,front,back])=>[key,[front,back]]));
+  let closest=Infinity,rotated=false,oneFace=false;
+  for(const mirror of [false,true]) for(const swap of [false,true]){
+    let frontMatch=false,backMatch=false;
+    for(let turns=0;turns<6;turns++){
+      let frontOff=0,backOff=0;
+      for(const [key,front,back] of alignedFaces(puzzle.goal,turns,mirror)){
+        const tile=board.get(key);
+        if(!tile){frontOff=Infinity;break;}
+        frontOff+=Number(tile[0]!==(swap?back:front));
+        backOff+=Number(tile[1]!==(swap?front:back));
+      }
+      if(!Number.isFinite(frontOff)) continue;
+      if(frontOff+backOff===0)return null;
+      frontMatch||=frontOff===0;backMatch||=backOff===0;
+      closest=Math.min(closest,frontOff+backOff);
+    }
+    rotated||=frontMatch&&backMatch;
+    oneFace||=frontMatch||backMatch;
+  }
+  if(rotated)return 'rotated';
+  if(closest===1)return 'oneColor';
+  if(oneFace)return 'oneFace';
+  if(closest===2)return 'twoColors';
+  return Number.isFinite(closest)?'shape':null;
+}
+function adjacentTile(t,[a,b]){
+  const [c]=t.filter(p=>!eq(p,a)&&!eq(p,b));
+  return [a,b,[a[0]+b[0]-c[0],a[1]+b[1]-c[1]]];
+}
+let shapes=null;
+function shapeCatalog(size){
+  shapes??=[[],[canonicalShape(straight(1))]];
+  for(let n=shapes.length;n<=size;n++){
+    const next=new Map();
+    for(const {tris} of shapes[n-1]){
+      const filled=new Set(tris.map(triKey));
+      for(const t of tris) for(const e of edges(t)){
+        const added=adjacentTile(t,e);
+        if(filled.has(triKey(added))) continue;
+        const canon=canonicalShape([...tris,added]);
+        next.set(canon.key,canon);
+      }
+    }
+    shapes[n]=[...next.values()].sort((a,b)=>a.key.localeCompare(b.key));
+    if(shapes[n].length!==COUNTS[n]) throw Error('Unexpected shape count for '+n+' triangles.');
+  }
+  return shapes;
+}
+function coloredGoal(tris,color='B'){return tris.map(v=>({v,front:color,back:color}));}
+function puzzleFromRecipe(puzzleId,name,strip,recipe,description){
+  let state=stateFrom(straight(strip.length));
+  for(const cmd of parseCommands(recipe)){
+    const next=planFold(state,cmd);
+    if(next.error) throw Error(name+': '+next.error);
+    state=next.state;
+  }
+  return {id:puzzleId,groupId:'first-folds',name,description,strip,goal:faceTiles(state,strip)};
+}
+const FIRST_FOLD_DESCRIPTION='Drag across the crease to bring one triangle over the other. Use Flip to check the other side.';
+function starter(){
+  return {groups:[{id:'first-folds',name:'First Folds'}],puzzles:[
+    puzzleFromRecipe('overlap','First fold','RB','1',FIRST_FOLD_DESCRIPTION),
+    puzzleFromRecipe('two-tone','Two-tone packet','BBRY','1,3RD','The colors on the underside matter.'),
+    puzzleFromRecipe('hex','Blue hexagon','BBBBBBBB','3,6R','Make a six-triangle hexagon.'),
+    puzzleFromRecipe('braid','Across the stack','RGRYYCCBRG','3,6R,9R','Fold the long strip into a compact two-sided shape.'),
+    puzzleFromRecipe('half-hex','Half a hexagon','BBBBBBBBBB','3,6R,9R,1','Build a hexagon, then fold across one of the straight creases to fold the stack in half.'),
+  ],attempts:[],letters:false,creaseNumbers:false,triangleDepth:false,instructions:false,alignSideB:false,reverse:{on:false,w:1/3,h:1/4}};
+}
+const HOME=Object.freeze({x:0,y:0,z:1,r:0,flip:false});
+function cleanView(raw){
+  if(!raw||![raw.x,raw.y,raw.z,raw.r].every(Number.isFinite)||raw.z<.12||raw.z>140||Math.abs(raw.x)>1e6||Math.abs(raw.y)>1e6) throw Error('Invalid camera position.');
+  return {x:raw.x,y:raw.y,z:raw.z,r:mod(Math.round(raw.r),6),flip:!!raw.flip};
+}
+function viewsEqual(a,b){
+  return a.flip===b.flip&&a.r===b.r&&Math.abs(a.x-b.x)<.0001&&Math.abs(a.y-b.y)<.0001&&Math.abs(a.z-b.z)<.0001;
+}
+function puzzleLogic(p){return p.strip+'|'+goalSignature(p.goal);}
+function cleanPuzzle(p,groupId){
+  const strip=String(p?.strip??'').toUpperCase().replace(/\s/g,'');
+  if(!strip||[...strip].some(c=>!PALETTE[c])) throw Error('Use color letters R, G, B, Y, M, C, W or K for the strip.');
+  if(!Array.isArray(p.goal)||!p.goal.length||p.goal.length>MAX_GOAL_SIZE||p.goal.length>strip.length) throw Error('The goal must contain 1–'+MAX_GOAL_SIZE+' triangles and fit within the strip length.');
+  const goal=p.goal.map(c=>{
+    if(!Array.isArray(c?.v)||c.v.length!==3||!PALETTE[c.front]||!PALETTE[c.back]) throw Error('A goal tile is invalid.');
+    const v=c.v.map(p=>{
+      if(!Array.isArray(p)||p.length!==2||!p.every(x=>Number.isSafeInteger(x)&&Math.abs(x)<=1e6)) throw Error('A goal coordinate is invalid.');
+      return p;
+    });
+    if(!edges(v).every(([a,b])=>{
+      const x=a[0]-b[0],y=a[1]-b[1];return x*x+x*y+y*y===1;
+    })) throw Error('Goal triangles must be unit triangles on the grid.');
+    return {v,front:c.front,back:c.back};
+  });
+  const keys=new Set(goal.map(c=>triKey(c.v)));
+  if(keys.size!==goal.length) throw Error('Goal triangles cannot overlap.');
+  const reached=new Set([triKey(goal[0].v)]), queue=[goal[0].v];
+  for(let i=0;i<queue.length;i++) for(const edge of edges(queue[i])){
+    const next=adjacentTile(queue[i],edge),key=triKey(next);
+    if(keys.has(key)&&!reached.has(key)){reached.add(key);queue.push(next);}
+  }
+  if(reached.size!==goal.length) throw Error('Goal triangles must be edge-connected.');
+  const description=p.id==='overlap'&&p.description==='Drag across the crease to bring one triangle over the other. Flip the paper to check the back.'
+    ?FIRST_FOLD_DESCRIPTION:String(p.description??'').slice(0,1000);
+  return {id:string(p.id,id()),groupId,name:string(p.name,'Untitled puzzle'),description,strip,goal};
+}
+function cleanAttempt(a,p){
+  if(!a||typeof a.sequence!=='string') throw Error('A solution is missing its fold sequence.');
+  const commands=parseCommands(a.sequence);
+  const cursor=Number(a.cursor??commands.length);
+  if(!Number.isInteger(cursor)||cursor<0||cursor>commands.length) throw Error('Invalid position in the fold sequence.');
+  // A v1 attempt may still have per-step camera tracks. Keep its last
+  // applied view as a preference and omit camera events from future writes.
+  let view=a.view==null?null:cleanView(a.view);
+  if(!view&&Array.isArray(a.views)){
+    for(let i=cursor;i>=0;i--){
+      if(Array.isArray(a.views[i])&&a.views[i].length){view=cleanView(a.views[i].at(-1));break;}
+    }
+  }
+  const attempt={id:string(a.id,id()),puzzleId:p.id,name:string(a.name,'Attempt'),
+    sequence:commands.map(commandText).join(','),cursor,view,solved:!!a.solved,updated:Number(a.updated)||Date.now()};
+  if(attempt.solved) recheckAttempt(attempt,p);
+  return attempt;
+}
+function recheckAttempt(a,p){
+  const commands=parseCommands(a.sequence);
+  const replay=buildPrefix(p,commands,a.cursor);
+  a.cursor=replay.done;
+  a.solved=matchesGoal(replay.frames.at(-1),p);
+  if(a.solved&&a.cursor<commands.length) a.sequence=commands.slice(0,a.cursor).map(commandText).join(',');
+}
+function cleanReverse(raw){
+  return {on:!!raw?.on,w:clamp(Number(raw?.w)||1/3,.12,.86),h:clamp(Number(raw?.h)||1/4,.12,.86)};
+}
+function validatedCatalog(raw){
+  if(!raw||!Array.isArray(raw.groups)||!Array.isArray(raw.puzzles)||!Array.isArray(raw.attempts)) throw Error('Invalid puzzle catalog.');
+  const groups=raw.groups.map(g=>({id:string(g.id,id()),name:string(g.name,'Imported puzzles')}));
+  const groupIds=new Set(groups.map(g=>g.id));
+  if(groupIds.size!==groups.length) throw Error('Duplicate group ID.');
+  const puzzles=raw.puzzles.map(p=>{
+    if(!groupIds.has(p.groupId)) throw Error('A puzzle is missing its group.');
+    return cleanPuzzle(p,p.groupId);
+  });
+  const byId=new Map(puzzles.map(p=>[p.id,p]));
+  if(byId.size!==puzzles.length) throw Error('Duplicate puzzle ID.');
+  const attempts=raw.attempts.map(a=>{
+    const p=byId.get(a.puzzleId);
+    if(!p) throw Error('An attempt is missing its puzzle.');
+    return cleanAttempt(a,p);
+  });
+  if(new Set(attempts.map(a=>a.id)).size!==attempts.length) throw Error('Duplicate attempt ID.');
+  return {groups,puzzles,attempts,letters:!!raw.letters,creaseNumbers:!!raw.creaseNumbers,
+    triangleDepth:!!raw.triangleDepth,instructions:!!raw.instructions,alignSideB:!!raw.alignSideB,reverse:cleanReverse(raw.reverse)};
+}
+const embedded=JSON.parse($('embedded').textContent);
+const STORAGE='foldline.v1.'+(embedded?.key??'main');
+let savedRaw=null, db, mode='solve', session=null, editor=null, pendingCapture=null;
+const closedGroups={solve:new Set(),create:new Set()};
+const expandedPuzzles=new Set();
+const search={solve:'',create:''};
+function warnSave(err){
+  const notice=$('notice');
+  notice.hidden=false; notice.replaceChildren(node('span','',err),button('Download backup',exportAll));
+}
+function load(){
+  try{
+    savedRaw=localStorage.getItem(STORAGE);
+    if(savedRaw!==null) return validatedCatalog(JSON.parse(savedRaw));
+  }catch(err){warnSave('Saved data could not be read. Download a backup before closing.');}
+  return embedded?validatedCatalog(embedded.catalog):starter();
+}
+function persist(){
+  try{
+    if(localStorage.getItem(STORAGE)!==savedRaw) throw Error('Another tab updated this catalog. Download a backup before reloading.');
+    const next=JSON.stringify(db);
+    localStorage.setItem(STORAGE,next); savedRaw=next;return true;
+  }catch(err){
+    warnSave(err.message.startsWith('Another tab')?err.message:'This browser could not save your changes. Download a backup before closing.');
+    return false;
+  }
+}
+function download(data,name,type='application/json'){
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function sendJSON(kind,payload,name){download(JSON.stringify({schema:'foldline',version:1,kind,...payload},null,2),name+'.json');}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'foldline';}
+function exportAll(){sendJSON('catalog',{catalog:db},'foldline-backup');}
+function exportPuzzle(p){
+  sendJSON('puzzle',{puzzle:p,groupName:db.groups.find(g=>g.id===p.groupId)?.name},slug(p.name)+'.foldline');
+}
+function exportAttempt(p,a){
+  sendJSON('solution',{puzzle:p,groupName:db.groups.find(g=>g.id===p.groupId)?.name,solution:a},slug(p.name)+'-'+slug(a.name)+'.foldline');
+}
+function webApp(){
+  modal('Save as Web App',body=>{
+    const include=node('input');include.type='checkbox';
+    append(body,node('p','muted','Download a standalone copy with your puzzle catalog. Open the HTML file in your browser. When served over HTTPS or localhost, supported browsers can also install it.'),append(node('label','check'),include,node('span','','Include my saved attempts')));
+    return ()=>{saveHtml(include.checked);return true;};
+  },'Download HTML');
+}
+function saveHtml(include){
+  const catalog={...db,attempts:include?db.attempts:[]};
+  const start='<!--CATALOG_START-->',end='<!--CATALOG_END-->';
+  const a=SOURCE.indexOf(start)+start.length,b=SOURCE.indexOf(end,a);
+  const safe=JSON.stringify({key:id(),catalog}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+  download(SOURCE.slice(0,a)+'<script type="application/json" id="embedded">'+safe+'<'+ '/script>'+SOURCE.slice(b),'foldline-web-app.html','text/html');
+}
+function importData(raw){
+  if(raw?.schema!=='foldline'||raw.version!==1) throw Error('Choose a Foldline puzzle, solution or backup JSON file.');
+  const next=copy(db);
+  function group(name){
+    name=string(name,'Imported puzzles');
+    let target=next.groups.find(g=>g.name===name);
+    if(!target){target={id:id(),name};next.groups.push(target);}
+    return target;
+  }
+  function mergePuzzle(rawPuzzle,name){
+    const g=group(name);
+    const parsed=cleanPuzzle(rawPuzzle,g.id);
+    const equivalent=next.puzzles.find(p=>p.id===parsed.id&&puzzleLogic(p)===puzzleLogic(parsed))
+      ?? next.puzzles.find(p=>p.groupId===g.id&&p.name===parsed.name&&puzzleLogic(p)===puzzleLogic(parsed));
+    if(equivalent) return equivalent;
+    if(next.puzzles.some(p=>p.id===parsed.id)) parsed.id=id();
+    next.puzzles.push(parsed);
+    return parsed;
+  }
+  function mergeAttempt(rawAttempt,p){
+    const a=cleanAttempt(rawAttempt,p);
+    if(next.attempts.some(s=>s.id===a.id&&s.puzzleId===a.puzzleId&&s.name===a.name&&s.sequence===a.sequence&&s.cursor===a.cursor&&JSON.stringify(s.view)===JSON.stringify(a.view))) return;
+    if(next.attempts.some(s=>s.id===a.id)) a.id=id();
+    recheckAttempt(a,p);
+    next.attempts.push(a);
+  }
+  if(raw.kind==='catalog'){
+    const received=validatedCatalog(raw.catalog), map=new Map();
+    for(const g of received.groups) group(g.name);
+    for(const p of received.puzzles) map.set(p.id,mergePuzzle(p,received.groups.find(g=>g.id===p.groupId).name));
+    for(const a of received.attempts) mergeAttempt(a,map.get(a.puzzleId));
+  }else if(raw.kind==='puzzle'||raw.kind==='solution'){
+    const p=mergePuzzle(raw.puzzle,raw.groupName);
+    if(raw.kind==='solution') mergeAttempt(raw.solution,p);
+  }else throw Error('This Foldline export type is unsupported.');
+  db=next; persist(); renderLibrary();
+}
+$('fileInput').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';if(!file) return;
+  try{importData(JSON.parse(await file.text()));}catch(err){showError(err.message);}
+};
+function showError(message){modal('Could not complete the action',body=>{body.append(node('p','error',message));});}
+let placingDialogFocus=false;
+function modal(title,fill,label='Save'){
+  dialog.replaceChildren();
+  const heading=node('h2','',title),body=node('div','stack'),error=node('p','error');
+  error.setAttribute('role','alert'); error.hidden=true;
+  const action=fill(body), actions=node('div','row actions');
+  actions.append(button(action?'Cancel':'Close',()=>dialog.close()));
+  if(action) actions.append(button(label,()=>{
+    try{if(action()!==false&&dialog.open&&dialog.firstElementChild===heading) dialog.close();}
+    catch(err){error.textContent=err.message;error.hidden=false;}
+  },'primary'));
+  const field=body.querySelector('[autofocus]')??body.querySelector('input,textarea,select');
+  heading.tabIndex=-1;
+  if(!field) heading.setAttribute('autofocus','');
+  dialog.setAttribute('aria-labelledby','dialog-title');heading.id='dialog-title';
+  append(dialog,heading,body,error,actions);
+  placingDialogFocus=true;
+  try{
+    if(!dialog.open)dialog.showModal();
+    (field??heading).focus();
+  }finally{placingDialogFocus=false;}
+}
+function askName(title,current,save){
+  modal(title,body=>{
+    const input=node('input');input.value=current;input.maxLength=120;input.autofocus=true;
+    append(body,append(node('label','','Name'),input));input.select();
+    input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); dialog.querySelector('.primary').click();}};
+    return ()=>{const name=input.value.trim();if(!name) throw Error('Enter a name.');save(name);};
+  });
+}
+function confirmAction(title,message,task){
+  modal(title,body=>{body.append(node('p','',message));return task;},'Delete');
+}
+const HELP_SEEN=STORAGE+'.helpSeen';
+function seenHelp(){
+  try{return localStorage.getItem(HELP_SEEN)==='1';}catch{return false;}
+}
+function showAbout(atLaunch=false){
+  const mark=node('canvas','about-mark');
+  mark.setAttribute('role','img');
+  mark.setAttribute('aria-label','Six colored triangles forming the Foldline hexagon');
+  const version=document.querySelector('meta[name="foldline-build"]').content;
+  modal('Foldline',body=>{
+    body.classList.add('about-content');
+    append(body,mark,node('p','about-credit','By Geoff Canyon'),
+      node('p','','A puzzle game inspired by the challenge of protein folding'),
+      node('p','about-version','Version 1.0.'+version));
+  });
+  animateLogo(mark);
+  if(atLaunch&&!seenHelp())dialog.addEventListener('close',showHelp,{once:true});
+}
+function showHelp(){
+  try{localStorage.setItem(HELP_SEEN,'1');}catch{/* Help is still available without storage. */}
+  const previews=[];
+  modal('How to play',body=>{
+    const grid=node('div','help-grid');
+    for(const [title,text,scene] of helpDemos()){
+      const preview=node('canvas');
+      preview.setAttribute('aria-hidden','true');
+      let rewind=0;
+      const redraw=t=>{const m=metrics(preview);if(m)scene(m,t);};
+      const play=button('Play demo',()=>{
+        const token=++rewind;
+        runIllustration(preview,3600,t=>{if(token===rewind)redraw(t);});
+      },'','Play the '+title.toLowerCase()+' animation');
+      play.hidden=reduceMotion.matches;
+      const heading=append(node('div','row between'),node('h3','',title),play);
+      grid.append(append(node('section','help-card'),heading,preview,node('p','',text)));
+      previews.push(redraw);
+    }
+    body.append(grid);
+  });
+  for(const redraw of previews)redraw(1);
+}
+// Canvas drawing uses the same exact lattice as the folding rules. Only the
+// transition between two valid flat states is projected through 3-D.
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const canvasMetrics=new WeakMap();
+const hitLists=new WeakMap();
+function metrics(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h) return null;
+  const ratio=Math.min(3,devicePixelRatio||1,8192/Math.max(w,h));
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  }
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
+  const m={ctx,w,h,unit:Math.min(w,h)};
+  canvasMetrics.set(canvas,m);return m;
+}
+function bounds(points){
+  let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;
+  for(const [x,y] of points){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+  return {x:(l+r)/2,y:(t+b)/2,w:r-l,h:b-t};
+}
+function drawTriangle(ctx,pts,color,letter,size,emphasis=false){
+  ctx.beginPath();ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);ctx.lineTo(...pts[2]);ctx.closePath();
+  ctx.fillStyle=PALETTE[color]?.[1]??color;ctx.fill();
+  ctx.lineJoin='round';ctx.lineWidth=emphasis?2.6:1;
+  ctx.strokeStyle=emphasis?'#fff9df':'#20312982';ctx.stroke();
+  if(letter&&size>13){
+    const [x,y]=avg(pts);
+    ctx.font='700 '+clamp(size*.29,8,16)+'px ui-monospace,monospace';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color==='K'?'#fffdf0':'#131d18';
+    ctx.fillText(letter,x,y);
+  }
+}
+function drawMini(canvas,cells,back=false,letters=db?.letters,mirror=back){
+  const m=metrics(canvas);
+  if(!m||!cells.length) return;
+  const geometry=cells.map(c=>c.v.map(p=>xy(mirror?mirrorLattice(p):p)));
+  const box=bounds(geometry.flat());
+  const scale=Math.min((m.w-13)/Math.max(.5,box.w),(m.h-12)/Math.max(.5,box.h),88);
+  const items=geometry.map((t,i)=>({i,pts:t.map(([x,y])=>[m.w/2+(x-box.x)*scale,m.h/2+(y-box.y)*scale])}));
+  for(const {i,pts} of items){
+    const color=back?cells[i].back:cells[i].front;
+    drawTriangle(m.ctx,pts,color,letters?color:null,scale);
+  }
+  hitLists.set(canvas,items);
+}
+function watchCanvas(canvas,redraw){
+  const observer=new ResizeObserver(()=>{if(!canvas.isConnected){observer.disconnect();return;} redraw();});
+  observer.observe(canvas);
+  observers.push(observer);
+  requestAnimationFrame(()=>{if(canvas.isConnected)redraw();});
+}
+let observers=[];
+function resetObservers(){observers.forEach(o=>o.disconnect());observers=[];}
+function inside(p,t){
+  const signed=([a,b])=>(p[0]-b[0])*(a[1]-b[1])-(a[0]-b[0])*(p[1]-b[1]);
+  const s=edges(t).map(signed);
+  return s.every(v=>v>=-.001)||s.every(v=>v<=.001);
+}
+function distanceTo(p,a,b){
+  const dx=b[0]-a[0],dy=b[1]-a[1];
+  const u=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1);
+  return Math.hypot(p[0]-a[0]-dx*u,p[1]-a[1]-dy*u);
+}
+function eventPoint(e,canvas){
+  const box=canvas.getBoundingClientRect();
+  return [e.clientX-box.left,e.clientY-box.top];
+}
+function orientPaper(turns,mirrored){
+  const angle=turns*Math.PI/3,cos=Math.cos(angle),sin=Math.sin(angle);
+  const sign=mirrored?-1:1;
+  return ([x,y])=>[x*sign*cos-y*sin,x*sign*sin+y*cos];
+}
+function localProject(m,ref,view){
+  const motion=view.flipMotion;
+  const orient=orientPaper(view.r,motion?.fromFlip??view.flip);
+  const base=Math.min(84,(m.w-35)/Math.max(ref.w,1),(m.h-30)/Math.max(ref.h,1));
+  const scale=base*view.z;
+  return {scale,point([x,y]){
+    const [u,v]=orient([x-ref.x,y-ref.y]);
+    return [m.w/2+(view.x*m.unit+scale*u)*(motion?.xScale??1),m.h/2+view.y*m.unit+scale*v];
+  }};
+}
+function foldProjection(plan,progress){
+  const [a,b]=plan.axis.map(xy);
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len;
+  const angle=Math.PI*progress, cos=Math.cos(angle),sin=Math.sin(angle);
+  return p=>{
+    const x=p[0]-a[0],y=p[1]-a[1];
+    const normal=-x*uy+y*ux;
+    return {xy:[p[0]+normal*(1-cos)*uy,p[1]-normal*(1-cos)*ux],z:Math.abs(normal)*sin*(plan.down?-1:1)};
+  };
+}
+function paperPanels(state,transition,back=false){
+  const panels=[];
+  const lift=transition&&foldProjection(transition.plan,transition.progress);
+  const motion=transition?.plan.moving;
+  for(const stack of state.stacks.values()){
+    const staying=motion?stack.filter(i=>!motion.has(i)):stack;
+    if(staying.length){
+      const i=back?staying[0]:staying.at(-1);
+      panels.push({i,points:state.tiles[i].map(xy),depth:0,stack:staying});
+    }
+    if(motion){
+      const moving=stack.filter(i=>motion.has(i));
+      if(!moving.length)continue;
+      const reverse=back!==(transition.progress>.5);
+      const i=reverse?moving[0]:moving.at(-1);
+      const p=state.tiles[i].map(v=>lift(xy(v)));
+      panels.push({i,points:p.map(v=>v.xy),depth:p.reduce((total,v)=>total+v.z,0)*(back?-1:1),stack:moving});
+    }
+  }
+  return panels.sort((a,b)=>a.depth-b.depth);
+}
+const CREASE_BADGE={flat:'#fffdf0ed',bent:'#faecc1',ink:'#29382e'};
+const LAYER_BADGE={fill:'#425e50',ink:'#ffffff'};
+function boardBadgeWidth(ctx,text,maxWidth){
+  ctx.font='700 8px system-ui';
+  return Math.min(maxWidth,Math.max(13,ctx.measureText(text).width+7));
+}
+function drawBoardBadge(ctx,text,x,y,fill,ink,maxWidth){
+  const width=boardBadgeWidth(ctx,text,maxWidth);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.beginPath();ctx.roundRect(x-width/2,y-6.5,width,13,6.5);
+  ctx.fillStyle=fill;ctx.fill();
+  ctx.fillStyle=ink;ctx.fillText(text,x,y,width-4);
+}
+function triangleWinding([a,b,c]){
+  return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+}
+function instructionFoldsAway(s,step,back){
+  // The command is stored in the pose just before its replay step. Carry
+  // its direction with the stationary panel of that crease to today's pose.
+  const fixed=step.side==='R'?step.index-1:step.index;
+  const before=s.frames[step.i]?.tiles[fixed],current=s.state.tiles[fixed];
+  const turned=!!(before&&current&&triangleWinding(before)!==triangleWinding(current));
+  return (step.down!==back)!==turned;
+}
+function drawInstructionBadge(ctx,step,x,y,width,away,creaseFill){
+  const dir=away?-1:1;
+  const tip=step.text.length>1?width*.23:0;
+  const apex=y-8*dir,base=y+8*dir;
+  ctx.beginPath();
+  ctx.moveTo(x-tip,apex);ctx.lineTo(x+tip,apex);
+  ctx.lineTo(x+width/2,base);ctx.lineTo(x-width/2,base);
+  ctx.closePath();
+  ctx.fillStyle=step.done?creaseFill:LAYER_BADGE.fill;ctx.fill();
+  ctx.font='700 8px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=step.done?CREASE_BADGE.ink:LAYER_BADGE.ink;
+  ctx.fillText(step.text,x,y+2.5*dir,width-5);
+}
+function instructionMarkers(s){
+  // A locked solution has a fixed endpoint. An editable attempt’s redo
+  // tail can include abandoned steps, so only show its applied prefix.
+  const end=Math.min(s.lockedAt??s.cursor,s.commands.length);
+  const previous=s.instructions;
+  if(previous?.commands===s.commands&&previous.end===end&&previous.cursor===s.cursor)return previous.markers;
+  const markers=new Map();
+  for(let i=0;i<end;i++){
+    const cmd=s.commands[i],existing=markers.get(cmd.index);
+    if(existing&&!existing.done)continue;
+    markers.set(cmd.index,{...cmd,i,done:i<s.cursor,text:(cmd.open?'~':'')+(i+1)});
+  }
+  s.instructions={commands:s.commands,end,cursor:s.cursor,markers};
+  return markers;
+}
+function instructionAtEdge(markers,indices){
+  let step;
+  for(const i of indices){
+    const candidate=markers?.get(i);
+    if(!candidate)continue;
+    if(!step||(step.done
+      ? !candidate.done||candidate.i>step.i
+      : !candidate.done&&candidate.i<step.i)) step=candidate;
+  }
+  return step;
+}
+function drawBoard(s){
+  if(!s?.canvas?.isConnected) return;
+  const m=metrics(s.canvas);
+  if(!m) return;
+  const ctx=m.ctx,view=s.displayView??s.view,back=view.flip, ref=s.ref;
+  const {point,scale}=localProject(m,ref,view);
+  ctx.fillStyle='#7e968347';
+  const dotSpacing=25,dx=mod(view.x*m.unit,dotSpacing),dy=mod(view.y*m.unit,dotSpacing);
+  for(let x=dx;x<m.w;x+=dotSpacing) for(let y=dy;y<m.h;y+=dotSpacing){
+    ctx.beginPath();ctx.arc(x,y,.95,0,TAU);ctx.fill();
+  }
+  const state=s.transition?.origin??s.state;
+  const showBadges=!s.replaying&&!s.transition;
+  const showDepth=showBadges&&db.triangleDepth&&scale>=47;
+  const showCreaseBadges=showBadges&&!s.displayView&&scale>=45;
+  const numberCreases=showCreaseBadges&&db.creaseNumbers;
+  const instructions=showCreaseBadges&&db.instructions?instructionMarkers(s):null;
+  const instructionHits=[];
+  const visible=new Set(),hits=[];
+  for(const [key,stack] of state.stacks){
+    const top=back?stack[0]:stack.at(-1);visible.add(top);
+    const hit={key,top,stack,pts:state.tiles[top].map(p=>point(xy(p)))};
+    hits.push(hit);
+  }
+  const jiggle=s.jiggle||0;
+  ctx.save();ctx.translate(jiggle,0);
+  for(const {i,points,stack} of paperPanels(state,s.transition,back)){
+    const pts=points.map(point);
+    if(pts.every(p=>p[0]<-10)||pts.every(p=>p[0]>m.w+10)||pts.every(p=>p[1]<-10)||pts.every(p=>p[1]>m.h+10)) continue;
+    const color=s.puzzle.strip[i];
+    drawTriangle(ctx,pts,color,db.letters?color:null,scale,!!s.gesture?.start&&s.gesture.start.top===i);
+    if(showDepth&&stack.length>1){
+      const [x,y]=avg(pts);
+      drawBoardBadge(ctx,'×'+stack.length,x+(db.letters?12:0),y+(db.letters?7:0),LAYER_BADGE.fill,LAYER_BADGE.ink,scale*.6);
+    }
+  }
+  const creases=[],markedEdges=new Map();
+  for(let i=1;i<state.tiles.length;i++){
+    const ends=hinge(state,i),[a,b]=ends.map(p=>point(xy(p)));
+    const isVisible=visible.has(i)||visible.has(i-1);
+    const bent=isBent(state,i);
+    creases.push({i,a,b,isVisible,bent});
+    if(s.transition||s.displayView||!isVisible||scale<24) continue;
+    const key=edgeKey(...ends);
+    if(!markedEdges.has(key))markedEdges.set(key,{a,b,bent:false,indices:[]});
+    const mark=markedEdges.get(key);
+    mark.indices.push(i);mark.bent||=bent;
+  }
+  for(const {a,b,bent,indices} of markedEdges.values()){
+    if(bent){
+      ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle='#fff9dcce';ctx.setLineDash([3,3]);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+    }
+    if(numberCreases||instructions){
+      const [x,y]=midpoint(a,b),label=indices.join('/');
+      const fill=bent?CREASE_BADGE.bent:CREASE_BADGE.flat;
+      const step=instructionAtEdge(instructions,indices);
+      let creaseX=x,creaseY=y,creaseWidth=scale*.9,stepX=x,stepY=y;
+      const stepWidth=step?Math.min(scale*.55,Math.max(16,10+step.text.length*5)):0;
+      if(step&&numberCreases){
+        const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+        const dx=(b[0]-a[0])/length,dy=(b[1]-a[1])/length;
+        creaseWidth=boardBadgeWidth(ctx,label,scale*.5);
+        const creaseOffset=2+Math.abs(dx)*creaseWidth/2+Math.abs(dy)*6.5;
+        const stepOffset=2+Math.abs(dx)*stepWidth/2+Math.abs(dy)*8;
+        creaseX-=dx*creaseOffset;creaseY-=dy*creaseOffset;
+        stepX+=dx*stepOffset;stepY+=dy*stepOffset;
+      }
+      if(numberCreases)drawBoardBadge(ctx,label,creaseX,creaseY,fill,CREASE_BADGE.ink,creaseWidth);
+      if(!step)continue;
+      const away=instructionFoldsAway(s,step,back);
+      drawInstructionBadge(ctx,step,stepX,stepY,stepWidth,away,fill);
+      instructionHits.push({step,away,x:stepX+jiggle,y:stepY,width:stepWidth});
+    }
+  }
+  ctx.restore();s.hits=hits;s.creases=creases;s.scale=scale;s.instructionHits=instructionHits;
+  if(!instructionHits.length&&s.canvas.title)s.canvas.title='';
+  if(s.boardLabel) s.boardLabel.textContent=s.state.stacks.size+' visible / '+s.puzzle.strip.length+' triangles';
+  drawReverse(s);
+}
+function drawReverse(s){
+  if(!s.reverse||s.reverse.inset.hidden) return;
+  const {canvas}=s.reverse;
+  const view=s.displayView??s.view,motion=view.flipMotion;
+  // During the flip both views turn around the same screen-vertical axis.
+  const back=!view.flip,mirrored=!(motion?.fromFlip??view.flip);
+  const turns=-view.r,xScale=motion?.xScale??1;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(w<15||h<11) return;
+  const previous=s.reverse.render;
+  if(previous?.state===s.state&&previous.back===back&&previous.turns===turns&&previous.xScale===xScale
+    &&previous.w===w&&previous.h===h&&previous.letters===db.letters) return;
+  const m=metrics(canvas);
+  if(!m) return;
+  const cells=faceTiles(s.state,s.puzzle.strip);
+  const orient=orientPaper(turns,mirrored);
+  const geometry=cells.map(c=>c.v.map(p=>orient(xy(p))));
+  const box=bounds(geometry.flat());
+  const scale=Math.min((m.w-14)/Math.max(.25,box.w),(m.h-10)/Math.max(.25,box.h));
+  geometry.forEach((tile,i)=>{
+    const points=tile.map(([x,y])=>[m.w/2+(x-box.x)*scale*xScale,m.h/2+(y-box.y)*scale]);
+    const color=cells[i][back?'back':'front'];
+    drawTriangle(m.ctx,points,color,db.letters?color:null,scale);
+  });
+  s.reverse.render={state:s.state,back,turns,xScale,w,h,letters:db.letters};
+}
+function addReverseView(s,board){
+  const inset=node('div','reverse-inset'),canvas=node('canvas'),label=node('span','reverse-label','Other side');
+  inset.id='other-side-preview';
+  canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label','Other side of the folded paper');
+  const resize=button('↙',()=>{},'reverse-resize','Drag or use the arrow keys to resize the preview');
+  resize.setAttribute('aria-label','Resize other-side preview');
+  append(inset,label,canvas,resize);board.append(inset);
+  s.reverse={inset,canvas,render:null};
+  const toggle=button('Other side',()=>{
+    db.reverse.on=!db.reverse.on;
+    refresh();persist();
+  },'','Show or hide a fitted preview of what Flip will show');
+  toggle.setAttribute('aria-controls',inset.id);
+  function refresh(){
+    inset.hidden=!db.reverse.on;
+    toggle.setAttribute('aria-pressed',db.reverse.on);
+    renderSize();
+  }
+  function renderSize(){
+    inset.style.width=db.reverse.w*100+'%';
+    inset.style.height=db.reverse.h*100+'%';
+    drawReverse(s);
+  }
+  let drag=null;
+  function size(w,h){
+    db.reverse.w=clamp(w,Math.min(.3,86/board.clientWidth),.86);
+    db.reverse.h=clamp(h,Math.min(.21,55/board.clientHeight),.86);
+    renderSize();
+  }
+  resize.addEventListener('pointerdown',e=>{
+    if(e.button>0) return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,w:db.reverse.w,h:db.reverse.h};
+    resize.setPointerCapture(e.pointerId);
+  });
+  resize.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId) return;
+    size(drag.w+(drag.x-e.clientX)/board.clientWidth,drag.h+(e.clientY-drag.y)/board.clientHeight);
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    resize.addEventListener(name,e=>{
+      if(drag?.id!==e.pointerId) return;
+      drag=null;persist();
+    });
+  }
+  resize.addEventListener('keydown',e=>{
+    const delta={ArrowLeft:[.04,0],ArrowRight:[-.04,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]}[e.key];
+    if(!delta) return;
+    e.preventDefault();
+    size(db.reverse.w+delta[0],db.reverse.h+delta[1]);persist();
+  });
+  refresh();watchCanvas(canvas,()=>drawReverse(s));
+  return toggle;
+}
+
+function boardOverlayToggle(s,preference,label,title){
+  const toggle=button(label,()=>{
+    db[preference]=!db[preference];
+    toggle.setAttribute('aria-pressed',db[preference]);
+    drawBoard(s);persist();
+  },'',title);
+  toggle.setAttribute('aria-pressed',db[preference]);
+  toggle.setAttribute('aria-controls',s.canvas.id);
+  return toggle;
+}
+
+function stripBounds(s,m,view){
+  const {point}=localProject(m,s.ref,view);
+  return bounds(s.state.tiles.flatMap(tile=>tile.map(p=>point(xy(p)))));
+}
+function stripIsVisible(s,m,view){
+  const {x,y,w,h}=stripBounds(s,m,view);
+  const epsilon=1e-7;
+  return Math.abs(x-m.w/2)+w/2<=m.w/2+epsilon
+    &&Math.abs(y-m.h/2)+h/2<=m.h/2+epsilon;
+}
+function keepStripInView(s,m,view){
+  const {x,y,w,h}=stripBounds(s,m,view);
+  if(w>m.w||h>m.h)return view;
+  const dx=clamp(0,w/2-x,m.w-w/2-x),dy=clamp(0,h/2-y,m.h-h/2-y);
+  return {...view,x:view.x+dx/m.unit,y:view.y+dy/m.unit};
+}
+function fitView(s){
+  const m=canvasMetrics.get(s.canvas);
+  if(!m) return {...HOME,r:s.view.r,flip:s.view.flip};
+  const home={...HOME,r:s.view.r,flip:s.view.flip};
+  const box=stripBounds(s,m,home);
+  const z=clamp(Math.min((m.w-40)/Math.max(box.w,1),(m.h-42)/Math.max(box.h,1),2.4),.15,120);
+  return {...home,z,x:(m.w/2-box.x)*z/m.unit,y:(m.h/2-box.y)*z/m.unit};
+}
+function viewWithAnchor(s,view,z,r,anchor,destination=anchor){
+  const m=canvasMetrics.get(s.canvas);
+  if(!m) return view;
+  z=clamp(z,.15,120);
+  const ratio=z/view.z,theta=(r-view.r)*Math.PI/3;
+  const x=anchor[0]-m.w/2-view.x*m.unit,y=anchor[1]-m.h/2-view.y*m.unit;
+  const ox=ratio*(x*Math.cos(theta)-y*Math.sin(theta));
+  const oy=ratio*(x*Math.sin(theta)+y*Math.cos(theta));
+  return {...view,z,r:mod(r,6),x:(destination[0]-m.w/2-ox)/m.unit,y:(destination[1]-m.h/2-oy)/m.unit};
+}
+function flippedView(view){
+  return {...view,x:-view.x,r:mod(-view.r,6),flip:!view.flip};
+}
+function turnedView(s,n){
+  const {view}=s;
+  const [x,y]=orientPaper(n,false)([view.x,view.y]);
+  return {...view,x,y,r:mod(view.r+n,6)};
+}
+function animate(ms,draw,started=null){
+  if(reduceMotion.matches||!ms){draw(1);return Promise.resolve();}
+  return new Promise(resolve=>{
+    function frame(now){
+      if(started===null) started=now;
+      const t=clamp((now-started)/ms,0,1);
+      draw(t*t*(3-2*t));
+      if(t<1) requestAnimationFrame(frame);else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+async function moveView(s,to,ms=180){
+  const from=s.view;
+  if(viewsEqual(from,to)) return;
+  const flipping=from.flip!==to.flip;
+  const turns=mod(to.r-from.r+3,6)-3;
+  const m=canvasMetrics.get(s.canvas);
+  const keepVisible=turns&&!flipping&&from.z===to.z&&m&&stripIsVisible(s,m,from);
+  if(keepVisible)to=keepStripInView(s,m,to);
+  await animate(ms,t=>{
+    if(session!==s) return;
+    const frame=flipping
+      ? {...from,flip:t<.5?from.flip:to.flip,flipMotion:{xScale:Math.cos(t*Math.PI),fromFlip:from.flip}}
+      : {...from,x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t,
+        z:from.z*Math.pow(to.z/from.z,t),r:from.r+turns*t};
+    s.displayView=keepVisible?keepStripInView(s,m,frame):frame;
+    drawBoard(s);
+  });
+  s.displayView=null;s.view={...to};drawBoard(s);
+}
+async function animateFold(s,origin,plan,reverse=false,ms=FOLD_STEP_MS,started=null){
+  await animate(ms,t=>{
+    if(session!==s)return;
+    s.transition={origin,plan,progress:reverse?1-t:t};drawBoard(s);
+  },started);
+  s.transition=null;
+}
+async function twitch(s,text){
+  setMessage(s,text,true);
+  await animate(230,t=>{s.jiggle=Math.sin(t*TAU*3)*(1-t)*9;drawBoard(s);});
+  s.jiggle=0;drawBoard(s);
+}
+async function rejectGesture(s,message){
+  if(s.busy) return;
+  setBusy(s,true);await twitch(s,message);setBusy(s,false);
+}
+function tileAt(s,p){return s.hits?.find(item=>inside(p,item.pts));}
+function buildPrefix(p,commands,count=commands.length){
+  const frames=[stateFrom(straight(p.strip.length))],plans=[];
+  for(let i=0;i<count;i++){
+    const plan=planFold(frames.at(-1),commands[i]);
+    if(plan.error) return {frames,plans,done:i,error:plan.error};
+    plans.push(plan);frames.push(plan.state);
+  }
+  return {frames,plans,done:count};
+}
+function attemptsFor(p){return db.attempts.filter(a=>a.puzzleId===p.id).sort((a,b)=>b.updated-a.updated);}
+function newAttempt(p,name){
+  const existing=new Set(attemptsFor(p).map(a=>a.name));
+  let number=1;while(existing.has('Attempt '+number)) number++;
+  const a={id:id(),puzzleId:p.id,name:name||'Attempt '+number,sequence:'',cursor:0,view:null,solved:false,updated:Date.now()};
+  db.attempts.push(a);return a;
+}
+function writeSession(s,solved=false){
+  if(s.test||s.lockedAt!==null) return;
+  if(!s.attempt&&!s.commands.length&&!solved) return;
+  s.attempt??=newAttempt(s.puzzle);
+  Object.assign(s.attempt,{sequence:s.commands.map(commandText).join(','),cursor:s.cursor,
+    view:cleanView(s.view),solved,updated:Date.now()});
+  return persist();
+}
+function recordView(s){
+  if(s.test||!s.attempt||viewsEqual(s.attempt.view??HOME,s.view)) return;
+  s.attempt.view=cleanView(s.view);persist();
+}
+function setMessage(s,text='',error=false){
+  s.message=text;s.problem=error;
+  if(s.status){s.status.textContent=text;s.status.classList.toggle('error',error);}
+}
+function updateNearMiss(s,solved){
+  const key=solved?null:nearMiss(s.state,s.puzzle);
+  if(s.nearMissKey===key)return;
+  s.nearMissKey=key;
+  const [label,detail]=NEAR_MISS[key]??['',''];
+  s.nearMiss.textContent=label;
+  s.nearMiss.title=detail;
+  s.nearMiss.hidden=!key;
+  s.description.hidden=!s.puzzle.description&&!key;
+}
+function finishPosition(s,{message=true,save=true}={}){
+  const solved=matchesGoal(s.state,s.puzzle);
+  updateNearMiss(s,solved);
+  const earned=solved&&!s.test&&s.lockedAt===null;
+  if(earned)trimFuture(s);
+  const saved=save||earned?writeSession(s,earned):false;
+  if(earned){s.lockedAt=s.cursor;s.savedWin=saved;}
+  if(message){
+    setMessage(s,s.lockedAt!==null
+      ? (s.cursor===s.lockedAt?'Solved. This solution is locked.':'Reviewing the saved solution.')
+      : solved?'Both goal sides match.':'');
+  }
+  return earned;
+}
+function congratulate(s){
+  if(session!==s) return;
+  modal('Congratulations!',body=>{
+    body.classList.add('victory');
+    const art=node('div','victory-art');
+    art.setAttribute('aria-hidden','true');
+    for(let i=0;i<24;i++){
+      const piece=node('i');piece.style.setProperty('--angle',(i*137.5)+'deg');
+      piece.style.setProperty('--distance',(65+i%7*15)+'px');
+      piece.style.setProperty('--paint',Object.values(PALETTE)[i%8][1]);art.append(piece);
+    }
+    const count=s.lockedAt;
+    append(body,art,node('p','','You matched both sides of '+s.puzzle.name+'.'),
+      node('strong','solved',count+' '+(count===1?'move':'moves')+(s.savedWin?' · Solution saved':' · Solution locked in this tab')),
+      button('Back to puzzles',()=>{dialog.close();renderLibrary();},'','Return to the puzzle list'));
+  });
+}
+function setBusy(s,value){
+  s.busy=value;updateControls(s);
+}
+async function changeView(s,view,ms){
+  if(s.busy||s.gesture) return;
+  s.flushWheel?.();
+  setBusy(s,true);
+  await moveView(s,view,ms);
+  if(session!==s) return;
+  recordView(s);setBusy(s,false);
+}
+function openSolve(p,a=null,{test=false}={}){
+  session?.flushWheel?.();resetObservers();editor=null;
+  const commands=parseCommands(a?.sequence??'');
+  const prefix=buildPrefix(p,commands,a?.cursor??0);
+  session={puzzle:p,attempt:a,test,commands,cursor:prefix.done,frames:prefix.frames,plans:prefix.plans,
+    state:prefix.frames.at(-1),view:{...(a?.view??HOME)},ref:bounds(prefix.frames[0].tiles.flat().map(xy)),busy:false,
+    away:false,pan:false,replaying:false,pointers:new Map(),message:'',blocked:prefix.error?prefix.done:null,
+    lockedAt:a?.solved&&!prefix.error?prefix.done:null};
+  if(!test) expandedPuzzles.add(p.id);
+  renderSolve(session);
+  if(finishPosition(session,{message:!prefix.error,save:false})) congratulate(session);
+  else if(prefix.error) setMessage(session,'Paused at step '+(prefix.done+1)+'. '+prefix.error,true);
+  updateControls(session);
+}
+async function addFold(s,command,knownPlan){
+  if(s.busy||s.lockedAt!==null) return;
+  s.flushWheel?.();
+  setBusy(s,true);
+  const plan=knownPlan??planFold(s.state,command);
+  if(plan.error){await twitch(s,plan.error);setBusy(s,false);return;}
+  const origin=s.state;
+  s.commands.splice(s.cursor,0,command);
+  s.frames.splice(s.cursor+1);
+  s.plans.splice(s.cursor);
+  s.frames.push(plan.state);s.plans.push(plan);
+  s.cursor++;s.blocked=null;
+  await animateFold(s,origin,plan);
+  if(session!==s) return;
+  s.state=plan.state;
+  const earned=finishPosition(s);
+  if(!s.message&&plan.creases.length>1) setMessage(s,'Folded creases '+plan.creases.join(', ')+'.');
+  drawBoard(s);setBusy(s,false);
+  if(earned) congratulate(s);
+}
+async function stepBack(s,ms,started){
+  if(!s.cursor) return false;
+  const i=s.cursor-1;
+  await animateFold(s,s.frames[i],s.plans[i],true,ms,started);
+  if(session!==s) return false;
+  s.cursor=i;s.blocked=null;s.state=s.frames[i];drawBoard(s);
+  return true;
+}
+async function stepForward(s,ms,started){
+  if(s.cursor>=s.commands.length) return false;
+  const plan=planFold(s.state,s.commands[s.cursor]);
+  if(plan.error){
+    s.blocked=s.cursor;
+    await twitch(s,'Step '+(s.cursor+1)+' ('+commandText(s.commands[s.cursor])+') is blocked. '+plan.error);
+    return false;
+  }
+  const origin=s.state;s.plans[s.cursor]=plan;s.frames[s.cursor+1]=plan.state;
+  await animateFold(s,origin,plan,false,ms,started);
+  if(session!==s) return false;
+  s.state=plan.state;s.cursor++;s.blocked=null;drawBoard(s);
+  return true;
+}
+function replayStepDuration(steps){
+  if(steps<=3)return FOLD_STEP_MS;
+  if(steps>=30)return FOLD_STEP_MS*.4;
+  const firstRange=steps<=10;
+  const t=firstRange?(steps-3)/7:(steps-10)/20;
+  const smooth=t*t*(3-2*t);
+  return FOLD_STEP_MS*(firstRange?1-.4*smooth:.6-.2*smooth);
+}
+async function moveCursor(s,target,play=false){
+  if(s.busy){
+    if(play&&s.playing) s.stop=true;
+    return;
+  }
+  target=clamp(target,0,s.lockedAt??s.commands.length);
+  if(!play&&s.cursor===target) return;
+  s.flushWheel?.();
+  // Share one clock so frame rounding does not add a delay to each step.
+  let started=performance.now();
+  s.replaying=true;s.playing=play;s.stop=false;
+  let failed=false;
+  if(play){
+    s.cursor=0;s.state=s.frames[0];s.blocked=null;
+  }
+  const stepMs=replayStepDuration(Math.abs(target-s.cursor));
+  setBusy(s,true);drawBoard(s);
+  while(session===s&&!s.stop&&s.cursor!==target){
+    if(s.cursor<target&&!s.test&&s.lockedAt===null&&matchesGoal(s.state,s.puzzle)) break;
+    const advanced=s.cursor<target?await stepForward(s,stepMs,started):await stepBack(s,stepMs,started);
+    started+=stepMs;
+    if(!advanced){failed=true;break;}
+    updateControls(s);
+  }
+  if(session!==s) return;
+  s.replaying=false;s.playing=false;
+  const earned=finishPosition(s,{message:!failed});
+  setBusy(s,false);drawBoard(s);
+  if(earned) congratulate(s);
+}
+function trimFuture(s){
+  s.commands.length=s.cursor;
+  s.frames.length=s.cursor+1;s.plans.length=s.cursor;s.blocked=null;
+}
+function clearFuture(s){
+  if(s.busy||s.lockedAt!==null||s.cursor===s.commands.length) return;
+  trimFuture(s);
+  finishPosition(s);updateControls(s);
+}
+function editSequence(s){
+  if(s.busy||s.lockedAt!==null) return;
+  modal('Edit fold sequence',body=>{
+    const input=node('textarea','mono');input.value=s.commands.map(commandText).join(', ');input.spellcheck=false;input.autofocus=true;
+    input.title='Enter crease commands separated by commas or spaces';
+    append(body,append(node('label','','Fold commands'),input),node('small','muted','Use commas or spaces. Example  2, 5RD, ~5'));
+    return ()=>{
+      const commands=parseCommands(input.value);
+      let shared=0;
+      while(shared<commands.length&&shared<s.commands.length&&commandText(commands[shared])===commandText(s.commands[shared])) shared++;
+      if(shared===commands.length&&shared===s.commands.length) return;
+      s.commands=commands;
+      s.cursor=Math.min(s.cursor,shared);s.frames.length=s.cursor+1;s.plans.length=s.cursor;s.blocked=null;
+      s.state=s.frames[s.cursor];finishPosition(s);updateControls(s);drawBoard(s);
+    };
+  },'Apply sequence');
+}
+async function copySequence(s){
+  const text=s.commands.slice(0,s.lockedAt??s.commands.length).map(commandText).join(',');
+  try{await navigator.clipboard.writeText(text);setMessage(s,'Fold sequence copied.');}
+  catch{modal('Copy fold sequence',body=>{
+    const t=node('textarea','mono');t.readOnly=true;t.value=text;body.append(t);requestAnimationFrame(()=>t.select());
+  });}
+}
+function updateControls(s){
+  if(!s.sequence) return;
+  const fragment=document.createDocumentFragment();
+  const start=button('Start',()=>moveCursor(s,0),s.cursor===0?'position':'','Go to the start');start.disabled=s.busy;
+  if(s.cursor===0) start.setAttribute('aria-current','step');
+  fragment.append(start);
+  s.commands.forEach((c,i)=>{
+    const cls=(i>=s.cursor?'future ':'')+(i+1===s.cursor?'position ':'')+(s.blocked===i?'blocked':'');
+    const b=button(commandText(c),()=>moveCursor(s,i+1),cls,'Go to step '+(i+1));
+    b.disabled=s.busy||(s.lockedAt!==null&&i>=s.lockedAt);
+    if(i+1===s.cursor)b.setAttribute('aria-current','step');
+    fragment.append(b);
+  });
+  const old=s.sequence.scrollLeft;s.sequence.replaceChildren(fragment);s.sequence.scrollLeft=old;
+  if(!s.busy||s.playing){
+    const current=s.sequence.querySelector('.position');
+    if(current&&current.offsetLeft+s.sequence.offsetLeft+current.offsetWidth>s.sequence.scrollLeft+s.sequence.clientWidth)
+      s.sequence.scrollLeft=Math.max(0,current.offsetLeft-s.sequence.clientWidth/2);
+  }
+  const locked=s.lockedAt!==null;
+  s.undo.disabled=s.busy||locked||!s.cursor;s.redo.disabled=s.busy||locked||s.cursor===s.commands.length;
+  s.trim.disabled=s.busy||locked||s.cursor===s.commands.length;
+  s.play.disabled=(s.busy&&!s.playing)||!(s.lockedAt??s.commands.length);
+  s.play.textContent=s.playing?'Stop':'Play';
+  s.play.title=s.playing?'Stop playback after the current move':'Replay folds from the start at the current view';
+  for(const b of s.lockDuring) b.disabled=s.busy;
+  s.edit.disabled=s.busy||locked;s.awayButton.disabled=s.busy||locked;
+  s.attemptTitle.textContent=s.test?'Test fold · Puzzle saved':(s.attempt?.name??'New attempt')+(locked?' · Solved':'');
+}
+function renderSolve(s){
+  main.replaceChildren();navState(s.test?'create':'solve');
+  const wrap=node('section','workspace');
+  const back=button(s.test?'‹ Editor':'‹ Puzzles',()=>{
+    if(s.busy) return;
+    if(s.test){
+      const {draft,source,history,position,color}=pendingCapture;
+      openEditor(draft,source,history,position,color);
+    }
+    else renderLibrary();
+  },'quiet',s.test?'Return to the puzzle editor':'Return to the puzzle list');
+  const top=node('div','row between'), title=node('div','stack');
+  const titleRow=append(node('div','row'),node('h1','',s.puzzle.name));
+  s.attemptTitle=node('small','muted');
+  append(title,titleRow,s.attemptTitle);
+  s.menu=s.test
+    ?button('Use this fold as goal',()=>captureGoal(s),'','Save the current folded shape and both visible color patterns as the goal')
+    :button('Attempts',()=>attemptMenu(s),'','Open or manage named attempts for this puzzle');
+  append(top,append(node('div','row'),back,title),s.menu);
+  const targets=node('div','targets solve-targets');
+  for(const opposite of [false,true]){
+    const label=node('span','',opposite?'Goal · Side B':'Goal · Side A'), canvas=node('canvas');
+    canvas.setAttribute('aria-label',label.textContent);canvas.setAttribute('role','img');
+    const card=append(node('div','target'),label,canvas);
+    const draw=()=>drawMini(canvas,s.puzzle.goal,opposite,db.letters,opposite&&!db.alignSideB);
+    if(opposite){
+      canvas.id='goal-side-b';
+      const align=button('↶',()=>{
+        db.alignSideB=!db.alignSideB;
+        align.setAttribute('aria-pressed',db.alignSideB);
+        draw();persist();
+      },'goal-align','Flip the Side B preview left to right to compare with Side A');
+      align.setAttribute('aria-label','Align Side B with Side A');
+      align.setAttribute('aria-pressed',db.alignSideB);
+      align.setAttribute('aria-controls',canvas.id);
+      card.append(align);
+    }
+    targets.append(card);
+    watchCanvas(canvas,draw);
+  }
+  const history=node('div','timeline'), hControls=node('div','row');
+  s.sequence=node('div','sequence');s.sequence.setAttribute('aria-label','Fold sequence');
+  s.undo=button('Undo',()=>moveCursor(s,s.cursor-1),'','Undo one fold (Ctrl/⌘+Z)');
+  s.redo=button('Redo',()=>moveCursor(s,s.cursor+1),'','Redo one fold (Shift+Ctrl/⌘+Z)');
+  s.play=button('Play',()=>moveCursor(s,s.commands.length,true));
+  s.trim=button('Clear future',()=>clearFuture(s),'','Remove all folds after the current step');
+  s.edit=button('Edit sequence',()=>editSequence(s),'','Type or paste a fold sequence');
+  const copySteps=button('Copy',()=>copySequence(s),'','Copy fold sequence');
+  append(hControls,s.undo,s.redo,s.play,s.trim,node('span','spacer'),s.edit,copySteps);
+  append(history,s.sequence,hControls);
+  const board=node('div','board');s.canvas=node('canvas');s.canvas.id='fold-board';s.canvas.tabIndex=0;s.canvas.setAttribute('aria-label','Paper folding board');
+  s.boardLabel=node('span','board-label');append(board,s.canvas,s.boardLabel);
+  const controls=node('div','controls'), turn=(n)=>changeView(s,turnedView(s,n));
+  const zoom=(n)=>{
+    const m=canvasMetrics.get(s.canvas);
+    if(m) changeView(s,viewWithAnchor(s,s.view,s.view.z*n,s.view.r,[m.w/2,m.h/2]),95);
+  };
+  const flip=button('Flip',()=>changeView(s,flippedView(s.view)),'','Flip over around a vertical axis (F)');
+  const left=button('↶ 60°',()=>turn(-1),'','Rotate left');
+  const right=button('↷ 60°',()=>turn(1),'','Rotate right');
+  const less=button('−',()=>zoom(1/1.69),'','Zoom out'),more=button('+',()=>zoom(1.69),'','Zoom in');
+  const fit=button('Fit',()=>changeView(s,fitView(s)),'','Center and fit the current shape');
+  const pan=button('Pan',()=>{s.pan=!s.pan;pan.setAttribute('aria-pressed',s.pan);},'','Drag anywhere on the board to move the view');
+  s.awayButton=button('Fold away',()=>{s.away=!s.away;s.awayButton.setAttribute('aria-pressed',s.away);},'','Fold underneath the paper while this switch is on');
+  for(const b of [pan,s.awayButton])b.setAttribute('aria-pressed','false');
+  s.lockDuring=[back,s.menu,flip,left,right,less,more,fit,pan];
+  const reverse=addReverseView(s,board);
+  const creaseNumbers=boardOverlayToggle(s,'creaseNumbers','Crease numbers','Show the original crease numbers on the board');
+  const triangleDepth=boardOverlayToggle(s,'triangleDepth','Triangle depth','Show the number of layers in each stack');
+  const instructions=boardOverlayToggle(s,'instructions','Instructions','Show fold step markers and directions on the board');
+  append(controls,flip,left,right,less,more,fit,pan,s.awayButton,reverse,creaseNumbers,triangleDepth,instructions);
+  s.status=node('p','message');s.status.setAttribute('role','status');
+  append(wrap,top,targets,history,board,controls,s.status);
+  s.description=node('p','puzzle-description muted');
+  if(s.puzzle.description)s.description.append(node('span','',s.puzzle.description+' '));
+  s.nearMiss=node('span','near-miss');
+  s.nearMiss.tabIndex=0;s.nearMiss.setAttribute('role','status');s.nearMiss.hidden=true;
+  s.description.append(s.nearMiss);s.description.hidden=!s.puzzle.description;
+  wrap.append(s.description);
+  main.append(wrap);
+  watchCanvas(s.canvas,()=>drawBoard(s));bindGesture(s);updateControls(s);
+}
+function attemptOptions(p,a){
+  modal(a.name,body=>{
+    append(body,append(node('div','row'),
+      button('Rename',()=>askName('Rename attempt',a.name,name=>{
+        a.name=name;persist();
+        if(session) updateControls(session);else renderLibrary();
+      }),'','Change this attempt’s name'),
+      button('Duplicate',()=>{
+        const duplicate={...copy(a),id:id(),name:a.name+' copy',updated:Date.now()};
+        if(a.solved){duplicate.cursor=Math.max(0,a.cursor-1);duplicate.solved=false;}
+        db.attempts.push(duplicate);persist();dialog.close();openSolve(p,duplicate);
+      },'','Create an editable copy of this attempt'),
+      button('Export',()=>exportAttempt(p,a),'','Download this attempt and its puzzle as JSON'),
+      button('Delete',()=>confirmAction('Delete attempt','Delete “'+a.name+'”?',()=>{
+        db.attempts=db.attempts.filter(item=>item!==a);persist();dialog.close();
+        if(session?.attempt===a) openSolve(p,attemptsFor(p)[0]??null);
+        else if(!session) renderLibrary();
+      }),'danger','Delete this saved attempt')));
+  });
+}
+function attemptMenu(s){
+  const p=s.puzzle;
+  modal('Solution attempts',body=>{
+    const name=node('input');name.maxLength=120;name.placeholder='Name for a new attempt';name.title='Optional name for a fresh attempt';
+    const make=()=>{
+      const a=newAttempt(p,name.value.trim());persist();dialog.close();openSolve(p,a);
+    };
+    append(body,append(node('div','row'),name,button('New attempt',make,'primary','Start a new named solution')));
+    for(const a of attemptsFor(p)){
+      const current=a===s.attempt;
+      const title=a.name+(a.solved?' · Solved':'')+(current?' · Open':'');
+      append(body,append(node('div','row'),
+        button(title,()=>{dialog.close();openSolve(p,a);},'','Open '+a.name),
+        treeMenu(a.name+' options',()=>attemptOptions(p,a))));
+    }
+    if(!attemptsFor(p).length) body.append(node('small','muted','A named attempt will be saved when you make your first fold.'));
+    body.append(button('Export puzzle',()=>exportPuzzle(p),'','Download the puzzle as JSON'));
+  });
+}
+function puzzleSolveMenu(p){
+  modal(p.name,body=>{
+    append(body,append(node('div','row'),
+      button('New Solution',()=>{dialog.close();openSolve(p);},'primary','Start a fresh attempt'),
+      button('Export solutions',()=>exportGroupContent(p.groupId,[p],true),'','Download this puzzle and its saved attempts'),
+      button('Export puzzle',()=>exportPuzzle(p),'','Download the puzzle as JSON')));
+  });
+}
+function foldAcross(s,from,to,sweepAway){
+  if(s.lockedAt!==null) return;
+  const down=s.view.flip!==sweepAway;
+  const first=down?from.stack:from.stack.slice().reverse();
+  const dest=down?to.stack:to.stack.slice().reverse();
+  const candidates=[];
+  for(let i=1;i<s.state.tiles.length;i++){
+    for(const side of ['L','R']){
+      const source=side==='R'?i:i-1, fixed=side==='R'?i-1:i;
+      const a=first.indexOf(source),b=dest.indexOf(fixed);
+      if(a!==-1&&b!==-1) candidates.push({cmd:{index:i,side,down,open:false},a,b});
+    }
+  }
+  candidates.sort((a,b)=>a.a-b.a||a.b-b.b||a.cmd.index-b.cmd.index);
+  let failure='Drag across a crease joining two triangles.';
+  for(const {cmd} of candidates){
+    const plan=planFold(s.state,cmd);
+    if(!plan.error){void addFold(s,cmd,plan);return;}
+    failure=plan.error;
+  }
+  void rejectGesture(s,failure);
+}
+function nearbyCreases(s,p,limit){
+  return (s.creases??[]).filter(c=>c.isVisible).map(c=>({...c,distance:distanceTo(p,c.a,c.b)}))
+    .filter(c=>c.distance<=limit).sort((a,b)=>a.distance-b.distance||Number(b.bent)-Number(a.bent));
+}
+function foldArea(state,moving){
+  const vertices=[...moving].flatMap(i=>state.tiles[i]);
+  let smallest=Infinity;
+  // Measure in triangle edge lengths and row heights. Try each lattice axis
+  // so a one-row strip stays zero regardless of which way it lies.
+  for(let turn=0;turn<3;turn++){
+    const {w,h}=bounds(vertices.map(point=>{
+      const [x,y]=transformLattice(point,turn,false);
+      return [x+y/2,y];
+    }));
+    smallest=Math.min(smallest,Math.max(0,w-1)*Math.max(0,h-1));
+  }
+  return smallest;
+}
+function foldAtCrease(s,index,sweepAway){
+  const down=s.view.flip!==sweepAway;
+  let best=null,failure;
+  for(const side of ['L','R']){
+    const cmd={index,side,down,open:false},plan=planFold(s.state,cmd);
+    if(plan.error){failure=plan.error;continue;}
+    const area=foldArea(s.state,plan.moving);
+    if(!best||area<best.area||(area===best.area&&plan.moving.size<best.plan.moving.size)){
+      best={cmd,plan,area};
+    }
+  }
+  if(best)void addFold(s,best.cmd,best.plan);
+  else void rejectGesture(s,failure);
+}
+function openNear(s,p){
+  if(s.lockedAt!==null) return;
+  const folded=nearbyCreases(s,p,clamp(s.scale*.21,8,19)).find(c=>c.bent);
+  if(!folded){void rejectGesture(s,'There’s no folded crease to open here.');return;}
+  const index=folded.i,stack=s.state.stacks.get(s.state.keys[index]);
+  const near=s.view.flip?stack:stack.slice().reverse();
+  const sides=near.indexOf(index)<near.indexOf(index-1)?['R','L']:['L','R'];
+  for(const down of [s.view.flip,!s.view.flip]) for(const side of sides){
+    const cmd={index,side,down,open:true},plan=planFold(s.state,cmd);
+    if(!plan.error){void addFold(s,cmd,plan);return;}
+  }
+  void rejectGesture(s,'The layers are locked at that crease.');
+}
+function zoomGesture(p1,p2){
+  return {center:midpoint(p1,p2),angle:Math.atan2(p2[1]-p1[1],p2[0]-p1[0]),distance:Math.max(8,Math.hypot(p2[0]-p1[0],p2[1]-p1[1]))};
+}
+function bindGesture(s){
+  const c=s.canvas;
+  let lastTap=null, wheelTimer=null;
+  const flushWheel=()=>{
+    if(wheelTimer!==null){clearTimeout(wheelTimer);wheelTimer=null;recordView(s);}
+  };
+  s.flushWheel=flushWheel;
+  c.addEventListener('contextmenu',e=>e.preventDefault());
+  c.addEventListener('wheel',e=>{
+    e.preventDefault();
+    if(s.busy||s.gesture) return;
+    const scale=e.deltaMode===1?15:e.deltaMode===2?120:1;
+    const p=eventPoint(e,c);
+    if(e.shiftKey){
+      const m=canvasMetrics.get(c);if(!m) return;
+      s.view={...s.view,x:s.view.x-(e.deltaX||e.deltaY)*scale/m.unit};
+    }else s.view=viewWithAnchor(s,s.view,s.view.z*Math.exp(-e.deltaY*scale*.004),s.view.r,p);
+    drawBoard(s);clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(()=>{wheelTimer=null;if(session===s) recordView(s);},180);
+  },{passive:false});
+  c.addEventListener('pointerdown',e=>{
+    if(s.busy||(e.pointerType==='mouse'&&e.button!==0&&e.button!==1)) return;
+    e.preventDefault();flushWheel();c.focus({preventScroll:true});
+    const p=eventPoint(e,c);c.setPointerCapture(e.pointerId);s.pointers.set(e.pointerId,p);
+    if(s.pointers.size>=2){
+      const [a,b]=s.pointers.values();
+      s.gesture={kind:'pinch',initial:zoomGesture(a,b),view:{...s.view}};lastTap=null;drawBoard(s);return;
+    }
+    const start=tileAt(s,p);
+    const double=lastTap&&performance.now()-lastTap.time<360&&Math.hypot(p[0]-lastTap.p[0],p[1]-lastTap.p[1])<23;
+    const under=s.away||e.shiftKey;
+    s.gesture={kind:s.pan||s.lockedAt!==null||e.button===1||(!start&&!double)?'pan':'fold',p,view:{...s.view},start,double,under,down:under||!!double,didMove:false,to:null,pointerType:e.pointerType};
+    drawBoard(s);
+  });
+  c.addEventListener('pointerleave',()=>{c.title='';});
+  c.addEventListener('pointermove',e=>{
+    if(!s.pointers.has(e.pointerId)||!s.gesture){
+      if(e.pointerType==='mouse'&&s.instructionHits?.length){
+        const [x,y]=eventPoint(e,c);
+        const hit=s.instructionHits.find(mark=>Math.abs(x-mark.x)<=mark.width/2&&Math.abs(y-mark.y)<=8);
+        const step=hit?.step;
+        const title=step?'Step '+(step.i+1)+': '+(step.open
+          ? 'Unfold crease '+step.index+(hit.away?' away from you':' toward you')
+          : 'Fold '+(hit.away?'under':'over')+' at crease '+step.index)
+          +(step.done?' · done':' · pending'):'';
+        if(c.title!==title)c.title=title;
+      }
+      return;
+    }
+    if(c.title)c.title='';
+    const p=eventPoint(e,c);s.pointers.set(e.pointerId,p);
+    const g=s.gesture,m=canvasMetrics.get(c);
+    if(!m) return;
+    if(g.kind==='pinch'){
+      if(s.pointers.size<2) return;
+      const [a,b]=s.pointers.values(), current=zoomGesture(a,b);
+      const turns=Math.round(mod(current.angle-g.initial.angle+Math.PI,TAU)/Math.PI*3-3);
+      const z=g.view.z*(current.distance/g.initial.distance)**2;
+      s.view=viewWithAnchor(s,g.view,z,g.view.r+turns,g.initial.center,current.center);
+      if(turns&&stripIsVisible(s,m,g.view)){
+        // A deliberate pan or zoom can crop the strip even during a twist.
+        const withoutTurn=viewWithAnchor(s,g.view,z,g.view.r,g.initial.center,current.center);
+        if(stripIsVisible(s,m,withoutTurn))s.view=keepStripInView(s,m,s.view);
+      }
+    }else{
+      const dx=p[0]-g.p[0],dy=p[1]-g.p[1];
+      if(Math.hypot(dx,dy)>=(g.pointerType==='mouse'?4:7)) g.didMove=true;
+      if(g.didMove&&g.kind==='pan') s.view={...g.view,x:g.view.x+dx/m.unit,y:g.view.y+dy/m.unit};
+      if(g.didMove&&g.kind==='fold'&&g.start&&!g.to){
+        const tile=tileAt(s,p);
+        if(tile&&tile.key!==g.start.key&&edges(g.start.pts).some(([a,b])=>tile.pts.some(x=>distanceTo(x,a,a)<.05)&&tile.pts.some(x=>distanceTo(x,b,b)<.05))){
+          g.to=tile;
+        }
+      }
+    }
+    drawBoard(s);
+  });
+  function finish(e,cancel){
+    if(!s.pointers.has(e.pointerId)||!s.gesture) return;
+    const g=s.gesture,p=eventPoint(e,c);
+    s.pointers.delete(e.pointerId);
+    if(g.kind==='pinch'&&s.pointers.size) return;
+    s.gesture=null;drawBoard(s);
+    if(g.kind==='pinch'||g.kind==='pan'&&g.didMove){
+      recordView(s);lastTap=null;return;
+    }
+    if(cancel){lastTap=null;return;}
+    if(!g.didMove&&!s.pan&&s.lockedAt===null&&e.button===0){
+      const crease=nearbyCreases(s,p,clamp(s.scale*.12,5,12))[0];
+      if(crease&&!crease.bent){
+        lastTap=null;foldAtCrease(s,crease.i,g.under||e.shiftKey);
+      }else if(g.double){lastTap=null;openNear(s,p);}
+      else lastTap={time:performance.now(),p};
+      return;
+    }
+    lastTap=null;
+    if(g.kind==='fold'&&g.start){
+      const to=g.to??tileAt(s,p);
+      if(to&&to.key!==g.start.key) foldAcross(s,g.start,to,g.down);
+      else if(g.didMove) void rejectGesture(s,'Drag into the neighboring triangle to make a fold.');
+    }
+  }
+  c.addEventListener('pointerup',e=>finish(e,false));
+  c.addEventListener('pointercancel',e=>finish(e,true));
+  c.addEventListener('lostpointercapture',e=>finish(e,true));
+}
+document.addEventListener('keydown',e=>{
+  const s=session;
+  if(!s||s.busy||dialog.open||e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const key=e.key.toLowerCase();
+  if((e.metaKey||e.ctrlKey)&&(key==='z'||key==='y')){
+    if(s.lockedAt!==null) return;
+    e.preventDefault();
+    void moveCursor(s,clamp(s.cursor+(key==='y'||e.shiftKey?1:-1),0,s.commands.length));
+  }else if(key==='f'||key==='['||key===']'){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    e.preventDefault();
+    void changeView(s,key==='f'?flippedView(s.view):turnedView(s,key==='['?-1:1));
+  }
+});
+function navState(selected){
+  $('solveNav').setAttribute('aria-pressed',selected==='solve');
+  $('createNav').setAttribute('aria-pressed',selected==='create');
+}
+function navTo(target){
+  if(session?.busy) return;
+  if(editor?.dirty) writeDraft(editor);
+  mode=target;renderLibrary();
+}
+$('solveNav').onclick=()=>navTo('solve');
+$('createNav').onclick=()=>navTo('create');
+$('about').onclick=()=>showAbout();
+$('help').onclick=showHelp;
+const searchClosedGroups={solve:new Set(),create:new Set()};
+const attemptThumbnails=new WeakMap();
+function thumbnail(cells){
+  const canvas=node('canvas','thumb');canvas.setAttribute('aria-hidden','true');
+  watchCanvas(canvas,()=>drawMini(canvas,cells,false,false));
+  return canvas;
+}
+function attemptThumbnail(p,a){
+  const key=a.sequence+'|'+a.cursor+'|'+p.strip;
+  const cached=attemptThumbnails.get(a);
+  if(cached?.key===key) return thumbnail(cached.cells);
+  const {frames}=buildPrefix(p,parseCommands(a.sequence),a.cursor);
+  const cells=faceTiles(frames.at(-1),p.strip);
+  attemptThumbnails.set(a,{key,cells});return thumbnail(cells);
+}
+function groupPuzzles(groupId){return db.puzzles.filter(p=>p.groupId===groupId);}
+function newPuzzleInGroup(group){
+  openEditor({id:id(),groupId:group.id,name:'Untitled puzzle',description:'',strip:'RRBB',goal:coloredGoal(straight(2))},null);
+}
+function treeChevron(){
+  const glyph=node('span','tree-chevron');glyph.setAttribute('aria-hidden','true');return glyph;
+}
+function countLabel(count,singular){return count+' '+singular+(count===1?'':'s');}
+function treeStar(done){
+  const star=node('span','tree-star'+(done?' done':''),done?'★':'☆');star.setAttribute('aria-hidden','true');return star;
+}
+function treeMenu(label,task){
+  const b=button('…',task,'tree-menu',label);b.setAttribute('aria-label',label);return b;
+}
+function moveTreeItem(kind,source,target,after,groupId){
+  const list=kind==='group'?db.groups:db.puzzles;
+  const item=list.find(x=>x.id===source);
+  if(!item||target===source) return;
+  if(kind==='puzzle') item.groupId=groupId??item.groupId;
+  list.splice(list.indexOf(item),1);
+  const next=list.findIndex(x=>x.id===target);
+  list.splice(next<0?list.length:next+Number(after),0,item);persist();
+}
+function closestTreeRow(rows,y){
+  let best=null,bestDistance=Infinity;
+  for(const row of rows){
+    const rect=row.getBoundingClientRect();
+    const distance=Math.max(rect.top-y,y-rect.bottom,0);
+    if(distance<bestDistance){best=row;bestDistance=distance;}
+  }
+  return best;
+}
+function treeDropTarget(kind,item,listing,x,y){
+  const hovered=document.elementFromPoint(x,y);
+  if(hovered?.closest('.groups')!==listing) return null;
+  const group=hovered.closest('[data-tree-group]')??closestTreeRow(
+    [...listing.children].filter(row=>row.dataset.treeGroup),y);
+  if(!group)return null;
+  const groupId=group.dataset.treeGroup;
+  if(kind==='group'){
+    if(groupId===item.id)return null;
+    const rect=group.getBoundingClientRect();
+    return {groupId,targetId:groupId,rect,after:y>rect.top+rect.height/2};
+  }
+  const puzzles=[...group.querySelectorAll('[data-tree-puzzle]')];
+  const body=hovered.closest('.tree-body');
+  const puzzle=hovered.closest('[data-tree-puzzle]')??(body?closestTreeRow(puzzles,y):null);
+  if(puzzle?.dataset.treePuzzle===item.id) return null;
+  const anchor=puzzle??puzzles.at(-1)??group;
+  const rect=anchor.getBoundingClientRect();
+  return {groupId,targetId:puzzle?.dataset.treePuzzle,rect,after:!puzzle||y>rect.top+rect.height/2};
+}
+function treeDrag(kind,item,repaint){
+  const handle=button('⠿',null,'tree-drag','Drag to reorder '+item.name+' or use the Up and Down arrow keys.');
+  handle.id='tree-drag-'+kind+'-'+item.id;
+  handle.setAttribute('aria-label','Reorder '+item.name);
+  handle.setAttribute('aria-keyshortcuts','ArrowUp ArrowDown');
+  let active=null;
+  const line=node('div','tree-insert-line');line.setAttribute('aria-hidden','true');
+  handle.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+    e.preventDefault();
+    const items=kind==='group'?db.groups:groupPuzzles(item.groupId);
+    const after=e.key==='ArrowDown',neighbor=items[items.indexOf(item)+(after?1:-1)];
+    if(!neighbor)return;
+    moveTreeItem(kind,item.id,neighbor.id,after,item.groupId);
+    repaint(handle.id);
+  });
+  handle.addEventListener('pointerdown',e=>{
+    if(e.button>0||active)return;
+    active={id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false};
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove',e=>{
+    if(active?.id!==e.pointerId)return;
+    if(!active.dragged&&Math.hypot(e.clientX-active.x,e.clientY-active.y)<7)return;
+    active.dragged=true;handle.classList.add('tree-source');
+    const drop=treeDropTarget(kind,item,handle.closest('.groups'),e.clientX,e.clientY);
+    if(!drop){line.remove();return;}
+    const {rect,after}=drop;
+    line.style.left=rect.left+3+'px';line.style.width=Math.max(0,rect.width-6)+'px';
+    line.style.top=(after?rect.bottom+3:rect.top-3)+'px';
+    if(!line.isConnected)document.body.append(line);
+  });
+  function end(e,save){
+    if(active?.id!==e.pointerId)return;
+    const {dragged}=active;
+    active=null;line.remove();handle.classList.remove('tree-source');
+    if(!save||!dragged)return;
+    const drop=treeDropTarget(kind,item,handle.closest('.groups'),e.clientX,e.clientY);
+    if(!drop)return;
+    moveTreeItem(kind,item.id,drop.targetId,drop.after,drop.groupId);
+    if(kind==='puzzle')closedGroups.create.delete(drop.groupId);
+    repaint(handle.id);
+  }
+  handle.addEventListener('pointerup',e=>end(e,true));
+  handle.addEventListener('pointercancel',e=>end(e,false));
+  handle.addEventListener('lostpointercapture',e=>end(e,false));
+  return handle;
+}
+function renderLibrary(){
+  session?.flushWheel?.();session=null;editor=null;pendingCapture=null;resetObservers();
+  main.replaceChildren();navState(mode);
+  const design=mode==='create';
+  const heading=node('div','intro');
+  heading.append(node('h1','',design?'Create puzzles':'Solve puzzles'));
+  const bar=node('div','row'),input=node('input','search');
+  input.type='search';input.placeholder='Search puzzles or groups';input.value=search[mode];
+  input.setAttribute('aria-label',input.placeholder);input.title='Filter the library by puzzle or group name';
+  append(bar,input,node('span','spacer'));
+  if(design) bar.append(button('New group',()=>askName('New group','',name=>{
+    db.groups.push({id:id(),name});persist();renderLibrary();
+  }),'','Create a named puzzle group'));
+  bar.append(button('Library options',libraryOptions,'','Import, export, or change library settings'));
+  const listing=node('div','groups');
+  append(main,heading,bar);
+  const savedDraft=design?draftData():null;
+  if(savedDraft?.draft&&db.groups.some(g=>g.id===savedDraft.draft.groupId)){
+    append(main,append(node('div','row edit-actions'),
+      node('span','muted','Saved draft · '+savedDraft.draft.name),
+      button('Resume draft',()=>openEditor(savedDraft.draft,db.puzzles.find(p=>p.id===savedDraft.sourceId)??null,savedDraft.history,savedDraft.position)),
+      button('Discard draft',()=>confirmAction('Discard draft','Delete this unsaved puzzle draft?',()=>{removeDraft();renderLibrary();}))));
+  }
+  main.append(listing);
+  function list(focusId){
+    const term=input.value.trim().toLowerCase();
+    const filterClosed=term?searchClosedGroups[mode]:closedGroups[mode];
+    search[mode]=input.value;resetObservers();listing.replaceChildren();
+    for(const group of db.groups){
+      const all=groupPuzzles(group.id);
+      const groupMatches=group.name.toLowerCase().includes(term);
+      const puzzles=groupMatches?all:all.filter(p=>p.name.toLowerCase().includes(term));
+      if(term&&!groupMatches&&!puzzles.length) continue;
+      const shell=node('section','tree-set');shell.dataset.treeGroup=group.id;
+      const expanded=!filterClosed.has(group.id);
+      const heading=button('',()=>{
+        if(expanded) filterClosed.add(group.id);else filterClosed.delete(group.id);
+        list(heading.id);
+      },'tree-primary',(expanded?'Collapse ':'Expand ')+group.name);
+      heading.id='tree-group-'+group.id;heading.setAttribute('aria-expanded',expanded);
+      const summary=append(node('span','tree-copy'),node('span','tree-name',group.name));
+      if(design){
+        summary.append(node('span','tree-meta',(all.length===puzzles.length?'':puzzles.length+' of ')+countLabel(all.length,'puzzle')));
+      }else{
+        const stars=node('span','tree-stars');
+        let solved=0;
+        for(const p of puzzles){
+          const done=attemptsFor(p).some(a=>a.solved);solved+=Number(done);stars.append(treeStar(done));
+        }
+        stars.setAttribute('role','img');stars.setAttribute('aria-label',solved+' of '+puzzles.length+' puzzles solved');
+        summary.append(stars);
+      }
+      append(heading,summary,treeChevron());
+      const options=()=>groupMenu(group,!design);
+      const head=append(node('div','tree-row tree-group-row'),treeMenu(group.name+' options',options),heading);
+      if(design&&!term)head.append(treeDrag('group',group,list));
+      shell.append(head);listing.append(shell);
+      if(!expanded) continue;
+      const body=node('div','tree-body');shell.append(body);
+      for(const p of puzzles){
+        const attempts=attemptsFor(p),solved=attempts.some(a=>a.solved),open=expandedPuzzles.has(p.id);
+        const card=node('div','tree-puzzle');card.dataset.treePuzzle=p.id;
+        const label=design?'Edit '+p.name:(open?'Hide ':'Show ')+p.name+' solutions';
+        const b=button('',()=>{
+          if(design){openEditor(copy(p),p);return;}
+          if(open) expandedPuzzles.delete(p.id);else expandedPuzzles.add(p.id);
+          list(b.id);
+        },'tree-primary',label);
+        b.id='tree-puzzle-'+p.id;
+        const name=node('span','tree-name-line');
+        if(!design)name.append(treeStar(solved));
+        name.append(node('span','tree-name',p.name));
+        const meta=countLabel(p.strip.length,'triangle')+(design?'':' · '+countLabel(attempts.length,'attempt'));
+        append(b,thumbnail(p.goal),append(node('span','tree-copy'),name,node('span','tree-meta',meta)));
+        if(!design){b.append(treeChevron());b.setAttribute('aria-expanded',open);}
+        const options=()=>design?puzzleMenu(p):puzzleSolveMenu(p);
+        const row=append(node('div','tree-row'),treeMenu(p.name+' options',options),b);
+        if(design&&!term)row.append(treeDrag('puzzle',p,list));
+        card.append(row);body.append(card);
+        if(!design&&open){
+          const branch=node('div','tree-branch');card.append(branch);
+          const fresh=button('',()=>openSolve(p),'tree-primary tree-new','Start a fresh solution for '+p.name);
+          append(fresh,append(node('span','tree-copy'),node('span','tree-name','+ New Solution'),node('span','tree-meta','Start fresh')));
+          branch.append(append(node('div','tree-row'),fresh));
+          for(const a of attempts){
+            const entry=button('',()=>openSolve(p,a),'tree-primary','Open '+a.name);
+            const status=a.solved?'Solved':'In progress';
+            const name=append(node('span','tree-name-line'),node('span','tree-name',a.name),node('span',a.solved?'tree-meta solved':'tree-meta',status));
+            append(entry,attemptThumbnail(p,a),append(node('span','tree-copy'),name,node('span','tree-meta',countLabel(a.cursor,'move'))));
+            branch.append(append(node('div','tree-row'),entry,treeMenu(a.name+' options',()=>attemptOptions(p,a))));
+          }
+        }
+      }
+      if(!puzzles.length) body.append(node('p','empty','No puzzles in this group.'));
+    }
+    if(!listing.childElementCount) listing.append(node('p','empty',input.value?'No matching puzzles.':'Create a group or import some puzzles.'));
+    if(focusId) $(focusId)?.focus({preventScroll:true});
+  }
+  input.oninput=()=>{searchClosedGroups[mode].clear();list();};
+  list();
+}
+function libraryOptions(){
+  modal('Library options',body=>{
+    const toggle=node('input');toggle.type='checkbox';toggle.checked=db.letters;
+    toggle.onchange=()=>{db.letters=toggle.checked;persist();renderLibrary();};
+    append(body,append(node('label','check'),toggle,node('span','','Show color letters')),
+      append(node('div','row'),
+        button('Import JSON',()=>{dialog.close();$('fileInput').click();}),
+        button('Export backup',exportAll),
+        button('Save as Web App',webApp)));
+    if(installEvent) body.append(button('Install Foldline',async()=>{
+      const prompt=installEvent;installEvent=null;await prompt.prompt();dialog.close();
+    },'primary'));
+  });
+}
+function chooseGroup(title,current,action){
+  modal(title,body=>{
+    const sel=node('select');
+    for(const g of db.groups){
+      const option=node('option','',g.name);option.value=g.id;sel.append(option);
+    }
+    sel.value=current;body.append(append(node('label','','Group'),sel));
+    return ()=>{if(sel.value) action(sel.value);};
+  },'Move');
+}
+function puzzleMenu(p){
+  modal(p.name,body=>{
+    append(body,append(node('div','row'),
+      button('Edit puzzle',()=>{dialog.close();openEditor(copy(p),p);}),
+      button('Export puzzle',()=>exportPuzzle(p)),
+      button('Duplicate',()=>{
+        const clone={...copy(p),id:id(),name:p.name+' copy'};
+        db.puzzles.splice(db.puzzles.indexOf(p)+1,0,clone);persist();dialog.close();renderLibrary();
+      }),
+      button('Move to group',()=>chooseGroup('Move puzzle',p.groupId,groupId=>{p.groupId=groupId;persist();renderLibrary();})),
+      button('Delete puzzle',()=>confirmAction('Delete puzzle','Delete “'+p.name+'” and its saved attempts?',()=>{
+        db.puzzles=db.puzzles.filter(x=>x!==p);db.attempts=db.attempts.filter(a=>a.puzzleId!==p.id);persist();renderLibrary();
+      }),'danger')));
+  });
+}
+function exportGroupContent(groupId,puzzles,includeAttempts){
+  const group=db.groups.find(g=>g.id===groupId);
+  const ids=new Set(puzzles.map(p=>p.id));
+  const attempts=includeAttempts?db.attempts.filter(a=>ids.has(a.puzzleId)):[];
+  sendJSON('catalog',{catalog:{groups:[group],puzzles,attempts}},slug(puzzles.length===1?puzzles[0].name:group.name)+'.foldline');
+}
+function groupMenu(g,solve=false){
+  modal(g.name,body=>{
+    if(solve){
+      body.append(button('Export solutions',()=>exportGroupContent(g.id,groupPuzzles(g.id),true),'','Download this group, its puzzles, and all their attempts'));
+      return;
+    }
+    append(body,append(node('div','row'),
+      button('New puzzle',()=>{dialog.close();newPuzzleInGroup(g);},'primary','Create a puzzle in '+g.name),
+      button('Rename',()=>askName('Rename group',g.name,name=>{g.name=name;persist();renderLibrary();})),
+      button('Export group',()=>exportGroupContent(g.id,groupPuzzles(g.id),false)),
+      button('Delete group',()=>confirmAction('Delete group','Delete “'+g.name+'”, its puzzles and their saved attempts?',()=>{
+        const removed=new Set(groupPuzzles(g.id).map(p=>p.id));
+        db.groups=db.groups.filter(x=>x!==g);db.puzzles=db.puzzles.filter(p=>!removed.has(p.id));
+        db.attempts=db.attempts.filter(a=>!removed.has(a.puzzleId));persist();renderLibrary();
+      }),'danger')));
+  });
+}
+const DRAFT_KEY=STORAGE+'.draft';
+function draftData(){
+  try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch{return null;}
+}
+function writeDraft(e){
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({draft:e.draft,sourceId:e.source?.id??null,history:e.history,position:e.position}));}
+  catch{/* The catalog backup remains available when browser storage is full. */}
+}
+function removeDraft(){
+  try{localStorage.removeItem(DRAFT_KEY);}catch{/* This browser may block local storage. */}
+}
+function openEditor(draft,source,history=null,position=null,color='B'){
+  resetObservers();session=null;navState('create');
+  const e={draft,source,dirty:!source||JSON.stringify(source)!==JSON.stringify(draft),color,
+    history:history??[copy(draft)],position:position??0};
+  editor=e;renderEditor(e);
+}
+function editMark(e,push=true){
+  if(push&&JSON.stringify(e.draft)!==JSON.stringify(e.history[e.position])){
+    e.history.splice(e.position+1);
+    e.history.push(copy(e.draft));e.position++;
+  }
+  e.dirty=!e.source||JSON.stringify(e.source)!==JSON.stringify(e.draft);
+  e.undo.disabled=e.position===0;e.redo.disabled=e.position===e.history.length-1;
+  writeDraft(e);
+}
+function editorStep(e,dir){
+  const next=e.position+dir;
+  if(next<0||next>=e.history.length) return;
+  resetObservers();e.position=next;e.draft=copy(e.history[next]);renderEditor(e);editMark(e,false);
+}
+function renderEditor(e){
+  main.replaceChildren();
+  const draft=e.draft,wrap=node('section','workspace editor');
+  const back=button('‹ Create',()=>{if(e.dirty)writeDraft(e);mode='create';renderLibrary();},'quiet','Return to the puzzle design list');
+  const title=node('h1','',e.source?'Edit puzzle':'New puzzle');
+  const save=button('Save puzzle',()=>savePuzzle(e),'primary','Save the strip and both goal sides');
+  const test=button('Try It Now',()=>testPuzzle(e),'','Save this puzzle and its goal, then open a test board');
+  e.undo=button('Undo',()=>editorStep(e,-1),'','Undo the last puzzle edit');e.redo=button('Redo',()=>editorStep(e,1),'','Redo the next puzzle edit');
+  e.undo.disabled=e.position===0;e.redo.disabled=e.position===e.history.length-1;
+  const top=append(node('div','row between'),append(node('div','row'),back,title),
+    append(node('div','row'),e.undo,e.redo,test,save));
+  const fields=node('div','panel stack');
+  const name=node('input');name.value=draft.name;name.maxLength=120;name.title='Name shown in the puzzle library';
+  const notes=node('input');notes.value=draft.description??'';notes.maxLength=1000;notes.title='Optional instructions for players';
+  const group=node('select');group.title='Group that contains this puzzle';
+  for(const g of db.groups){const option=node('option','',g.name);option.value=g.id;group.append(option);}
+  group.value=draft.groupId;
+  const commitField=(field,key)=>{
+    field.oninput=()=>{draft[key]=field.value;writeDraft(e);};
+    field.onchange=()=>{draft[key]=field.value;editMark(e);};
+  };
+  commitField(name,'name');commitField(notes,'description');commitField(group,'groupId');
+  append(fields,append(node('label','stack','Puzzle name'),name),append(node('label','stack','Group'),group),append(node('label','stack','Instructions (optional)'),notes));
+  const stripPanel=node('div','panel stack');
+  const strip=node('textarea','mono');strip.value=draft.strip;strip.rows=2;strip.spellcheck=false;
+  strip.title='Type or paste one color letter per starting triangle';
+  const previewParent=node('div','board');previewParent.style.overflowX='auto';
+  const preview=node('canvas');preview.setAttribute('aria-label','Starting strip. Tap a triangle to paint it.');
+  preview.title='Paint a triangle in the starting strip';
+  const paintSurfaces=[preview];
+  preview.style.touchAction='pan-x pan-y';previewParent.append(preview);
+  function updateStrip(){
+    const colors=draft.strip.replace(/[^RGBYMCWK]/gi,'').toUpperCase();
+    preview.style.width=Math.max(100,colors.length*26)+'px';
+    preview.style.minWidth='100%';preview.style.height='86px';
+    const clean=straight(colors.length).map((v,i)=>({v,front:colors[i],back:colors[i]}));
+    drawMini(preview,clean,false);
+    if(!clean.length) hitLists.set(preview,[]);
+  }
+  preview.onclick=event=>{
+    const p=eventPoint(event,preview),item=hitLists.get(preview)?.find(r=>inside(p,r.pts));
+    if(!item)return;
+    const colors=[...draft.strip.replace(/[^RGBYMCWK]/gi,'').toUpperCase()];
+    colors[item.i]=e.color;draft.strip=colors.join('');strip.value=draft.strip;
+    editMark(e);updateStrip();
+  };
+  strip.oninput=()=>{draft.strip=strip.value;writeDraft(e);updateStrip();};
+  strip.onchange=()=>editMark(e);
+  const palette=node('div','palette');
+  for(const [letter,[label,hex]] of Object.entries(PALETTE)){
+    const b=button(letter,()=>{
+      e.color=letter;updateBrush();
+      for(const swatch of palette.children)swatch.setAttribute('aria-pressed',swatch===b);
+    },'','Paint with '+label+' ('+letter+')');
+    b.style.backgroundColor=hex;if(letter==='K'){b.style.color='white';b.style.textShadow='none';}
+    b.setAttribute('aria-pressed',e.color===letter);b.setAttribute('aria-label',label);palette.append(b);
+  }
+  append(stripPanel,node('h2','','Starting strip'),append(node('label','stack','Color sequence'),strip),palette,previewParent);
+  const goalPanel=node('div','panel stack'),goalWrap=node('div','targets goal-edit');
+  const faces=[];
+  function updateBrush(){for(const canvas of paintSurfaces)canvas.style.cursor=brushCursor(e.color);}
+  for(const back of [false,true]){
+    const side=back?'back':'front',title=back?'Side B':'Side A';
+    const canvas=node('canvas'),label=node('span','',title);
+    canvas.setAttribute('aria-label','Paint goal '+title);
+    canvas.title='Paint a triangle on goal '+title;paintSurfaces.push(canvas);
+    const input=node('input','goal-sequence mono');input.spellcheck=false;input.autocapitalize='characters';
+    input.title='Type or paste goal colors, left to right and top to bottom';
+    const error=node('small','goal-entry-error error');error.setAttribute('aria-live','polite');error.hidden=true;
+    function setError(message){
+      input.setAttribute('aria-invalid',!!message);error.textContent=message;error.hidden=!message;
+    }
+    function read(){
+      const letters=input.value.toUpperCase().replace(/\s/g,'');
+      const order=faceOrder(draft.goal,back);
+      if(letters.length!==order.length||[...letters].some(letter=>!PALETTE[letter])){
+        setError('Enter '+countLabel(order.length,'valid color letter')+'.');return false;
+      }
+      setError('');
+      order.forEach((i,index)=>{draft.goal[i][side]=letters[index];});return true;
+    }
+    const draw=()=>drawMini(canvas,draft.goal,back,true);
+    function sync(){
+      input.value=faceOrder(draft.goal,back).map(i=>draft.goal[i][side]).join('');
+      setError('');draw();
+    }
+    input.oninput=()=>{if(read()){writeDraft(e);draw();}};
+    input.onchange=()=>{if(read()){editMark(e);sync();}};
+    canvas.onclick=event=>{
+      const item=hitLists.get(canvas)?.find(r=>inside(eventPoint(event,canvas),r.pts));
+      if(!item)return;
+      draft.goal[item.i][side]=e.color;editMark(e);sync();
+    };
+    append(goalWrap,append(node('div','target'),label,canvas,
+      append(node('label','stack','Color sequence'),input),error));
+    faces.push({sync,read});sync();watchCanvas(canvas,draw);
+  }
+  updateBrush();
+  e.validateGoalSequences=()=>faces.map(face=>face.read()).every(Boolean);
+  append(goalPanel,append(node('div','row between'),node('h2','','Goal'),
+    button('Choose shape',()=>chooseShape(e,()=>faces.forEach(face=>face.sync())),'','Choose the silhouette used on both goal sides')),goalWrap,
+    node('small','muted','Goal colors read left to right, top to bottom on each side. Paint them here or save a folded example using Try It Now.'));
+  append(wrap,top,fields,stripPanel,goalPanel);main.append(wrap);
+  updateStrip();
+  watchCanvas(preview,updateStrip);
+}
+const brushCursors=new Map();
+function brushCursor(color){
+  if(brushCursors.has(color))return brushCursors.get(color);
+  const icon=node('canvas');icon.width=32;icon.height=32;
+  const ctx=icon.getContext('2d');
+  function paint(points,fill){
+    ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(pt=>ctx.lineTo(...pt));ctx.closePath();
+    ctx.lineJoin='round';ctx.lineWidth=3.4;ctx.strokeStyle='#fffaf0';ctx.stroke();
+    ctx.lineWidth=1.15;ctx.strokeStyle='#28352e';ctx.fillStyle=fill;ctx.fill();ctx.stroke();
+  }
+  paint([[11,16],[24,3],[28,4],[28,8],[16,21]],'#44604f');
+  paint([[6,18],[11,16],[16,21],[13,26],[5,29]],PALETTE[color][1]);
+  ctx.beginPath();ctx.moveTo(8,17.5);ctx.lineTo(14.8,23);ctx.lineWidth=2;ctx.strokeStyle='#29362f';ctx.stroke();
+  const cursor='url("'+icon.toDataURL('image/png')+'") 5 28, crosshair';
+  brushCursors.set(color,cursor);return cursor;
+}
+function faceOrder(cells,back){
+  return cells.map((c,i)=>{
+    const oriented=back?c.v.map(mirrorLattice):c.v;
+    return {i,row:oriented.reduce((sum,p)=>sum+p[1],0),col:oriented.reduce((sum,p)=>sum+p[0]*2+p[1],0)};
+  }).sort((a,b)=>b.row-a.row||a.col-b.col).map(c=>c.i);
+}
+function validatedEditorPuzzle(e){
+  if(!e.validateGoalSequences()) throw Error('Correct the color sequence on each goal side before saving.');
+  if(!db.groups.some(g=>g.id===e.draft.groupId)) throw Error('Choose an existing group.');
+  return cleanPuzzle(e.draft,e.draft.groupId);
+}
+function commitPuzzle(puzzle){
+  const before=db;
+  const index=db.puzzles.findIndex(p=>p.id===puzzle.id);
+  const previous=db.puzzles[index];
+  const puzzles=db.puzzles.slice();
+  if(index<0) puzzles.push(puzzle);else puzzles[index]=puzzle;
+  let attempts=db.attempts;
+  if(previous&&puzzleLogic(puzzle)!==puzzleLogic(previous)){
+    attempts=attempts.map(a=>{
+      if(a.puzzleId!==puzzle.id) return a;
+      const updated={...a};recheckAttempt(updated,puzzle);return updated;
+    });
+  }
+  db={...db,puzzles,attempts};
+  if(!persist()){db=before;return false;}
+  removeDraft();return true;
+}
+function savePuzzle(e){
+  try{
+    const puzzle=validatedEditorPuzzle(e);
+    const commit=()=>{
+      if(!commitPuzzle(puzzle)) return false;
+      mode='create';renderLibrary();return true;
+    };
+    if(e.source&&puzzleLogic(e.source)!==puzzleLogic(puzzle)&&attemptsFor(e.source).length){
+      modal('Update puzzle and check attempts',body=>{
+        body.append(node('p','','Saved sequences stay attached. Foldline will replay each active sequence against the new design and stop at the first blocked step.'));
+        return commit;
+      },'Update puzzle');
+    }else commit();
+  }catch(err){showError(err.message);}
+}
+function testPuzzle(e){
+  try{
+    const puzzle=validatedEditorPuzzle(e);
+    editMark(e);
+    if(!commitPuzzle(puzzle))return;
+    pendingCapture={draft:copy(puzzle),source:puzzle,history:e.history,position:e.position,color:e.color};
+    openSolve(puzzle,null,{test:true});
+  }catch(err){showError(err.message);}
+}
+function captureGoal(s){
+  if(s.state.stacks.size>MAX_GOAL_SIZE){showError('Fold the strip down to '+MAX_GOAL_SIZE+' visible triangles or fewer first.');return;}
+  const {draft,history,position,color}=pendingCapture;
+  const back=s.view.flip,turns=mod(-s.view.r,6);
+  const goal=faceTiles(s.state,s.puzzle.strip).map(c=>({
+    v:c.v.map(p=>transformLattice(p,turns,back)),front:back?c.back:c.front,back:back?c.front:c.back
+  }));
+  const puzzle=cleanPuzzle({...draft,goal},draft.groupId);
+  if(!commitPuzzle(puzzle))return;
+  openEditor(copy(puzzle),puzzle,[...history.slice(0,position+1),copy(puzzle)],position+1,color);
+}
+function chooseShape(e,after){
+  modal('Choose goal shape',body=>{
+    const select=node('select'), grid=node('div','shape-grid');
+    select.title='Filter silhouettes by how many triangles they contain';
+    const length=clamp(e.draft.goal.length,1,MAX_GOAL_SIZE);
+    let chosen=null,chosenButton=null,previews=[];
+    const redraw=()=>{for(const [thumb,cells] of previews)drawMini(thumb,cells,false,false);};
+    watchCanvas(grid,redraw);
+    for(let n=1;n<=MAX_GOAL_SIZE;n++){
+      const option=node('option','',n+' '+(n===1?'triangle':'triangles')+' · '+COUNTS[n]+' '+(COUNTS[n]===1?'shape':'shapes'));
+      option.value=n;select.append(option);
+    }
+    select.value=length;
+    function show(){
+      const n=Number(select.value);grid.replaceChildren();grid.scrollTop=0;chosen=null;chosenButton=null;previews=[];
+      const current=canonicalShape(e.draft.goal.map(x=>x.v)).key;
+      const stripKey=canonicalShape(straight(n)).key;
+      const names=shapeNames(n);
+      const sorted=[...shapeCatalog(n)[n]].sort((a,b)=>Number(b.key===stripKey)-Number(a.key===stripKey));
+      for(const [i,shape] of sorted.entries()){
+        const title=names[shape.key]??(shape.key===stripKey?'Strip '+n:'Shape '+(i+1));
+        const thumb=node('canvas'), b=button('',()=>{
+          chosen=shape;chosenButton?.classList.remove('selected');chosenButton?.setAttribute('aria-pressed','false');
+          chosenButton=b;b.classList.add('selected');b.setAttribute('aria-pressed','true');
+        },'','Select '+title);
+        thumb.setAttribute('aria-hidden','true');
+        b.setAttribute('aria-pressed','false');
+        append(b,append(node('span','shape-preview'),thumb),node('span','shape-name',title));grid.append(b);
+        if(shape.key===current){chosen=shape;chosenButton=b;b.classList.add('selected');b.setAttribute('aria-pressed','true');}
+        previews.push([thumb,coloredGoal(shape.tris,'G')]);
+      }
+      requestAnimationFrame(()=>{if(grid.isConnected)redraw();});
+    }
+    select.onchange=show;append(body,append(node('label','stack','Goal size'),select),grid);show();
+    return ()=>{
+      if(!chosen)throw Error('Select a goal shape.');
+      if(chosen.key===canonicalShape(e.draft.goal.map(x=>x.v)).key) return true;
+      e.draft.goal=coloredGoal(chosen.tris,e.color);editMark(e);after();return true;
+    };
+  },'Use shape');
+}
+function shapeNames(n){
+  const names={};
+  const register=(tris,name)=>{names[canonicalShape(tris).key]=name;};
+  register(straight(n),({4:'I4 Parallelogram',5:'I5 Trapezoid',6:'I6 Bar'})[n]??'Strip '+n);
+  if(n===4){
+    register([[[0,0],[1,0],[0,1]],[[1,0],[1,1],[0,1]],[[1,0],[2,0],[1,1]],[[0,1],[1,1],[0,2]]],'T4 Large Triangle');
+    for(const shape of shapeCatalog(4)[4]) if(!names[shape.key]) names[shape.key]='C4 Chevron';
+  }
+  if(n===5||n===6){
+    const labels=n===5?['I5 Trapezoid','L5 Pistol','P5 House','C5 Arch']:[
+      'I6 Bar','J6 Club','E6 Crown','C6 Chevron','F6 Yacht','G6 Shoe',
+      'V6 Lobster','H6 Pistol','S6 Snake','O6 Hexagon','P6 Sphinx','X6 Butterfly'
+    ];
+    shapeCatalog(n)[n].forEach((shape,i)=>{names[shape.key]=labels[i];});
+  }
+  return names;
+}
+let installEvent=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;});
+function illustratedStrip(strip,sequence){
+  return {strip,...buildPrefix({strip},parseCommands(sequence))};
+}
+const logoStrip=illustratedStrip('RMBRCMGY','3,6R');
+function ease(t){
+  t=clamp(t,0,1);
+  return t*t*(3-2*t);
+}
+function paintIllustratedStrip(m,strip,step,amount=0,{
+  x=0,y=0,w=m.w,h=m.h,back=false,turns=0,squeeze=1,zoom=1,offset=0,padding=5
+}={}){
+  const state=strip.frames[amount===1?step+1:step];
+  const transition=amount>0&&amount<1?{plan:strip.plans[step],progress:amount}:null;
+  const panels=paperPanels(state,transition,back);
+  const orient=orientPaper(turns,squeeze<0?!back:back);
+  const box=bounds(panels.flatMap(p=>p.points.map(orient)));
+  const scale=zoom*Math.min((w-2*padding)/Math.max(.5,box.w),(h-2*padding)/Math.max(.5,box.h));
+  const point=p=>{
+    const [u,v]=orient(p);
+    return [x+w/2+offset+(u-box.x)*scale*squeeze,y+h/2+(v-box.y)*scale];
+  };
+  for(const {i,points} of panels)drawTriangle(m.ctx,points.map(point),strip.strip[i],null,scale);
+  return point;
+}
+function paintRibbonFolds(m,strip,t,options){
+  const position=clamp(t,0,1)*strip.plans.length;
+  const step=Math.floor(position);
+  return paintIllustratedStrip(m,strip,step,ease(position-step),options);
+}
+function runIllustration(canvas,ms,draw){
+  let start;
+  function tick(time){
+    if(!canvas.isConnected||!dialog.open||!dialog.contains(canvas))return;
+    start??=time;
+    const t=clamp((time-start)/ms,0,1);
+    draw(t);
+    if(t<1)requestAnimationFrame(tick);
+  }
+  draw(0);
+  requestAnimationFrame(tick);
+}
+function drawFoldlineMark(canvas,m=metrics(canvas)){
+  if(m)paintIllustratedStrip(m,logoStrip,logoStrip.done,0,{padding:m.w*.05});
+}
+function animateLogo(mark){
+  const headerMark=$('foldlineMark');
+  if(reduceMotion.matches){drawFoldlineMark(mark);return;}
+  dialog.addEventListener('close',()=>drawFoldlineMark(headerMark),{once:true});
+  runIllustration(mark,1600,t=>{
+    const progress=ease((t-.13)/.82);
+    for(const canvas of [mark,headerMark]){
+      const m=metrics(canvas);
+      if(m)paintRibbonFolds(m,logoStrip,progress,{padding:m.w*.05});
+    }
+  });
+}
+function caption(m,label,x=m.w/2,y=m.h-11){
+  const ctx=m.ctx;
+  ctx.fillStyle='#314c3a';ctx.font='700 11px system-ui,sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,y);
+}
+function demoPointer(m,[x,y],radius=5){
+  const ctx=m.ctx;
+  ctx.beginPath();ctx.arc(x,y,radius,0,TAU);
+  ctx.fillStyle='#fffdf7';ctx.fill();ctx.strokeStyle='#294e3c';ctx.lineWidth=1.5;ctx.stroke();
+}
+function helpDemos(){
+  const over=illustratedStrip('RGBC','2'),under=illustratedStrip('RGBC','2D');
+  const drag=illustratedStrip('MCYG','1'),history=illustratedStrip('RBGY','1,3RD');
+  return [
+    ['Match both sides','Fold the paper to match both goal sides in one alignment. Either side can match Side A as long as the other matches Side B in that same alignment.',(m,t)=>{
+      const h=m.h-19,w=m.w/4;
+      paintRibbonFolds(m,logoStrip,ease(t/.82),{w:w*2,h});
+      paintIllustratedStrip(m,logoStrip,2,0,{x:w*2,w,h,padding:8});
+      paintIllustratedStrip(m,logoStrip,2,0,{x:w*3,w,h,back:true,padding:8});
+      caption(m,t>=.82?'✓ Match':'Paper',w);
+      caption(m,'Side A',w*2.5);caption(m,'Side B',w*3.5);
+    }],
+    ['Click a crease','Click a crease to fold the smaller side over. Shift-click to fold it under.',(m,t)=>{
+      const h=m.h-20,w=m.w/2,amount=ease((t-.16)/.62);
+      const a=paintIllustratedStrip(m,over,0,amount,{w,h,padding:12});
+      const b=paintIllustratedStrip(m,under,0,amount,{x:w,w,h,padding:12});
+      if(t<.23){
+        const crease=midpoint(...hinge(over.frames[0],2).map(xy));
+        demoPointer(m,a(crease));demoPointer(m,b(crease));
+      }
+      caption(m,'Click',w/2);caption(m,'Shift-click',w*1.5);
+    }],
+    ['Drag and unfold','Drag across a crease from the triangle you want to move to its neighbor. For the opposite direction, double-press and drag, hold Shift while dragging, or turn on Fold away. Double-tap a folded crease to open it.',(m,t)=>{
+      const amount=t<.64?ease((t-.20)/.28):1-ease((t-.77)/.21);
+      const point=paintIllustratedStrip(m,drag,0,amount,{h:m.h-19,padding:17});
+      if(t<.3){
+        const [a,b]=drag.frames[0].tiles.map(v=>avg(v.map(xy)));
+        const phase=ease(t/.23);
+        demoPointer(m,point(a.map((x,i)=>x+(b[i]-x)*phase)));
+      }
+      if(t>.62&&t<.77)demoPointer(m,point(midpoint(...hinge(drag.frames[1],1).map(xy))),5+12*mod(t*14,1));
+      caption(m,t<.59?'Drag across the crease':'Double-tap to unfold');
+    }],
+    ['Move the view','Drag the background to pan. Pinch to zoom, twist to rotate or use the wheel and view controls.',(m,t)=>{
+      const offset=m.w*.14*Math.sin(Math.PI*ease(t*3));
+      paintIllustratedStrip(m,over,0,0,{h:m.h-19,padding:17,offset,zoom:1+.18*ease(t*3-1),turns:ease(t*3-2)});
+      caption(m,t<1/3?'Pan':t<2/3?'Zoom':'Rotate');
+    }],
+    ['Flip and preview','Flip turns the paper over. Turn on Other side to preview exactly what Flip will show. Drag its lower-left corner to resize it.',(m,t)=>{
+      const squeeze=Math.cos(Math.PI*ease(t*2));
+      const w=m.w*(.28+.09*ease((t-.55)/.30)),h=56;
+      const x=m.w-w-3,y=4;
+      paintIllustratedStrip(m,over,1,0,{w:x,h:m.h-15,back:squeeze<0,squeeze,padding:10});
+      m.ctx.fillStyle='#fcfdf5';m.ctx.fillRect(x,y,w,h);
+      m.ctx.strokeStyle='#8ea692';m.ctx.lineWidth=1;m.ctx.strokeRect(x,y,w,h);
+      paintIllustratedStrip(m,over,1,0,{x,y,w,h:h-12,back:squeeze>=0,squeeze,padding:5});
+      caption(m,'Other side',x+w/2,y+h-9);caption(m,t<.54?'Flip':'Resize',x/2);
+      if(t>.54&&t<.90)demoPointer(m,[x+3,y+h-2],3);
+    }],
+    ['Undo, redo and replay','Use Undo, Redo and Play to review your folds. Winning locks the attempt. You can still replay it.',(m,t)=>{
+      const h=m.h-19,phase=t*3;
+      if(phase<1)paintIllustratedStrip(m,history,1,1-ease(phase),{h,padding:10});
+      else if(phase<2)paintIllustratedStrip(m,history,1,ease(phase-1),{h,padding:10});
+      else paintRibbonFolds(m,history,ease((phase-2)/.87),{h,padding:10});
+      caption(m,phase<1?'Undo':phase<2?'Redo':t<.95?'Play':'✓ Solved');
+    }],
+    ['Read the step markers','Instructions marks fold steps on the live creases. An upward point means fold over: the crease recedes as the panels come toward you. A downward point means fold under: the crease comes toward you as the panels move away. ~ marks an unfold. Light markers are done. Dark markers are pending in a saved solution. When an edge is reused, its marker shows the next pending step or the most recent completed step.',(m,t)=>{
+      const h=m.h-20,away=t>=.51;
+      const point=paintIllustratedStrip(m,over,0,0,{h,padding:11});
+      const [x,y]=point(midpoint(...hinge(over.frames[0],2).map(xy)));
+      drawInstructionBadge(m.ctx,{done:t>.79,text:t>.79?'~2':away?'2':'1'},x,y,25,away,CREASE_BADGE.flat);
+      caption(m,t>.79?'Unfold · done':away?'Fold under · pending':'Fold over · pending');
+    }],
+    ['Show creases and layers','Turn on Crease numbers to see each crease’s position on the original strip. Turn on Triangle depth to see layer counts. A ×2 badge means two layers. In the original view, 2 or 2U folds triangles 1–2 over, and 5RD folds triangles 6 onward under. Flip changes how those directions look on the board. ~5 opens a folded crease; ~5RD specifies the side and direction.',(m,t)=>{
+      const h=m.h-19,amount=ease((t-.3)/.38);
+      const point=paintIllustratedStrip(m,over,0,amount,{h,padding:10});
+      if(amount===0){
+        const [x,y]=point(midpoint(...hinge(over.frames[0],2).map(xy)));
+        drawBoardBadge(m.ctx,'2',x,y,CREASE_BADGE.flat,CREASE_BADGE.ink,24);
+      }else if(amount===1){
+        const [x,y]=point(avg(over.frames[1].tiles[2].map(xy)));
+        drawBoardBadge(m.ctx,'×2',x,y,LAYER_BADGE.fill,LAYER_BADGE.ink,24);
+      }
+      caption(m,t<.3?'Crease 2':amount<1?'2U · fold over':'Two layers');
+    }],
+    ['Keyboard shortcuts','Ctrl/⌘+Z to undo, Shift+Ctrl/⌘+Z to redo, F to flip, and [ or ] to rotate while the workspace has focus.',(m,t)=>{
+      const shortcuts=[['Ctrl/⌘+Z','Undo'],['Shift+Ctrl/⌘+Z','Redo'],['F','Flip'],['[  ]','Rotate']];
+      const [key,label]=shortcuts[Math.min(shortcuts.length-1,Math.floor(t*shortcuts.length))];
+      const ctx=m.ctx;
+      ctx.font='700 14px ui-monospace,monospace';
+      const w=Math.min(m.w-12,ctx.measureText(key).width+24),x=(m.w-w)/2,y=17,h=35;
+      ctx.beginPath();ctx.roundRect(x,y,w,h,6);ctx.fillStyle='#fffdf7';ctx.fill();
+      ctx.strokeStyle='#9cae9f';ctx.lineWidth=1;ctx.stroke();
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#294e3c';ctx.fillText(key,m.w/2,y+h/2,w-6);
+      caption(m,label,m.w/2,m.h-17);
+    }]
+  ];
+}
+function registerIcons(){
+  drawFoldlineMark($('foldlineMark'));
+  const canvas=node('canvas');canvas.width=512;canvas.height=512;
+  drawFoldlineMark(canvas,{ctx:canvas.getContext('2d'),w:canvas.width,h:canvas.height});
+  const src=canvas.toDataURL('image/png');
+  for(const rel of ['icon','apple-touch-icon']){
+    const icon=node('link');icon.rel=rel;icon.href=src;document.head.append(icon);
+  }
+  if(!/^https?:$/.test(location.protocol)) return;
+  const url=new URL(location.href);url.hash='';
+  const manifest={id:url.href,name:'Foldline',short_name:'Foldline',start_url:url.href,scope:new URL('.',url).href,
+    display:'standalone',background_color:'#f5f2eb',theme_color:'#294e3c',
+    icons:[{src,sizes:'512x512',type:'image/png',purpose:'any'}]};
+  const link=node('link');link.rel='manifest';link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));document.head.append(link);
+}
+function enableTooltips(){
+  const tip=node('div','tooltip');tip.id='control-tip';tip.setAttribute('role','tooltip');tip.hidden=true;
+  let anchor=null,priorDescription=null,hold=null,timer=null,dismiss=null,suppress=null;
+  function hide(){
+    if(anchor){
+      if(priorDescription)anchor.setAttribute('aria-describedby',priorDescription);
+      else anchor.removeAttribute('aria-describedby');
+    }
+    anchor=null;tip.hidden=true;tip.remove();
+  }
+  function show(control){
+    if(!control.isConnected||!control.title) return;
+    hide();anchor=control;
+    priorDescription=control.getAttribute('aria-describedby');
+    control.setAttribute('aria-describedby',[priorDescription,tip.id].filter(Boolean).join(' '));
+    tip.textContent=control.title;tip.hidden=false;
+    const parent=control.closest('dialog')??document.body;
+    parent.append(tip);
+    tip.style.position=parent===document.body?'fixed':'absolute';
+    const base=parent===document.body?{left:0,top:0}:parent.getBoundingClientRect();
+    const rect=control.getBoundingClientRect(),box=tip.getBoundingClientRect();
+    const left=clamp(rect.left+(rect.width-box.width)/2,8,innerWidth-box.width-8);
+    const top=rect.bottom+box.height+8<=innerHeight?rect.bottom+5:rect.top-box.height-5;
+    tip.style.left=left-base.left+'px';
+    tip.style.top=top-base.top+(parent===document.body?0:parent.scrollTop)+'px';
+  }
+  function clearHold(){clearTimeout(timer);hold=null;}
+  const candidate=e=>e.target.closest?.('button[title],input[title],textarea[title],select[title],.near-miss[title]');
+  document.addEventListener('focusin',e=>{
+    const control=candidate(e);
+    if(!placingDialogFocus&&control?.matches(':focus-visible'))show(control);
+  });
+  document.addEventListener('focusout',hide);
+  document.addEventListener('pointerdown',e=>{
+    clearTimeout(dismiss);clearHold();hide();suppress=null;
+    const control=candidate(e);
+    if(e.pointerType!=='touch'||!control)return;
+    hold={x:e.clientX,y:e.clientY,control};
+    timer=setTimeout(()=>{
+      if(!hold)return;
+      show(control);suppress=control;dismiss=setTimeout(hide,2300);
+    },500);
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>9)clearHold();
+  },true);
+  document.addEventListener('pointerup',clearHold,true);
+  document.addEventListener('pointercancel',clearHold,true);
+  document.addEventListener('click',e=>{
+    if(!suppress||candidate(e)!==suppress)return;
+    suppress=null;e.preventDefault();e.stopImmediatePropagation();
+  },true);
+  document.addEventListener('contextmenu',e=>{
+    if(candidate(e)===suppress&&suppress)e.preventDefault();
+  },true);
+  window.addEventListener('resize',hide);
+}
+db=load();enableTooltips();registerIcons();renderLibrary();showAbout(true);
+</script></body></html>
