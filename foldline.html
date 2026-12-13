@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f2eb">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="foldline-build" content="19">
+<meta name="foldline-build" content="26">
 <title>Foldline</title>
 <style>
 :root{color-scheme:light;--paper:#f5f2eb;--card:#fffdf8;--ink:#202925;--muted:#5b655e;--line:#dcded2;--green:#294e3c;--tint:#e6ede2;--accent:#bd4c2e;--shadow:0 15px 50px #20292514;font:15px/1.45 system-ui,-apple-system,sans-serif}
@@ -53,12 +53,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;bo
 .goal-sequence[aria-invalid=true]{border-color:var(--accent)}
 .goal-entry-error{font-size:.76rem;overflow-wrap:anywhere}
 .targets .target{background:transparent}
+.solve-goals{min-width:0;display:grid;gap:5px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.solve-goals h2{font-size:.88rem;color:var(--green)}
 .solve-targets{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
 .solve-targets .target{display:block;border:0;padding:0}
 .solve-targets .target canvas{display:block}
 .goal-swap{min-width:38px;padding:4px;font-size:1.35rem;line-height:1}
 .workspace:not(.editor) .board{background:transparent;box-shadow:none}
 .workspace:not(.editor) .board-label{background:transparent}
+.lock-note{position:absolute;right:8px;bottom:8px;max-width:min(82%,320px);padding:6px 9px;border:1px solid #d1a78e;border-radius:7px;background:#fff8e9;color:#742f1c;font-size:.8rem;font-weight:650;pointer-events:none}
+.fold-hint{margin-top:-6px;font-size:.8rem}
 .puzzle-description{font-size:.84rem}.near-miss{color:#80551e;font-weight:700;text-decoration:underline dotted;text-underline-offset:.18em;cursor:help}
 button.wordmark{border:0;background:transparent;padding:2px 0}
 button.wordmark:hover{background:transparent;color:#3f704f}
@@ -74,6 +78,9 @@ button.wordmark:hover{background:transparent;color:#3f704f}
 .help-card{display:grid;align-content:start;gap:6px;min-width:0;padding:10px;background:#f6f8f1;border:1px solid #dee5d9;border-radius:9px}
 .help-card h3{font-size:.92rem;color:var(--green)}
 .help-card p{margin:0;font-size:.85rem}
+.help-shortcuts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:.85rem}
+.help-shortcuts dd{margin:0}
+.help-shortcuts kbd{display:inline-block;white-space:nowrap;border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:var(--card)}
 .help-card canvas{display:block;width:100%;height:92px;background:#e9eee4;border-radius:6px}
 .help-card button{min-height:30px;font-size:.79rem;padding:3px 8px}
 @media(max-width:510px){.help-grid{grid-template-columns:1fr}}
@@ -92,7 +99,7 @@ button.wordmark:hover{background:transparent;color:#3f704f}
 <main id="main"></main>
 <dialog id="dialog"></dialog>
 <input id="fileInput" type="file" accept="application/json,.json" hidden="">
-<!--CATALOG_START--><script type="application/json" id="embedded">{"key":"ec1da336-3453-43cc-a466-af8c34202ab4","catalog":{"groups":[{"id":"first-folds","name":"First Folds"},{"id":"d911d11c-bfaa-49ee-a6b1-bf31ab614e94","name":"Aardvark"},{"id":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"4-Triangle Goals"},{"id":"a94e153a-a828-4189-8755-d192a3b282af","name":"5-Triangle Goals"},{"id":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"6-Triangle Goals"},{"id":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"7-Triangle Goals"},{"id":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"8-Triangle Goals"}],"puzzles":[{"id":"overlap","groupId":"first-folds","name":"First fold","description":"Drag across the crease to bring one triangle over the other. Tap the inset to switch views.","strip":"RB","goal":[{"v":[[1,1],[0,1],[1,0]],"front":"R","back":"B"}]},{"id":"two-tone","groupId":"first-folds","name":"Two-tone packet","description":"The colors on the underside matter.","strip":"BBRY","goal":[{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"R","back":"Y"}]},{"id":"hex","groupId":"first-folds","name":"Blue hexagon","description":"Make a six-triangle hexagon.","strip":"BBBBBBBB","goal":[{"v":[[2,1],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[2,0],[2,1],[3,0]],"front":"B","back":"B"},{"v":[[3,0],[3,1],[2,1]],"front":"B","back":"B"},{"v":[[2,2],[1,2],[2,1]],"front":"B","back":"B"},{"v":[[1,2],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[3,1],[2,1],[2,2]],"front":"B","back":"B"}]},{"id":"braid","groupId":"first-folds","name":"Across the stack","description":"Fold the long strip into a compact two-sided shape.","strip":"RGRYYCCBRG","goal":[{"v":[[2,1],[1,1],[2,0]],"front":"R","back":"Y"},{"v":[[2,0],[2,1],[3,0]],"front":"Y","back":"Y"},{"v":[[3,0],[3,1],[2,1]],"front":"C","back":"C"},{"v":[[2,2],[1,2],[2,1]],"front":"G","back":"R"},{"v":[[1,2],[2,1],[1,1]],"front":"G","back":"G"},{"v":[[3,1],[2,1],[2,2]],"front":"B","back":"B"}]},{"id":"half-hex","groupId":"first-folds","name":"Half a hexagon","description":"Build a hexagon, then fold across one of the straight creases to fold the stack in half.","strip":"BBBBBBBBBB","goal":[{"v":[[2,0],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[2,1],[3,0],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[1,2],[2,1]],"front":"B","back":"B"}]},{"id":"04d703a8-f01d-44ee-8958-0ee5dd5eb67d","groupId":"d911d11c-bfaa-49ee-a6b1-bf31ab614e94","name":"Untitled puzzle","description":"","strip":"GGBBYYMMCCRRRRRRRRRRRRRRRR","goal":[{"v":[[1,0],[0,1],[0,0]],"front":"R","back":"R"},{"v":[[0,0],[1,0],[1,-1]],"front":"R","back":"R"},{"v":[[0,1],[1,1],[1,0]],"front":"R","back":"R"},{"v":[[1,0],[1,-1],[2,-1]],"front":"R","back":"R"},{"v":[[1,1],[1,0],[2,0]],"front":"R","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"R","back":"R"}]},{"id":"cf9a4a76-da9f-42be-b708-76699130f7a1","groupId":"d911d11c-bfaa-49ee-a6b1-bf31ab614e94","name":"Untitled puzzle","description":"","strip":"GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBG","goal":[{"v":[[1,0],[0,1],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,0],[1,-1]],"front":"B","back":"B"},{"v":[[1,1],[0,2],[0,1]],"front":"B","back":"B"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"B"},{"v":[[0,2],[1,2],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"B"},{"v":[[2,0],[1,1],[1,0]],"front":"B","back":"B"},{"v":[[2,-1],[1,0],[2,0]],"front":"B","back":"B"},{"v":[[1,2],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-4-1-red-ribbon","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Red Ribbon","description":"","strip":"RBRRB","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-4-2-sunset-chevron","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Sunset Chevron","description":"","strip":"RRYYRY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"R"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"}]},{"id":"goal-pack-4-3-confetti-triangle","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Confetti Triangle","description":"","strip":"MCCYMMYC","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"C"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"M","back":"C"},{"v":[[1,0],[2,-1],[2,0]],"front":"C","back":"C"}]},{"id":"goal-pack-4-4-turn-signal","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Turn Signal","description":"","strip":"RYBGGRYB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"B"}]},{"id":"goal-pack-4-5-harlequin","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Harlequin","description":"","strip":"RRGBYGRBY","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[0,2]],"front":"B","back":"Y"},{"v":[[1,0],[1,1],[0,1]],"front":"R","back":"G"}]},{"id":"goal-pack-5-1-lakeside","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Lakeside","description":"","strip":"BYBBYY","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"B"},{"v":[[1,0],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-5-2-little-house","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Little House","description":"","strip":"BYRBRYBY","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-5-3-market-arch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Market Arch","description":"","strip":"RRGGBRYB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"R"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"Y"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"}]},{"id":"goal-pack-5-4-prism-hook","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Prism Hook","description":"","strip":"RGCYBGRYBC","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"R"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"C","back":"B"}]},{"id":"goal-pack-5-5-midnight-arch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Midnight Arch","description":"","strip":"BMBCBYMBCY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"M","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"C"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"M","back":"B"}]},{"id":"goal-pack-6-1-yellow-slipper","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Yellow Slipper","description":"","strip":"GGGYYYG","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"G","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-6-2-patchwork-hexagon","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Patchwork Hexagon","description":"","strip":"RRGBRGBG","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"R"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"B"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"G","back":"G"}]},{"id":"goal-pack-6-3-garden-sphinx","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Garden Sphinx","description":"","strip":"BGRGGYBBYR","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"B","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,-1],[3,0]],"front":"R","back":"R"}]},{"id":"goal-pack-6-4-paper-crown","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Paper Crown","description":"","strip":"RYBBGYRGRBY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"R"},{"v":[[1,1],[2,0],[1,0]],"front":"B","back":"G"},{"v":[[2,0],[1,0],[2,-1]],"front":"G","back":"R"},{"v":[[2,1],[1,1],[2,0]],"front":"B","back":"Y"},{"v":[[3,0],[2,0],[2,1]],"front":"R","back":"R"}]},{"id":"goal-pack-6-5-kaleidoscope-snake","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Kaleidoscope Snake","description":"","strip":"GYCMYCGBYYC","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"C","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"C"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"M"},{"v":[[2,-2],[1,-2],[1,-1]],"front":"Y","back":"C"}]},{"id":"goal-pack-2-4-ink-stamp","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Ink Stamp","description":"7 starting triangles · Parallelogram.","strip":"WWKWKKK","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"K","back":"W"},{"v":[[2,-1],[1,-1],[1,0]],"front":"W","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"K"},{"v":[[2,-1],[2,0],[3,-1]],"front":"K","back":"K"}]},{"id":"goal-pack-2-4-signal-flag","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Signal Flag","description":"7 starting triangles · Large Triangle.","strip":"RRRYYYY","goal":[{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"R"},{"v":[[2,0],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-4-jade-pennant","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Jade Pennant","description":"8 starting triangles · Chevron.","strip":"GGCCCWWW","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"C","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"W","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"W","back":"C"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"G"}]},{"id":"goal-pack-2-4-citrus-peel","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Citrus Peel","description":"8 starting triangles · Large Triangle.","strip":"WYWGGWGY","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"W","back":"Y"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"G"},{"v":[[0,2],[1,1],[0,1]],"front":"W","back":"W"}]},{"id":"goal-pack-2-4-blue-ember","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Blue Ember","description":"9 starting triangles · Chevron.","strip":"YRYBBBBYR","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"Y"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-4-rosette","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Rosette","description":"9 starting triangles · Parallelogram.","strip":"WMRMWRWRR","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"W","back":"R"},{"v":[[2,1],[2,0],[1,1]],"front":"R","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"M","back":"W"},{"v":[[1,0],[0,1],[1,1]],"front":"R","back":"M"}]},{"id":"goal-pack-2-4-lagoon-flag","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Lagoon Flag","description":"10 starting triangles · Parallelogram.","strip":"WGBWGGBGBC","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"W"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"B"},{"v":[[2,0],[2,-1],[3,-1]],"front":"C","back":"C"},{"v":[[1,-1],[0,0],[1,0]],"front":"W","back":"G"}]},{"id":"goal-pack-2-4-lantern-glass","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Lantern Glass","description":"10 starting triangles · Chevron.","strip":"CRKKKRYKKR","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"C"}]},{"id":"goal-pack-2-4-kite-festival","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Kite Festival","description":"11 starting triangles · Large Triangle.","strip":"MRYWMWBYWWB","goal":[{"v":[[2,-2],[2,-1],[1,-1]],"front":"B","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"W"},{"v":[[1,-1],[1,0],[0,0]],"front":"W","back":"B"},{"v":[[2,-1],[2,0],[1,0]],"front":"R","back":"Y"}]},{"id":"goal-pack-2-4-paintbox-seal","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Paintbox Seal","description":"12 starting triangles · Parallelogram.","strip":"WGRMYMMCRKBY","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"M","back":"C"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"R"},{"v":[[1,0],[1,-1],[0,0]],"front":"W","back":"G"},{"v":[[2,0],[2,-1],[3,-1]],"front":"B","back":"Y"}]},{"id":"goal-pack-2-5-harbor-flag","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Harbor Flag","description":"9 starting triangles · Pistol.","strip":"WWWWWBBBW","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"W","back":"B"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"B","back":"B"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"W","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"W","back":"W"}]},{"id":"goal-pack-2-5-cherry-cream","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Cherry Cream","description":"9 starting triangles · Trapezoid.","strip":"WWWWRRRWW","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"R","back":"W"},{"v":[[1,0],[1,1],[2,0]],"front":"R","back":"R"},{"v":[[1,1],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[2,0],[2,1],[3,0]],"front":"W","back":"W"}]},{"id":"goal-pack-2-5-bamboo-shade","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bamboo Shade","description":"10 starting triangles · House.","strip":"GGKYYYYKKK","goal":[{"v":[[2,0],[2,-1],[3,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,0],[2,-1]],"front":"Y","back":"K"},{"v":[[2,-1],[1,0],[1,-1]],"front":"K","back":"G"},{"v":[[1,0],[1,-1],[0,0]],"front":"K","back":"K"},{"v":[[2,-2],[1,-1],[2,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-2-5-overcast-sky","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Overcast Sky","description":"10 starting triangles · Arch.","strip":"BCBKCCCKCK","goal":[{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"C"},{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"K"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"C"}]},{"id":"goal-pack-2-5-bramble-patch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bramble Patch","description":"11 starting triangles · House.","strip":"GMKMGMGGMKG","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"G","back":"M"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"G","back":"G"},{"v":[[2,-1],[2,-2],[1,-1]],"front":"M","back":"K"},{"v":[[1,-1],[2,-1],[1,0]],"front":"K","back":"G"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"G"}]},{"id":"goal-pack-2-5-mosaic-gate","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Mosaic Gate","description":"11 starting triangles · Pistol.","strip":"KRKCKRYKYCY","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"K","back":"R"},{"v":[[2,-1],[3,-2],[2,-2]],"front":"Y","back":"Y"},{"v":[[3,-1],[2,-1],[3,-2]],"front":"C","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"R","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"C"}]},{"id":"goal-pack-2-5-tidal-pool","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Tidal Pool","description":"12 starting triangles · Trapezoid.","strip":"WBGGCCWBCWGC","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"C"},{"v":[[1,0],[1,1],[2,0]],"front":"W","back":"W"},{"v":[[1,1],[2,0],[2,1]],"front":"G","back":"G"},{"v":[[2,0],[2,1],[3,0]],"front":"C","back":"C"}]},{"id":"goal-pack-2-5-candlelight","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Candlelight","description":"12 starting triangles · Arch.","strip":"RYMWMWWWWMMR","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"M","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"W","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"W","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"R","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-5-kingfisher","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Kingfisher","description":"13 starting triangles · Pistol.","strip":"YGRCGBCBGRCCG","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"C","back":"C"},{"v":[[2,0],[2,1],[1,1]],"front":"G","back":"B"},{"v":[[2,1],[1,1],[1,2]],"front":"G","back":"R"}]},{"id":"goal-pack-2-5-tesserae","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Tesserae","description":"14 starting triangles · House.","strip":"RGYCBGWBKRCGKM","goal":[{"v":[[1,-1],[2,-1],[1,0]],"front":"G","back":"B"},{"v":[[2,-1],[1,0],[2,0]],"front":"W","back":"C"},{"v":[[1,0],[2,0],[1,1]],"front":"B","back":"R"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"Y"},{"v":[[3,-1],[2,0],[2,-1]],"front":"M","back":"K"}]},{"id":"goal-pack-2-6-two-tone-tile","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Two-Tone Tile","description":"10 starting triangles · Shoe.","strip":"WBBBBWWWBB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"B","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"B","back":"W"},{"v":[[3,-1],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-2-6-watermelon-slice","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Watermelon Slice","description":"10 starting triangles · Bar.","strip":"RGGGGRRGGG","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"G","back":"G"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"},{"v":[[3,-1],[3,0],[2,0]],"front":"G","back":"R"},{"v":[[3,0],[4,-1],[3,-1]],"front":"G","back":"R"}]},{"id":"goal-pack-2-6-lilac-window","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Lilac Window","description":"11 starting triangles · Hexagon.","strip":"MMWWMMMWBBB","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"M"},{"v":[[1,-1],[1,0],[2,-1]],"front":"M","back":"M"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"B"},{"v":[[2,0],[1,0],[1,1]],"front":"B","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"B","back":"W"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"W"}]},{"id":"goal-pack-2-6-dune-grass","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Dune Grass","description":"11 starting triangles · Chevron.","strip":"KGGYGYKGYGK","goal":[{"v":[[1,-1],[2,-2],[2,-1]],"front":"G","back":"K"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"Y","back":"Y"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"G"},{"v":[[3,-2],[3,-1],[4,-2]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"Y"}]},{"id":"goal-pack-2-6-coral-reef","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Coral Reef","description":"12 starting triangles · Club.","strip":"CRCRCRCRRBCR","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"C","back":"R"},{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"R","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[2,0],[2,1]],"front":"C","back":"C"},{"v":[[2,0],[2,1],[3,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-6-blue-jay","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Blue Jay","description":"12 starting triangles · Yacht.","strip":"WCWBKBKBCCBW","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"W","back":"B"},{"v":[[1,0],[2,0],[2,-1]],"front":"C","back":"K"},{"v":[[2,0],[1,1],[1,0]],"front":"K","back":"B"},{"v":[[0,1],[0,0],[1,0]],"front":"W","back":"W"},{"v":[[0,0],[1,0],[1,-1]],"front":"C","back":"C"},{"v":[[2,-1],[3,-1],[2,0]],"front":"B","back":"W"}]},{"id":"goal-pack-2-6-persimmon-leaf","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Persimmon Leaf","description":"13 starting triangles · Pistol.","strip":"YWGGRGWRWYYGW","goal":[{"v":[[3,-1],[2,-1],[3,-2]],"front":"W","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"W"},{"v":[[1,-2],[1,-1],[2,-2]],"front":"W","back":"Y"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"G"},{"v":[[2,-1],[3,-2],[2,-2]],"front":"R","back":"G"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-6-stained-glass","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Stained Glass","description":"13 starting triangles · Sphinx.","strip":"RKCRKRBYCYBCR","goal":[{"v":[[2,-1],[3,-2],[3,-1]],"front":"K","back":"R"},{"v":[[3,-1],[2,-1],[2,0]],"front":"B","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"C"},{"v":[[3,-1],[3,0],[2,0]],"front":"R","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"Y"}]},{"id":"goal-pack-2-6-aurora-crown","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Aurora Crown","description":"14 starting triangles · Snake.","strip":"WBCBGMWGWCMGMB","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"W","back":"G"},{"v":[[2,-1],[2,0],[1,0]],"front":"C","back":"C"},{"v":[[2,0],[1,0],[1,1]],"front":"M","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"G","back":"M"},{"v":[[2,0],[3,-1],[3,0]],"front":"G","back":"W"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-6-prism-garden","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Prism Garden","description":"15 starting triangles · Crown.","strip":"WCWCCKWMWGBKYMR","goal":[{"v":[[2,0],[3,0],[2,1]],"front":"G","back":"B"},{"v":[[2,0],[2,-1],[1,0]],"front":"C","back":"C"},{"v":[[2,0],[1,1],[2,1]],"front":"W","back":"K"},{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"Y"},{"v":[[1,1],[1,0],[0,1]],"front":"M","back":"M"},{"v":[[1,0],[0,1],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-7-sailcloth","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Sailcloth","description":"11 starting triangles.","strip":"WWBBWWWBBBB","goal":[{"v":[[1,0],[1,-1],[0,0]],"front":"B","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"W","back":"W"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"W"},{"v":[[2,0],[2,-1],[3,-1]],"front":"B","back":"W"},{"v":[[1,0],[2,0],[2,-1]],"front":"B","back":"W"},{"v":[[2,-1],[1,0],[1,-1]],"front":"B","back":"B"},{"v":[[1,1],[1,0],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-7-marigold","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Marigold","description":"11 starting triangles.","strip":"YYKKYYKKKKK","goal":[{"v":[[3,-2],[2,-2],[2,-1]],"front":"K","back":"Y"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"K","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"K"},{"v":[[4,-1],[3,-1],[4,-2]],"front":"Y","back":"Y"},{"v":[[3,-1],[4,-2],[3,-2]],"front":"Y","back":"K"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"K","back":"Y"}]},{"id":"goal-pack-2-7-juniper-trail","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Juniper Trail","description":"12 starting triangles.","strip":"CCGGGGCCCKGG","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"G"},{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"C","back":"C"},{"v":[[2,-1],[2,0],[3,-1]],"front":"K","back":"K"},{"v":[[2,0],[3,-1],[3,0]],"front":"G","back":"G"},{"v":[[3,-1],[3,0],[4,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-2-7-clay-roof","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Clay Roof","description":"12 starting triangles · Strip 7.","strip":"RYRYYWYWRRWY","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"R","back":"R"},{"v":[[2,0],[3,-1],[3,0]],"front":"R","back":"R"},{"v":[[3,-1],[3,0],[4,-1]],"front":"W","back":"W"},{"v":[[3,0],[4,-1],[4,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-7-twilight-finch","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Twilight Finch","description":"13 starting triangles.","strip":"CCMBMCMBCMCBM","goal":[{"v":[[2,0],[1,0],[2,-1]],"front":"M","back":"B"},{"v":[[2,-2],[3,-3],[3,-2]],"front":"C","back":"M"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"B","back":"B"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"M","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"M"},{"v":[[1,-1],[1,0],[0,0]],"front":"M","back":"C"},{"v":[[2,-3],[2,-2],[3,-3]],"front":"C","back":"C"}]},{"id":"goal-pack-2-7-dragon-fruit","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Dragon Fruit","description":"13 starting triangles.","strip":"WMMKGMWKGGWGK","goal":[{"v":[[2,1],[2,0],[3,0]],"front":"W","back":"G"},{"v":[[0,2],[1,2],[1,1]],"front":"W","back":"W"},{"v":[[1,2],[1,1],[2,1]],"front":"M","back":"M"},{"v":[[1,1],[2,1],[2,0]],"front":"M","back":"G"},{"v":[[2,0],[1,1],[1,0]],"front":"W","back":"W"},{"v":[[1,1],[1,0],[0,1]],"front":"G","back":"G"},{"v":[[1,0],[0,1],[0,0]],"front":"K","back":"K"}]},{"id":"goal-pack-2-7-lemon-current","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Lemon Current","description":"14 starting triangles.","strip":"YCBBYCYWYCYYWY","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"C","back":"Y"},{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"B"},{"v":[[1,-1],[2,-1],[2,-2]],"front":"B","back":"B"},{"v":[[2,-1],[2,-2],[3,-2]],"front":"Y","back":"C"},{"v":[[2,-1],[3,-1],[3,-2]],"front":"W","back":"C"},{"v":[[3,0],[3,-1],[2,0]],"front":"Y","back":"W"},{"v":[[2,-1],[3,-1],[2,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-7-firefly-grove","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Firefly Grove","description":"14 starting triangles.","strip":"GCKMKYCGYMCKGY","goal":[{"v":[[4,-1],[3,-1],[3,0]],"front":"Y","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"M","back":"K"},{"v":[[2,0],[1,0],[2,-1]],"front":"K","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"C","back":"M"},{"v":[[2,0],[3,-1],[3,0]],"front":"C","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"G"},{"v":[[0,1],[1,0],[1,1]],"front":"C","back":"C"}]},{"id":"goal-pack-2-7-glasshouse","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Glasshouse","description":"15 starting triangles.","strip":"WRYCWYGRYRRWYWG","goal":[{"v":[[1,-1],[0,0],[1,0]],"front":"Y","back":"R"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"C"},{"v":[[0,1],[1,1],[1,0]],"front":"Y","back":"W"},{"v":[[2,-1],[1,0],[1,-1]],"front":"W","back":"W"},{"v":[[2,0],[1,1],[2,1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,0],[2,1]],"front":"G","back":"W"},{"v":[[1,0],[2,0],[1,1]],"front":"R","back":"G"}]},{"id":"goal-pack-2-7-paper-carnival","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Paper Carnival","description":"16 starting triangles.","strip":"MWCKWRKMKGYYCGRB","goal":[{"v":[[2,-1],[2,-2],[1,-1]],"front":"K","back":"W"},{"v":[[1,0],[1,-1],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"M","back":"K"},{"v":[[4,-2],[3,-1],[3,-2]],"front":"M","back":"M"},{"v":[[3,-1],[3,-2],[2,-1]],"front":"W","back":"W"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"C","back":"C"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"B"}]},{"id":"goal-pack-2-8-moonlit-sail","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Moonlit Sail","description":"13 starting triangles.","strip":"KKKKBBBBBBBBB","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"B","back":"B"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"K"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[2,0],[2,1]],"front":"B","back":"B"},{"v":[[2,0],[2,1],[3,0]],"front":"B","back":"B"},{"v":[[2,1],[3,0],[3,1]],"front":"B","back":"B"},{"v":[[3,0],[3,1],[4,0]],"front":"B","back":"B"},{"v":[[1,0],[0,0],[1,-1]],"front":"K","back":"B"}]},{"id":"goal-pack-2-8-green-banner","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Green Banner","description":"13 starting triangles.","strip":"GGWWWWWGGWWWW","goal":[{"v":[[1,-1],[2,-2],[2,-1]],"front":"G","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"G"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[4,-2]],"front":"W","back":"W"},{"v":[[3,-1],[4,-2],[4,-1]],"front":"W","back":"W"},{"v":[[4,-2],[4,-1],[5,-2]],"front":"W","back":"W"},{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"W","back":"G"}]},{"id":"goal-pack-2-8-snowmelt","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Snowmelt","description":"14 starting triangles.","strip":"BBBBWCCCWBCCCC","goal":[{"v":[[3,0],[2,0],[2,1]],"front":"C","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"B"},{"v":[[2,1],[1,1],[1,2]],"front":"W","back":"W"},{"v":[[1,1],[1,2],[0,2]],"front":"B","back":"C"},{"v":[[0,2],[1,1],[0,1]],"front":"C","back":"C"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"B"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-8-orchard-light","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Orchard Light","description":"14 starting triangles.","strip":"YRYGYGGRGYRGYR","goal":[{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"G","back":"G"},{"v":[[2,1],[1,1],[2,0]],"front":"G","back":"R"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"G"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-hibiscus","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Hibiscus","description":"15 starting triangles · Strip 8.","strip":"MRWMWRWRMRWMRWR","goal":[{"v":[[2,-1],[1,-1],[1,0]],"front":"R","back":"W"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"W","back":"W"},{"v":[[2,0],[3,-1],[3,0]],"front":"M","back":"M"},{"v":[[3,-1],[3,0],[4,-1]],"front":"R","back":"R"},{"v":[[3,0],[4,-1],[4,0]],"front":"W","back":"W"},{"v":[[4,-1],[4,0],[5,-1]],"front":"R","back":"R"},{"v":[[1,0],[0,0],[1,-1]],"front":"M","back":"W"}]},{"id":"goal-pack-2-8-brook-trout","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Brook Trout","description":"15 starting triangles.","strip":"KGBBCKCGCKGBKCB","goal":[{"v":[[2,0],[3,0],[3,-1]],"front":"K","back":"G"},{"v":[[2,0],[3,0],[2,1]],"front":"K","back":"G"},{"v":[[2,1],[2,0],[1,1]],"front":"B","back":"B"},{"v":[[2,0],[1,1],[1,0]],"front":"K","back":"K"},{"v":[[1,1],[1,0],[0,1]],"front":"C","back":"C"},{"v":[[1,0],[0,1],[0,0]],"front":"B","back":"B"},{"v":[[3,-1],[4,-1],[4,-2]],"front":"B","back":"C"},{"v":[[3,0],[3,-1],[4,-1]],"front":"G","back":"K"}]},{"id":"goal-pack-2-8-autumn-canopy","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Autumn Canopy","description":"16 starting triangles.","strip":"KRGKRGRGKYKYGKKG","goal":[{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"},{"v":[[2,0],[3,-1],[3,0]],"front":"K","back":"K"},{"v":[[3,-1],[3,0],[4,-1]],"front":"K","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"K","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"G","back":"R"}]},{"id":"goal-pack-2-8-harbor-lights","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Harbor Lights","description":"16 starting triangles.","strip":"WCRWBYWRCRYBWYBR","goal":[{"v":[[2,-2],[3,-3],[2,-3]],"front":"B","back":"W"},{"v":[[3,-3],[3,-2],[2,-2]],"front":"B","back":"R"},{"v":[[2,0],[3,-1],[2,-1]],"front":"W","back":"W"},{"v":[[3,-1],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"W","back":"R"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-woven-spectrum","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Woven Spectrum","description":"17 starting triangles.","strip":"BYCYBWRCBBYRMWBMC","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"Y"},{"v":[[3,-1],[3,0],[2,0]],"front":"M","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[1,1],[1,2],[2,1]],"front":"C","back":"M"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"W"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"C"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-kaleidoscope-compass","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Kaleidoscope Compass","description":"18 starting triangles.","strip":"RCWCKMGMCWCWBYYGKR","goal":[{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"W"},{"v":[[3,1],[2,1],[3,0]],"front":"M","back":"G"},{"v":[[1,1],[2,0],[1,0]],"front":"B","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"C"}]},{"id":"foldline-end-goals-4-folded-note","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Folded Note","description":"7 starting triangles · Parallelogram.","strip":"RCMYGBW","goal":[{"v":[[1,-1],[2,-1],[1,0]],"front":"Y","back":"M"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"B"},{"v":[[1,-1],[0,0],[1,0]],"front":"R","back":"C"},{"v":[[2,0],[2,-1],[3,-1]],"front":"W","back":"W"}]},{"id":"foldline-end-goals-4-split-ticket","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Split Ticket","description":"7 starting triangles · Chevron.","strip":"GMYMRCW","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[1,0]],"front":"W","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-4-threaded-kite","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Threaded Kite","description":"8 starting triangles · Large Triangle.","strip":"KRYRMBGW","goal":[{"v":[[1,1],[0,1],[0,2]],"front":"R","back":"B"},{"v":[[1,0],[1,1],[0,1]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"W"},{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"R"}]},{"id":"foldline-end-goals-4-corner-pocket","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Corner Pocket","description":"8 starting triangles · Parallelogram.","strip":"KRYRMBWG","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"B","back":"M"},{"v":[[0,0],[1,0],[1,-1]],"front":"R","back":"K"},{"v":[[2,0],[2,-1],[3,-1]],"front":"W","back":"G"}]},{"id":"foldline-end-goals-4-ribbon-clip","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Ribbon Clip","description":"9 starting triangles · Chevron.","strip":"KWBGCCYGM","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"M","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"K","back":"W"}]},{"id":"foldline-end-goals-4-patchwork-pennant","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Patchwork Pennant","description":"9 starting triangles · Large Triangle.","strip":"WRKCBCYCM","goal":[{"v":[[0,1],[0,2],[1,1]],"front":"B","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"W","back":"R"},{"v":[[1,0],[1,1],[0,1]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"M"}]},{"id":"foldline-end-goals-4-two-seams","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Two Seams","description":"10 starting triangles · Parallelogram.","strip":"BCYCGGGRWK","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"G","back":"K"},{"v":[[2,0],[1,1],[2,1]],"front":"G","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"B"},{"v":[[1,0],[0,1],[1,1]],"front":"Y","back":"C"}]},{"id":"foldline-end-goals-4-folded-bookmark","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Folded Bookmark","description":"10 starting triangles · Chevron.","strip":"MBWGCBCKCY","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"G"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"C","back":"K"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"M"}]},{"id":"foldline-end-goals-4-pinwheel-point","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Pinwheel Point","description":"11 starting triangles · Large Triangle.","strip":"BMKMYRRMCWG","goal":[{"v":[[2,-1],[2,0],[1,0]],"front":"M","back":"C"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"W"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"B","back":"G"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"K"}]},{"id":"foldline-end-goals-4-four-corners","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Four Corners","description":"12 starting triangles · Chevron.","strip":"BRYCMCCCRWRK","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"K"},{"v":[[2,0],[1,0],[2,-1]],"front":"W","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"Y"}]},{"id":"foldline-end-goals-5-letterpress","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Letterpress","description":"9 starting triangles · Trapezoid.","strip":"RGMGKCWBY","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"K"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"W"},{"v":[[2,1],[2,0],[3,0]],"front":"Y","back":"Y"},{"v":[[0,1],[0,0],[1,0]],"front":"R","back":"G"},{"v":[[0,1],[1,1],[1,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-bookplate","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bookplate","description":"9 starting triangles · Pistol.","strip":"MYKRYWCGB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"Y","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"M"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"K"}]},{"id":"foldline-end-goals-5-gatefold","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Gatefold","description":"10 starting triangles · House.","strip":"YMKGCKWRGB","goal":[{"v":[[2,-2],[1,-1],[2,-1]],"front":"K","back":"M"},{"v":[[2,-1],[1,0],[1,-1]],"front":"R","back":"G"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"C"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"Y","back":"Y"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"B"}]},{"id":"foldline-end-goals-5-paper-lantern","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Paper Lantern","description":"10 starting triangles · Arch.","strip":"GWRMBYMYKC","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"B","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"C","back":"Y"},{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"W","back":"G"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"foldline-end-goals-5-gable-tile","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Gable Tile","description":"11 starting triangles · Pistol.","strip":"BGMGWRGGWYC","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"W","back":"R"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"C"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-brass-catch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Brass Catch","description":"11 starting triangles · Trapezoid.","strip":"YWGWKMMRMBC","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"M","back":"R"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"M"},{"v":[[1,0],[0,1],[0,0]],"front":"W","back":"G"},{"v":[[1,1],[1,0],[0,1]],"front":"Y","back":"M"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"}]},{"id":"foldline-end-goals-5-spindle","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Spindle","description":"12 starting triangles · House.","strip":"BYGYRWYKYCKM","goal":[{"v":[[1,0],[1,1],[2,0]],"front":"K","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"Y","back":"G"},{"v":[[1,1],[0,1],[0,2]],"front":"M","back":"Y"},{"v":[[1,2],[0,2],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[0,0],[0,1]],"front":"R","back":"Y"}]},{"id":"foldline-end-goals-5-envelope-seal","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Envelope Seal","description":"12 starting triangles · Arch.","strip":"MGKYGBGGBYRW","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"W","back":"G"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"B"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-ribbon-loom","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Ribbon Loom","description":"13 starting triangles · Trapezoid.","strip":"YCBCRCWGCGRKM","goal":[{"v":[[2,0],[1,1],[1,0]],"front":"M","back":"C"},{"v":[[2,1],[2,0],[1,1]],"front":"K","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"Y"},{"v":[[1,0],[0,1],[1,1]],"front":"B","back":"C"},{"v":[[3,0],[2,1],[2,0]],"front":"R","back":"G"}]},{"id":"foldline-end-goals-5-cross-stitch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Cross Stitch","description":"14 starting triangles · Pistol.","strip":"GMYCRCWYYCWWKB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"M","back":"W"},{"v":[[2,1],[1,1],[1,2]],"front":"K","back":"W"},{"v":[[0,2],[1,1],[0,1]],"front":"G","back":"Y"},{"v":[[1,1],[1,2],[0,2]],"front":"B","back":"C"}]},{"id":"foldline-end-goals-6-tile-press","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Tile Press","description":"10 starting triangles · Bar.","strip":"RGKWMKBYKC","goal":[{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"C"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"K","back":"G"},{"v":[[2,1],[1,1],[2,0]],"front":"M","back":"W"}]},{"id":"foldline-end-goals-6-window-latch","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Window Latch","description":"10 starting triangles · Shoe.","strip":"BYCMRYWGMK","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[3,-1],[2,-1],[2,0]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"M"}]},{"id":"foldline-end-goals-6-folded-fan","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Folded Fan","description":"11 starting triangles · Club.","strip":"YKMBCBRBWKG","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"C","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"R","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"W"},{"v":[[2,1],[3,0],[2,0]],"front":"K","back":"Y"},{"v":[[3,0],[2,0],[3,-1]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-6-porch-light","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Porch Light","description":"11 starting triangles · Hexagon.","strip":"CWKBGWYBWRM","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"M"},{"v":[[2,0],[1,0],[1,1]],"front":"B","back":"B"}]},{"id":"foldline-end-goals-6-tin-carousel","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Tin Carousel","description":"12 starting triangles · Sphinx.","strip":"MGCYBBBKBRBW","goal":[{"v":[[1,-1],[2,-1],[2,-2]],"front":"C","back":"B"},{"v":[[1,0],[1,-1],[2,-1]],"front":"G","back":"B"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"B"},{"v":[[3,-1],[2,0],[3,0]],"front":"B","back":"W"},{"v":[[0,0],[1,0],[1,-1]],"front":"M","back":"M"},{"v":[[2,-1],[3,-1],[2,0]],"front":"R","back":"B"}]},{"id":"foldline-end-goals-6-rooftop-quilt","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Rooftop Quilt","description":"12 starting triangles · Chevron.","strip":"BYKYRYCMYMWG","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"G","back":"M"},{"v":[[4,-2],[3,-2],[3,-1]],"front":"W","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"Y"}]},{"id":"foldline-end-goals-6-pavilion","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Pavilion","description":"13 starting triangles · Snake.","strip":"BYWYKCCCCCGMR","goal":[{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"G"},{"v":[[1,-1],[0,0],[1,0]],"front":"B","back":"Y"},{"v":[[1,-1],[2,-1],[1,0]],"front":"Y","back":"W"},{"v":[[2,-1],[1,0],[2,0]],"front":"K","back":"K"},{"v":[[1,1],[2,1],[2,0]],"front":"C","back":"M"},{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"R"}]},{"id":"foldline-end-goals-6-glass-lantern","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Glass Lantern","description":"13 starting triangles · Butterfly.","strip":"GWMRMKKBKKCMY","goal":[{"v":[[2,-1],[3,-2],[2,-2]],"front":"R","back":"M"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"W","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"C"},{"v":[[1,-1],[1,0],[0,0]],"front":"B","back":"K"},{"v":[[1,-2],[1,-1],[2,-2]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"M","back":"Y"}]},{"id":"foldline-end-goals-6-ribbonwork","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Ribbonwork","description":"14 starting triangles · Pistol.","strip":"MKWKCGCKRCCKBY","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"G","back":"K"},{"v":[[2,1],[2,0],[1,1]],"front":"B","back":"C"},{"v":[[2,0],[1,1],[1,0]],"front":"Y","back":"C"},{"v":[[3,-1],[2,0],[2,-1]],"front":"M","back":"M"},{"v":[[2,-1],[1,0],[2,0]],"front":"R","back":"K"},{"v":[[1,-1],[2,-1],[1,0]],"front":"K","back":"W"}]},{"id":"foldline-end-goals-6-mosaic-wheel","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Mosaic Wheel","description":"15 starting triangles · Yacht.","strip":"KCRCGBCGCCCWYGM","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"G","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[2,1],[1,1],[2,0]],"front":"W","back":"C"},{"v":[[2,0],[1,0],[2,-1]],"front":"G","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"R"}]},{"id":"foldline-end-goals-7-paper-caravan","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Paper Caravan","description":"11 starting triangles.","strip":"YCKCBCCRCGM","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"B"},{"v":[[1,1],[2,1],[2,0]],"front":"R","back":"C"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"},{"v":[[2,0],[3,0],[3,-1]],"front":"G","back":"G"},{"v":[[3,0],[3,-1],[4,-1]],"front":"M","back":"M"},{"v":[[0,1],[0,0],[1,0]],"front":"Y","back":"C"},{"v":[[0,1],[1,1],[1,0]],"front":"C","back":"K"}]},{"id":"foldline-end-goals-7-canvas-pocket","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Canvas Pocket","description":"11 starting triangles.","strip":"KBRBMBYGBWC","goal":[{"v":[[1,0],[1,-1],[0,0]],"front":"B","back":"R"},{"v":[[0,0],[1,0],[0,1]],"front":"B","back":"B"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"M"},{"v":[[2,-1],[1,0],[1,-1]],"front":"K","back":"K"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"W"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"},{"v":[[1,1],[1,0],[2,0]],"front":"Y","back":"G"}]},{"id":"foldline-end-goals-7-market-canopy","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Market Canopy","description":"12 starting triangles · Strip 7.","strip":"WYBBKBGCBBRM","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"G","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"B","back":"C"},{"v":[[4,0],[3,0],[4,-1]],"front":"W","back":"W"},{"v":[[3,0],[4,-1],[3,-1]],"front":"Y","back":"B"},{"v":[[3,-1],[3,0],[2,0]],"front":"B","back":"K"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-7-switchback","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Switchback","description":"12 starting triangles.","strip":"MBYCBKBGCRBW","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"C","back":"B"},{"v":[[0,1],[1,0],[1,1]],"front":"K","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"G","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"B","back":"W"},{"v":[[2,0],[1,0],[2,-1]],"front":"C","back":"R"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"M"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"foldline-end-goals-7-brocade","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Brocade","description":"13 starting triangles.","strip":"GWRYCYWKYWMYB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"Y","back":"K"},{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"M","back":"W"},{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"R"}]},{"id":"foldline-end-goals-7-footbridge","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Footbridge","description":"13 starting triangles.","strip":"YMRWMKMKGKBMC","goal":[{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"K"},{"v":[[2,1],[2,2],[3,1]],"front":"Y","back":"M"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"M","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"K","back":"M"},{"v":[[0,1],[1,0],[0,0]],"front":"M","back":"C"}]},{"id":"foldline-end-goals-7-patchwork-sail","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Patchwork Sail","description":"14 starting triangles.","strip":"RKYMKWKMKMGCKB","goal":[{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"W"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"M"},{"v":[[0,2],[1,1],[0,1]],"front":"G","back":"M"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[2,1],[3,0],[2,0]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"K","back":"B"},{"v":[[2,0],[2,1],[1,1]],"front":"M","back":"K"}]},{"id":"foldline-end-goals-7-threaded-passage","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Threaded Passage","description":"14 starting triangles.","strip":"KMRMCGCCMWMBMY","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"G"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"B","back":"C"},{"v":[[3,-1],[4,-2],[3,-2]],"front":"W","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"M"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"M"}]},{"id":"foldline-end-goals-7-trellis","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Trellis","description":"15 starting triangles.","strip":"CBKRGRBRBBRRMWY","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"R","back":"G"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[2,1],[1,2],[1,1]],"front":"Y","back":"R"},{"v":[[2,2],[2,1],[1,2]],"front":"W","back":"B"},{"v":[[0,1],[0,0],[1,0]],"front":"C","back":"B"},{"v":[[1,0],[0,1],[1,1]],"front":"K","back":"R"},{"v":[[3,1],[2,2],[2,1]],"front":"M","back":"R"}]},{"id":"foldline-end-goals-7-spiral-stair","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Spiral Stair","description":"16 starting triangles.","strip":"GKCKWKMKMMKBMYKR","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"W"},{"v":[[1,1],[2,1],[2,0]],"front":"Y","back":"M"},{"v":[[2,1],[1,2],[1,1]],"front":"M","back":"K"},{"v":[[0,1],[0,0],[1,0]],"front":"G","back":"K"},{"v":[[0,1],[1,1],[1,0]],"front":"K","back":"C"},{"v":[[1,2],[1,1],[0,2]],"front":"M","back":"B"},{"v":[[2,0],[3,0],[2,1]],"front":"R","back":"K"}]},{"id":"foldline-end-goals-8-twin-sails","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Twin Sails","description":"13 starting triangles.","strip":"YWKWCMWWBWWRG","goal":[{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"W"},{"v":[[1,-1],[1,0],[0,0]],"front":"W","back":"W"},{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"W"},{"v":[[2,0],[2,1],[3,0]],"front":"Y","back":"W"},{"v":[[3,0],[2,0],[3,-1]],"front":"K","back":"K"},{"v":[[2,0],[3,-1],[2,-1]],"front":"W","back":"C"},{"v":[[2,0],[1,0],[2,-1]],"front":"W","back":"M"},{"v":[[0,1],[1,0],[1,1]],"front":"G","back":"G"}]},{"id":"foldline-end-goals-8-survey-flag","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Survey Flag","description":"13 starting triangles.","strip":"GMKBMYYRYMCYW","goal":[{"v":[[4,-2],[3,-2],[3,-1]],"front":"M","back":"B"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"Y","back":"Y"},{"v":[[3,-1],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[1,0]],"front":"R","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"M"},{"v":[[3,-1],[3,0],[4,-1]],"front":"G","back":"M"},{"v":[[4,-1],[3,-1],[4,-2]],"front":"K","back":"K"}]},{"id":"foldline-end-goals-8-tile-bridge","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Tile Bridge","description":"14 starting triangles.","strip":"CKWBMKBKKRBYBG","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"M"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[1,1],[2,1],[1,2]],"front":"K","back":"K"},{"v":[[1,2],[2,2],[2,1]],"front":"R","back":"K"},{"v":[[3,1],[2,2],[3,2]],"front":"B","back":"G"},{"v":[[0,1],[0,0],[1,0]],"front":"C","back":"K"},{"v":[[1,0],[0,1],[1,1]],"front":"W","back":"B"},{"v":[[2,1],[3,1],[2,2]],"front":"Y","back":"B"}]},{"id":"foldline-end-goals-8-weathervane","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Weathervane","description":"14 starting triangles.","strip":"MGCGRBGBGGYGKW","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"B"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"G"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"B","back":"G"},{"v":[[3,-1],[3,0],[2,0]],"front":"K","back":"G"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"M"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"G"}]},{"id":"foldline-end-goals-8-banner-relay","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Banner Relay","description":"15 starting triangles · Strip 8.","strip":"MKCKYGKGKWKGRKB","goal":[{"v":[[2,-1],[3,-1],[2,0]],"front":"G","back":"K"},{"v":[[2,0],[3,0],[3,-1]],"front":"W","back":"K"},{"v":[[4,-1],[3,0],[4,0]],"front":"R","back":"K"},{"v":[[4,0],[4,-1],[5,-1]],"front":"B","back":"B"},{"v":[[3,0],[3,-1],[4,-1]],"front":"K","back":"G"},{"v":[[1,-1],[0,0],[1,0]],"front":"M","back":"K"},{"v":[[1,0],[1,-1],[2,-1]],"front":"C","back":"K"},{"v":[[1,0],[2,0],[2,-1]],"front":"G","back":"Y"}]},{"id":"foldline-end-goals-8-harbor-weave","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Harbor Weave","description":"15 starting triangles.","strip":"YGMRRCRGRRBGKRW","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"R","back":"G"},{"v":[[2,0],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[3,1],[4,0],[3,0]],"front":"G","back":"Y"},{"v":[[4,0],[3,0],[4,-1]],"front":"M","back":"M"},{"v":[[3,0],[4,-1],[3,-1]],"front":"R","back":"R"},{"v":[[3,-1],[3,0],[2,0]],"front":"C","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"G","back":"K"}]},{"id":"foldline-end-goals-8-cornerstones","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Cornerstones","description":"16 starting triangles.","strip":"CRBGRKRKRKRWKYKM","goal":[{"v":[[0,1],[0,2],[1,1]],"front":"R","back":"K"},{"v":[[0,2],[1,1],[1,2]],"front":"K","back":"K"},{"v":[[1,2],[2,1],[1,1]],"front":"W","back":"R"},{"v":[[2,0],[2,1],[3,0]],"front":"K","back":"M"},{"v":[[1,1],[2,0],[2,1]],"front":"Y","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"C","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"G","back":"K"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"R"}]},{"id":"foldline-end-goals-8-workshop-window","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Workshop Window","description":"16 starting triangles.","strip":"MBYKCCYCCCWCYGYR","goal":[{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"C"},{"v":[[2,1],[3,0],[2,0]],"front":"B","back":"C"},{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"W"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[0,0]],"front":"R","back":"R"},{"v":[[2,0],[1,0],[1,1]],"front":"Y","back":"C"},{"v":[[2,-1],[2,0],[3,-1]],"front":"C","back":"K"},{"v":[[3,1],[2,1],[3,0]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-8-paper-tapestry","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Paper Tapestry","description":"17 starting triangles.","strip":"GRCYYMYYYYCYKCWYB","goal":[{"v":[[3,-2],[4,-2],[3,-1]],"front":"Y","back":"G"},{"v":[[4,-2],[4,-3],[3,-2]],"front":"C","back":"R"},{"v":[[4,-2],[3,-1],[4,-1]],"front":"M","back":"Y"},{"v":[[3,-1],[3,-2],[2,-1]],"front":"Y","back":"Y"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"C","back":"C"},{"v":[[2,-1],[2,-2],[1,-1]],"front":"Y","back":"K"},{"v":[[1,-1],[0,0],[1,0]],"front":"B","back":"Y"},{"v":[[2,-1],[1,0],[1,-1]],"front":"W","back":"C"}]},{"id":"foldline-end-goals-8-compass-weave","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Compass Weave","description":"18 starting triangles.","strip":"MGKBKKYKKKKYKKWCKR","goal":[{"v":[[3,0],[3,-1],[2,0]],"front":"B","back":"K"},{"v":[[3,0],[2,1],[2,0]],"front":"Y","back":"K"},{"v":[[2,1],[2,0],[1,1]],"front":"K","back":"R"},{"v":[[1,1],[1,0],[2,0]],"front":"C","back":"K"},{"v":[[0,1],[1,1],[1,0]],"front":"W","back":"K"},{"v":[[0,0],[1,0],[0,1]],"front":"K","back":"Y"},{"v":[[4,-1],[3,0],[3,-1]],"front":"K","back":"G"},{"v":[[4,-2],[3,-1],[4,-1]],"front":"M","back":"M"}]}],"attempts":[],"letters":false,"creaseMode":"none","triangleDepth":false,"seeThrough":true,"inset":{"w":0.26730920176996686,"h":0.31852425094199394}}}</script><!--CATALOG_END-->
+<!--CATALOG_START--><script type="application/json" id="embedded">{"key":"99c30409-0b89-403d-b0eb-8416ba9351fc","catalog":{"groups":[{"id":"first-folds","name":"First Folds"},{"id":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"4-Triangle Goals"},{"id":"a94e153a-a828-4189-8755-d192a3b282af","name":"5-Triangle Goals"},{"id":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"6-Triangle Goals"},{"id":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"7-Triangle Goals"},{"id":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"8-Triangle Goals"}],"puzzles":[{"id":"overlap","groupId":"first-folds","name":"First fold","description":"Drag across the crease to bring one triangle over the other. Tap the inset to switch views.","strip":"RB","goal":[{"v":[[1,1],[0,1],[1,0]],"front":"R","back":"B"}]},{"id":"two-tone","groupId":"first-folds","name":"Two-tone packet","description":"The colors on the underside matter.","strip":"BBRY","goal":[{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"R","back":"Y"}]},{"id":"hex","groupId":"first-folds","name":"Blue hexagon","description":"Make a six-triangle hexagon.","strip":"BBBBBBBB","goal":[{"v":[[2,1],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[2,0],[2,1],[3,0]],"front":"B","back":"B"},{"v":[[3,0],[3,1],[2,1]],"front":"B","back":"B"},{"v":[[2,2],[1,2],[2,1]],"front":"B","back":"B"},{"v":[[1,2],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[3,1],[2,1],[2,2]],"front":"B","back":"B"}]},{"id":"braid","groupId":"first-folds","name":"Across the stack","description":"Fold the long strip into a compact two-sided shape.","strip":"RGRYYCCBRG","goal":[{"v":[[2,1],[1,1],[2,0]],"front":"R","back":"Y"},{"v":[[2,0],[2,1],[3,0]],"front":"Y","back":"Y"},{"v":[[3,0],[3,1],[2,1]],"front":"C","back":"C"},{"v":[[2,2],[1,2],[2,1]],"front":"G","back":"R"},{"v":[[1,2],[2,1],[1,1]],"front":"G","back":"G"},{"v":[[3,1],[2,1],[2,2]],"front":"B","back":"B"}]},{"id":"half-hex","groupId":"first-folds","name":"Half a hexagon","description":"Build a hexagon, then fold across one of the straight creases to fold the stack in half.","strip":"BBBBBBBBBB","goal":[{"v":[[2,0],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[2,1],[3,0],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[1,2],[2,1]],"front":"B","back":"B"}]},{"id":"04d703a8-f01d-44ee-8958-0ee5dd5eb67d","groupId":"first-folds","name":"Untitled puzzle","description":"","strip":"GGBBYYMMCCRRRRRRRRRRRRRRRR","goal":[{"v":[[1,0],[0,1],[0,0]],"front":"R","back":"R"},{"v":[[0,0],[1,0],[1,-1]],"front":"R","back":"R"},{"v":[[0,1],[1,1],[1,0]],"front":"R","back":"R"},{"v":[[1,0],[1,-1],[2,-1]],"front":"R","back":"R"},{"v":[[1,1],[1,0],[2,0]],"front":"R","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"R","back":"R"}]},{"id":"cf9a4a76-da9f-42be-b708-76699130f7a1","groupId":"first-folds","name":"Untitled puzzle","description":"","strip":"GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBG","goal":[{"v":[[1,0],[0,1],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,0],[1,-1]],"front":"B","back":"B"},{"v":[[1,1],[0,2],[0,1]],"front":"B","back":"B"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"B"},{"v":[[0,2],[1,2],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"B"},{"v":[[2,0],[1,1],[1,0]],"front":"B","back":"B"},{"v":[[2,-1],[1,0],[2,0]],"front":"B","back":"B"},{"v":[[1,2],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-4-1-red-ribbon","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Red Ribbon","description":"","strip":"RBRRB","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-4-2-sunset-chevron","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Sunset Chevron","description":"","strip":"RRYYRY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"R"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"}]},{"id":"goal-pack-4-3-confetti-triangle","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Confetti Triangle","description":"","strip":"MCCYMMYC","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"C"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"M","back":"C"},{"v":[[1,0],[2,-1],[2,0]],"front":"C","back":"C"}]},{"id":"goal-pack-4-4-turn-signal","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Turn Signal","description":"","strip":"RYBGGRYB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"B"}]},{"id":"goal-pack-4-5-harlequin","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Harlequin","description":"","strip":"RRGBYGRBY","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[0,2]],"front":"B","back":"Y"},{"v":[[1,0],[1,1],[0,1]],"front":"R","back":"G"}]},{"id":"goal-pack-5-1-lakeside","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Lakeside","description":"","strip":"BYBBYY","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"B"},{"v":[[1,0],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-5-2-little-house","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Little House","description":"","strip":"BYRBRYBY","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-5-3-market-arch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Market Arch","description":"","strip":"RRGGBRYB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"R"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"Y"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"}]},{"id":"goal-pack-5-4-prism-hook","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Prism Hook","description":"","strip":"RGCYBGRYBC","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"R"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"C","back":"B"}]},{"id":"goal-pack-5-5-midnight-arch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Midnight Arch","description":"","strip":"BMBCBYMBCY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"M","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"C"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"M","back":"B"}]},{"id":"goal-pack-6-1-yellow-slipper","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Yellow Slipper","description":"","strip":"GGGYYYG","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[0,0],[1,-1]],"front":"G","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-6-2-patchwork-hexagon","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Patchwork Hexagon","description":"","strip":"RRGBRGBG","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"G","back":"R"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"B"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"G","back":"G"}]},{"id":"goal-pack-6-3-garden-sphinx","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Garden Sphinx","description":"","strip":"BGRGGYBBYR","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"B","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,-1],[3,0]],"front":"R","back":"R"}]},{"id":"goal-pack-6-4-paper-crown","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Paper Crown","description":"","strip":"RYBBGYRGRBY","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"R"},{"v":[[1,1],[2,0],[1,0]],"front":"B","back":"G"},{"v":[[2,0],[1,0],[2,-1]],"front":"G","back":"R"},{"v":[[2,1],[1,1],[2,0]],"front":"B","back":"Y"},{"v":[[3,0],[2,0],[2,1]],"front":"R","back":"R"}]},{"id":"goal-pack-6-5-kaleidoscope-snake","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Kaleidoscope Snake","description":"","strip":"GYCMYCGBYYC","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"C","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"C"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"M"},{"v":[[2,-2],[1,-2],[1,-1]],"front":"Y","back":"C"}]},{"id":"goal-pack-2-4-ink-stamp","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Ink Stamp","description":"7 starting triangles · Parallelogram.","strip":"WWKWKKK","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"K","back":"W"},{"v":[[2,-1],[1,-1],[1,0]],"front":"W","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"K"},{"v":[[2,-1],[2,0],[3,-1]],"front":"K","back":"K"}]},{"id":"goal-pack-2-4-signal-flag","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Signal Flag","description":"7 starting triangles · Large Triangle.","strip":"RRRYYYY","goal":[{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"R"},{"v":[[2,0],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-4-jade-pennant","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Jade Pennant","description":"8 starting triangles · Chevron.","strip":"GGCCCWWW","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"C","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"W","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"W","back":"C"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"G"}]},{"id":"goal-pack-2-4-citrus-peel","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Citrus Peel","description":"8 starting triangles · Large Triangle.","strip":"WYWGGWGY","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"W","back":"Y"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"G"},{"v":[[0,2],[1,1],[0,1]],"front":"W","back":"W"}]},{"id":"goal-pack-2-4-blue-ember","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Blue Ember","description":"9 starting triangles · Chevron.","strip":"YRYBBBBYR","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"Y"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-4-rosette","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Rosette","description":"9 starting triangles · Parallelogram.","strip":"WMRMWRWRR","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"W","back":"R"},{"v":[[2,1],[2,0],[1,1]],"front":"R","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"M","back":"W"},{"v":[[1,0],[0,1],[1,1]],"front":"R","back":"M"}]},{"id":"goal-pack-2-4-lagoon-flag","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Lagoon Flag","description":"10 starting triangles · Parallelogram.","strip":"WGBWGGBGBC","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"W"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"B"},{"v":[[2,0],[2,-1],[3,-1]],"front":"C","back":"C"},{"v":[[1,-1],[0,0],[1,0]],"front":"W","back":"G"}]},{"id":"goal-pack-2-4-lantern-glass","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Lantern Glass","description":"10 starting triangles · Chevron.","strip":"CRKKKRYKKR","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"C"}]},{"id":"goal-pack-2-4-kite-festival","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Kite Festival","description":"11 starting triangles · Large Triangle.","strip":"MRYWMWBYWWB","goal":[{"v":[[2,-2],[2,-1],[1,-1]],"front":"B","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"W"},{"v":[[1,-1],[1,0],[0,0]],"front":"W","back":"B"},{"v":[[2,-1],[2,0],[1,0]],"front":"R","back":"Y"}]},{"id":"goal-pack-2-4-paintbox-seal","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Paintbox Seal","description":"12 starting triangles · Parallelogram.","strip":"WGRMYMMCRKBY","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"M","back":"C"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"R"},{"v":[[1,0],[1,-1],[0,0]],"front":"W","back":"G"},{"v":[[2,0],[2,-1],[3,-1]],"front":"B","back":"Y"}]},{"id":"goal-pack-2-5-harbor-flag","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Harbor Flag","description":"9 starting triangles · Pistol.","strip":"WWWWWBBBW","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"W","back":"B"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"B","back":"B"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"W","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"W","back":"W"}]},{"id":"goal-pack-2-5-cherry-cream","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Cherry Cream","description":"9 starting triangles · Trapezoid.","strip":"WWWWRRRWW","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"R","back":"W"},{"v":[[1,0],[1,1],[2,0]],"front":"R","back":"R"},{"v":[[1,1],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[2,0],[2,1],[3,0]],"front":"W","back":"W"}]},{"id":"goal-pack-2-5-bamboo-shade","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bamboo Shade","description":"10 starting triangles · House.","strip":"GGKYYYYKKK","goal":[{"v":[[2,0],[2,-1],[3,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,0],[2,-1]],"front":"Y","back":"K"},{"v":[[2,-1],[1,0],[1,-1]],"front":"K","back":"G"},{"v":[[1,0],[1,-1],[0,0]],"front":"K","back":"K"},{"v":[[2,-2],[1,-1],[2,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-2-5-overcast-sky","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Overcast Sky","description":"10 starting triangles · Arch.","strip":"BCBKCCCKCK","goal":[{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"K","back":"C"},{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"K"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"C"}]},{"id":"goal-pack-2-5-bramble-patch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bramble Patch","description":"11 starting triangles · House.","strip":"GMKMGMGGMKG","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"G","back":"M"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"G","back":"G"},{"v":[[2,-1],[2,-2],[1,-1]],"front":"M","back":"K"},{"v":[[1,-1],[2,-1],[1,0]],"front":"K","back":"G"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"G"}]},{"id":"goal-pack-2-5-mosaic-gate","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Mosaic Gate","description":"11 starting triangles · Pistol.","strip":"KRKCKRYKYCY","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"K","back":"R"},{"v":[[2,-1],[3,-2],[2,-2]],"front":"Y","back":"Y"},{"v":[[3,-1],[2,-1],[3,-2]],"front":"C","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"R","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"C"}]},{"id":"goal-pack-2-5-tidal-pool","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Tidal Pool","description":"12 starting triangles · Trapezoid.","strip":"WBGGCCWBCWGC","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"C"},{"v":[[1,0],[1,1],[2,0]],"front":"W","back":"W"},{"v":[[1,1],[2,0],[2,1]],"front":"G","back":"G"},{"v":[[2,0],[2,1],[3,0]],"front":"C","back":"C"}]},{"id":"goal-pack-2-5-candlelight","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Candlelight","description":"12 starting triangles · Arch.","strip":"RYMWMWWWWMMR","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"M","back":"W"},{"v":[[0,1],[1,0],[1,1]],"front":"W","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"W","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"R","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-5-kingfisher","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Kingfisher","description":"13 starting triangles · Pistol.","strip":"YGRCGBCBGRCCG","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"C","back":"C"},{"v":[[2,0],[2,1],[1,1]],"front":"G","back":"B"},{"v":[[2,1],[1,1],[1,2]],"front":"G","back":"R"}]},{"id":"goal-pack-2-5-tesserae","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Tesserae","description":"14 starting triangles · House.","strip":"RGYCBGWBKRCGKM","goal":[{"v":[[1,-1],[2,-1],[1,0]],"front":"G","back":"B"},{"v":[[2,-1],[1,0],[2,0]],"front":"W","back":"C"},{"v":[[1,0],[2,0],[1,1]],"front":"B","back":"R"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"Y"},{"v":[[3,-1],[2,0],[2,-1]],"front":"M","back":"K"}]},{"id":"goal-pack-2-6-two-tone-tile","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Two-Tone Tile","description":"10 starting triangles · Shoe.","strip":"WBBBBWWWBB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"B","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"B","back":"W"},{"v":[[3,-1],[2,-1],[2,0]],"front":"B","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"B"}]},{"id":"goal-pack-2-6-watermelon-slice","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Watermelon Slice","description":"10 starting triangles · Bar.","strip":"RGGGGRRGGG","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"G","back":"G"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"},{"v":[[3,-1],[3,0],[2,0]],"front":"G","back":"R"},{"v":[[3,0],[4,-1],[3,-1]],"front":"G","back":"R"}]},{"id":"goal-pack-2-6-lilac-window","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Lilac Window","description":"11 starting triangles · Hexagon.","strip":"MMWWMMMWBBB","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"M"},{"v":[[1,-1],[1,0],[2,-1]],"front":"M","back":"M"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"B"},{"v":[[2,0],[1,0],[1,1]],"front":"B","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"B","back":"W"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"W"}]},{"id":"goal-pack-2-6-dune-grass","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Dune Grass","description":"11 starting triangles · Chevron.","strip":"KGGYGYKGYGK","goal":[{"v":[[1,-1],[2,-2],[2,-1]],"front":"G","back":"K"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"Y","back":"Y"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"G"},{"v":[[3,-2],[3,-1],[4,-2]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"Y"}]},{"id":"goal-pack-2-6-coral-reef","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Coral Reef","description":"12 starting triangles · Club.","strip":"CRCRCRCRRBCR","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"C","back":"R"},{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"R","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[2,0],[2,1]],"front":"C","back":"C"},{"v":[[2,0],[2,1],[3,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-6-blue-jay","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Blue Jay","description":"12 starting triangles · Yacht.","strip":"WCWBKBKBCCBW","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"W","back":"B"},{"v":[[1,0],[2,0],[2,-1]],"front":"C","back":"K"},{"v":[[2,0],[1,1],[1,0]],"front":"K","back":"B"},{"v":[[0,1],[0,0],[1,0]],"front":"W","back":"W"},{"v":[[0,0],[1,0],[1,-1]],"front":"C","back":"C"},{"v":[[2,-1],[3,-1],[2,0]],"front":"B","back":"W"}]},{"id":"goal-pack-2-6-persimmon-leaf","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Persimmon Leaf","description":"13 starting triangles · Pistol.","strip":"YWGGRGWRWYYGW","goal":[{"v":[[3,-1],[2,-1],[3,-2]],"front":"W","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"W"},{"v":[[1,-2],[1,-1],[2,-2]],"front":"W","back":"Y"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"G"},{"v":[[2,-1],[3,-2],[2,-2]],"front":"R","back":"G"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-6-stained-glass","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Stained Glass","description":"13 starting triangles · Sphinx.","strip":"RKCRKRBYCYBCR","goal":[{"v":[[2,-1],[3,-2],[3,-1]],"front":"K","back":"R"},{"v":[[3,-1],[2,-1],[2,0]],"front":"B","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[1,0],[0,0],[1,-1]],"front":"R","back":"C"},{"v":[[3,-1],[3,0],[2,0]],"front":"R","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"Y"}]},{"id":"goal-pack-2-6-aurora-crown","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Aurora Crown","description":"14 starting triangles · Snake.","strip":"WBCBGMWGWCMGMB","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"W","back":"G"},{"v":[[2,-1],[2,0],[1,0]],"front":"C","back":"C"},{"v":[[2,0],[1,0],[1,1]],"front":"M","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"G","back":"M"},{"v":[[2,0],[3,-1],[3,0]],"front":"G","back":"W"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-6-prism-garden","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Prism Garden","description":"15 starting triangles · Crown.","strip":"WCWCCKWMWGBKYMR","goal":[{"v":[[2,0],[3,0],[2,1]],"front":"G","back":"B"},{"v":[[2,0],[2,-1],[1,0]],"front":"C","back":"C"},{"v":[[2,0],[1,1],[2,1]],"front":"W","back":"K"},{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"Y"},{"v":[[1,1],[1,0],[0,1]],"front":"M","back":"M"},{"v":[[1,0],[0,1],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-7-sailcloth","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Sailcloth","description":"11 starting triangles.","strip":"WWBBWWWBBBB","goal":[{"v":[[1,0],[1,-1],[0,0]],"front":"B","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"W","back":"W"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"W"},{"v":[[2,0],[2,-1],[3,-1]],"front":"B","back":"W"},{"v":[[1,0],[2,0],[2,-1]],"front":"B","back":"W"},{"v":[[2,-1],[1,0],[1,-1]],"front":"B","back":"B"},{"v":[[1,1],[1,0],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-7-marigold","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Marigold","description":"11 starting triangles.","strip":"YYKKYYKKKKK","goal":[{"v":[[3,-2],[2,-2],[2,-1]],"front":"K","back":"Y"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"K","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"K"},{"v":[[4,-1],[3,-1],[4,-2]],"front":"Y","back":"Y"},{"v":[[3,-1],[4,-2],[3,-2]],"front":"Y","back":"K"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"K","back":"Y"}]},{"id":"goal-pack-2-7-juniper-trail","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Juniper Trail","description":"12 starting triangles.","strip":"CCGGGGCCCKGG","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"G"},{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"C","back":"C"},{"v":[[2,-1],[2,0],[3,-1]],"front":"K","back":"K"},{"v":[[2,0],[3,-1],[3,0]],"front":"G","back":"G"},{"v":[[3,-1],[3,0],[4,-1]],"front":"G","back":"G"}]},{"id":"goal-pack-2-7-clay-roof","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Clay Roof","description":"12 starting triangles · Strip 7.","strip":"RYRYYWYWRRWY","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"R","back":"R"},{"v":[[2,0],[3,-1],[3,0]],"front":"R","back":"R"},{"v":[[3,-1],[3,0],[4,-1]],"front":"W","back":"W"},{"v":[[3,0],[4,-1],[4,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-7-twilight-finch","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Twilight Finch","description":"13 starting triangles.","strip":"CCMBMCMBCMCBM","goal":[{"v":[[2,0],[1,0],[2,-1]],"front":"M","back":"B"},{"v":[[2,-2],[3,-3],[3,-2]],"front":"C","back":"M"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"B","back":"B"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"M","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"M"},{"v":[[1,-1],[1,0],[0,0]],"front":"M","back":"C"},{"v":[[2,-3],[2,-2],[3,-3]],"front":"C","back":"C"}]},{"id":"goal-pack-2-7-dragon-fruit","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Dragon Fruit","description":"13 starting triangles.","strip":"WMMKGMWKGGWGK","goal":[{"v":[[2,1],[2,0],[3,0]],"front":"W","back":"G"},{"v":[[0,2],[1,2],[1,1]],"front":"W","back":"W"},{"v":[[1,2],[1,1],[2,1]],"front":"M","back":"M"},{"v":[[1,1],[2,1],[2,0]],"front":"M","back":"G"},{"v":[[2,0],[1,1],[1,0]],"front":"W","back":"W"},{"v":[[1,1],[1,0],[0,1]],"front":"G","back":"G"},{"v":[[1,0],[0,1],[0,0]],"front":"K","back":"K"}]},{"id":"goal-pack-2-7-lemon-current","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Lemon Current","description":"14 starting triangles.","strip":"YCBBYCYWYCYYWY","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"C","back":"Y"},{"v":[[1,0],[1,-1],[2,-1]],"front":"B","back":"B"},{"v":[[1,-1],[2,-1],[2,-2]],"front":"B","back":"B"},{"v":[[2,-1],[2,-2],[3,-2]],"front":"Y","back":"C"},{"v":[[2,-1],[3,-1],[3,-2]],"front":"W","back":"C"},{"v":[[3,0],[3,-1],[2,0]],"front":"Y","back":"W"},{"v":[[2,-1],[3,-1],[2,0]],"front":"Y","back":"Y"}]},{"id":"goal-pack-2-7-firefly-grove","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Firefly Grove","description":"14 starting triangles.","strip":"GCKMKYCGYMCKGY","goal":[{"v":[[4,-1],[3,-1],[3,0]],"front":"Y","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"M","back":"K"},{"v":[[2,0],[1,0],[2,-1]],"front":"K","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"C","back":"M"},{"v":[[2,0],[3,-1],[3,0]],"front":"C","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"G"},{"v":[[0,1],[1,0],[1,1]],"front":"C","back":"C"}]},{"id":"goal-pack-2-7-glasshouse","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Glasshouse","description":"15 starting triangles.","strip":"WRYCWYGRYRRWYWG","goal":[{"v":[[1,-1],[0,0],[1,0]],"front":"Y","back":"R"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"C"},{"v":[[0,1],[1,1],[1,0]],"front":"Y","back":"W"},{"v":[[2,-1],[1,0],[1,-1]],"front":"W","back":"W"},{"v":[[2,0],[1,1],[2,1]],"front":"Y","back":"Y"},{"v":[[2,0],[3,0],[2,1]],"front":"G","back":"W"},{"v":[[1,0],[2,0],[1,1]],"front":"R","back":"G"}]},{"id":"goal-pack-2-7-paper-carnival","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Paper Carnival","description":"16 starting triangles.","strip":"MWCKWRKMKGYYCGRB","goal":[{"v":[[2,-1],[2,-2],[1,-1]],"front":"K","back":"W"},{"v":[[1,0],[1,-1],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"M","back":"K"},{"v":[[4,-2],[3,-1],[3,-2]],"front":"M","back":"M"},{"v":[[3,-1],[3,-2],[2,-1]],"front":"W","back":"W"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"C","back":"C"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"B"}]},{"id":"goal-pack-2-8-moonlit-sail","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Moonlit Sail","description":"13 starting triangles.","strip":"KKKKBBBBBBBBB","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"B","back":"B"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"K"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"},{"v":[[1,1],[2,0],[2,1]],"front":"B","back":"B"},{"v":[[2,0],[2,1],[3,0]],"front":"B","back":"B"},{"v":[[2,1],[3,0],[3,1]],"front":"B","back":"B"},{"v":[[3,0],[3,1],[4,0]],"front":"B","back":"B"},{"v":[[1,0],[0,0],[1,-1]],"front":"K","back":"B"}]},{"id":"goal-pack-2-8-green-banner","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Green Banner","description":"13 starting triangles.","strip":"GGWWWWWGGWWWW","goal":[{"v":[[1,-1],[2,-2],[2,-1]],"front":"G","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"G"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[4,-2]],"front":"W","back":"W"},{"v":[[3,-1],[4,-2],[4,-1]],"front":"W","back":"W"},{"v":[[4,-2],[4,-1],[5,-2]],"front":"W","back":"W"},{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"W","back":"G"}]},{"id":"goal-pack-2-8-snowmelt","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Snowmelt","description":"14 starting triangles.","strip":"BBBBWCCCWBCCCC","goal":[{"v":[[3,0],[2,0],[2,1]],"front":"C","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"B"},{"v":[[2,1],[1,1],[1,2]],"front":"W","back":"W"},{"v":[[1,1],[1,2],[0,2]],"front":"B","back":"C"},{"v":[[0,2],[1,1],[0,1]],"front":"C","back":"C"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"B"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"B"},{"v":[[1,0],[1,1],[2,0]],"front":"B","back":"B"}]},{"id":"goal-pack-2-8-orchard-light","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Orchard Light","description":"14 starting triangles.","strip":"YRYGYGGRGYRGYR","goal":[{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"G","back":"G"},{"v":[[2,1],[1,1],[2,0]],"front":"G","back":"R"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"G"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-hibiscus","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Hibiscus","description":"15 starting triangles · Strip 8.","strip":"MRWMWRWRMRWMRWR","goal":[{"v":[[2,-1],[1,-1],[1,0]],"front":"R","back":"W"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[3,-1]],"front":"W","back":"W"},{"v":[[2,0],[3,-1],[3,0]],"front":"M","back":"M"},{"v":[[3,-1],[3,0],[4,-1]],"front":"R","back":"R"},{"v":[[3,0],[4,-1],[4,0]],"front":"W","back":"W"},{"v":[[4,-1],[4,0],[5,-1]],"front":"R","back":"R"},{"v":[[1,0],[0,0],[1,-1]],"front":"M","back":"W"}]},{"id":"goal-pack-2-8-brook-trout","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Brook Trout","description":"15 starting triangles.","strip":"KGBBCKCGCKGBKCB","goal":[{"v":[[2,0],[3,0],[3,-1]],"front":"K","back":"G"},{"v":[[2,0],[3,0],[2,1]],"front":"K","back":"G"},{"v":[[2,1],[2,0],[1,1]],"front":"B","back":"B"},{"v":[[2,0],[1,1],[1,0]],"front":"K","back":"K"},{"v":[[1,1],[1,0],[0,1]],"front":"C","back":"C"},{"v":[[1,0],[0,1],[0,0]],"front":"B","back":"B"},{"v":[[3,-1],[4,-1],[4,-2]],"front":"B","back":"C"},{"v":[[3,0],[3,-1],[4,-1]],"front":"G","back":"K"}]},{"id":"goal-pack-2-8-autumn-canopy","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Autumn Canopy","description":"16 starting triangles.","strip":"KRGKRGRGKYKYGKKG","goal":[{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"K"},{"v":[[1,0],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[3,-1]],"front":"G","back":"G"},{"v":[[2,0],[3,-1],[3,0]],"front":"K","back":"K"},{"v":[[3,-1],[3,0],[4,-1]],"front":"K","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"K","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"G","back":"R"}]},{"id":"goal-pack-2-8-harbor-lights","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Harbor Lights","description":"16 starting triangles.","strip":"WCRWBYWRCRYBWYBR","goal":[{"v":[[2,-2],[3,-3],[2,-3]],"front":"B","back":"W"},{"v":[[3,-3],[3,-2],[2,-2]],"front":"B","back":"R"},{"v":[[2,0],[3,-1],[2,-1]],"front":"W","back":"W"},{"v":[[3,-1],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[2,-2],[2,-1]],"front":"W","back":"R"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"Y","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-woven-spectrum","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Woven Spectrum","description":"17 starting triangles.","strip":"BYCYBWRCBBYRMWBMC","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"B","back":"Y"},{"v":[[3,-1],[3,0],[2,0]],"front":"M","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"B","back":"B"},{"v":[[1,1],[1,2],[2,1]],"front":"C","back":"M"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"W"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"C"},{"v":[[1,0],[2,-1],[2,0]],"front":"R","back":"R"}]},{"id":"goal-pack-2-8-kaleidoscope-compass","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Kaleidoscope Compass","description":"18 starting triangles.","strip":"RCWCKMGMCWCWBYYGKR","goal":[{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"W"},{"v":[[3,1],[2,1],[3,0]],"front":"M","back":"G"},{"v":[[1,1],[2,0],[1,0]],"front":"B","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"Y","back":"Y"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"C"}]},{"id":"foldline-end-goals-4-folded-note","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Folded Note","description":"7 starting triangles · Parallelogram.","strip":"RCMYGBW","goal":[{"v":[[1,-1],[2,-1],[1,0]],"front":"Y","back":"M"},{"v":[[2,-1],[1,0],[2,0]],"front":"G","back":"B"},{"v":[[1,-1],[0,0],[1,0]],"front":"R","back":"C"},{"v":[[2,0],[2,-1],[3,-1]],"front":"W","back":"W"}]},{"id":"foldline-end-goals-4-split-ticket","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Split Ticket","description":"7 starting triangles · Chevron.","strip":"GMYMRCW","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"Y"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"R"},{"v":[[2,-1],[2,0],[1,0]],"front":"W","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-4-threaded-kite","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Threaded Kite","description":"8 starting triangles · Large Triangle.","strip":"KRYRMBGW","goal":[{"v":[[1,1],[0,1],[0,2]],"front":"R","back":"B"},{"v":[[1,0],[1,1],[0,1]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"W"},{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"R"}]},{"id":"foldline-end-goals-4-corner-pocket","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Corner Pocket","description":"8 starting triangles · Parallelogram.","strip":"KRYRMBWG","goal":[{"v":[[1,0],[1,-1],[2,-1]],"front":"Y","back":"R"},{"v":[[1,0],[2,0],[2,-1]],"front":"B","back":"M"},{"v":[[0,0],[1,0],[1,-1]],"front":"R","back":"K"},{"v":[[2,0],[2,-1],[3,-1]],"front":"W","back":"G"}]},{"id":"foldline-end-goals-4-ribbon-clip","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Ribbon Clip","description":"9 starting triangles · Chevron.","strip":"KWBGCCYGM","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"M","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[0,0],[0,1],[1,0]],"front":"K","back":"W"}]},{"id":"foldline-end-goals-4-patchwork-pennant","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Patchwork Pennant","description":"9 starting triangles · Large Triangle.","strip":"WRKCBCYCM","goal":[{"v":[[0,1],[0,2],[1,1]],"front":"B","back":"C"},{"v":[[1,1],[2,0],[1,0]],"front":"W","back":"R"},{"v":[[1,0],[1,1],[0,1]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"M"}]},{"id":"foldline-end-goals-4-two-seams","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Two Seams","description":"10 starting triangles · Parallelogram.","strip":"BCYCGGGRWK","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"G","back":"K"},{"v":[[2,0],[1,1],[2,1]],"front":"G","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"B"},{"v":[[1,0],[0,1],[1,1]],"front":"Y","back":"C"}]},{"id":"foldline-end-goals-4-folded-bookmark","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Folded Bookmark","description":"10 starting triangles · Chevron.","strip":"MBWGCBCKCY","goal":[{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"G"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"C"},{"v":[[2,-1],[2,0],[1,0]],"front":"C","back":"K"},{"v":[[0,1],[1,0],[0,0]],"front":"B","back":"M"}]},{"id":"foldline-end-goals-4-pinwheel-point","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Pinwheel Point","description":"11 starting triangles · Large Triangle.","strip":"BMKMYRRMCWG","goal":[{"v":[[2,-1],[2,0],[1,0]],"front":"M","back":"C"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"W"},{"v":[[2,-2],[2,-1],[1,-1]],"front":"B","back":"G"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"K"}]},{"id":"foldline-end-goals-4-four-corners","groupId":"22bd6a18-f92d-49fd-a8a3-dbfe75213cc9","name":"Four Corners","description":"12 starting triangles · Chevron.","strip":"BRYCMCCCRWRK","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"K"},{"v":[[2,0],[1,0],[2,-1]],"front":"W","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"Y"}]},{"id":"foldline-end-goals-5-letterpress","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Letterpress","description":"9 starting triangles · Trapezoid.","strip":"RGMGKCWBY","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"K"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"W"},{"v":[[2,1],[2,0],[3,0]],"front":"Y","back":"Y"},{"v":[[0,1],[0,0],[1,0]],"front":"R","back":"G"},{"v":[[0,1],[1,1],[1,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-bookplate","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Bookplate","description":"9 starting triangles · Pistol.","strip":"MYKRYWCGB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"Y","back":"W"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"B"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"M"},{"v":[[1,0],[2,-1],[1,-1]],"front":"R","back":"K"}]},{"id":"foldline-end-goals-5-gatefold","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Gatefold","description":"10 starting triangles · House.","strip":"YMKGCKWRGB","goal":[{"v":[[2,-2],[1,-1],[2,-1]],"front":"K","back":"M"},{"v":[[2,-1],[1,0],[1,-1]],"front":"R","back":"G"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"C"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"Y","back":"Y"},{"v":[[1,0],[1,-1],[0,0]],"front":"G","back":"B"}]},{"id":"foldline-end-goals-5-paper-lantern","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Paper Lantern","description":"10 starting triangles · Arch.","strip":"GWRMBYMYKC","goal":[{"v":[[0,0],[0,1],[1,0]],"front":"B","back":"M"},{"v":[[1,0],[1,1],[0,1]],"front":"C","back":"Y"},{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"M"},{"v":[[2,-1],[1,-1],[1,0]],"front":"W","back":"G"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"R"}]},{"id":"foldline-end-goals-5-gable-tile","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Gable Tile","description":"11 starting triangles · Pistol.","strip":"BGMGWRGGWYC","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"W","back":"R"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"C"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"B"},{"v":[[1,0],[2,-1],[1,-1]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-brass-catch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Brass Catch","description":"11 starting triangles · Trapezoid.","strip":"YWGWKMMRMBC","goal":[{"v":[[1,1],[1,0],[2,0]],"front":"M","back":"R"},{"v":[[1,1],[2,1],[2,0]],"front":"B","back":"M"},{"v":[[1,0],[0,1],[0,0]],"front":"W","back":"G"},{"v":[[1,1],[1,0],[0,1]],"front":"Y","back":"M"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"}]},{"id":"foldline-end-goals-5-spindle","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Spindle","description":"12 starting triangles · House.","strip":"BYGYRWYKYCKM","goal":[{"v":[[1,0],[1,1],[2,0]],"front":"K","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"Y","back":"G"},{"v":[[1,1],[0,1],[0,2]],"front":"M","back":"Y"},{"v":[[1,2],[0,2],[1,1]],"front":"B","back":"B"},{"v":[[1,0],[0,0],[0,1]],"front":"R","back":"Y"}]},{"id":"foldline-end-goals-5-envelope-seal","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Envelope Seal","description":"12 starting triangles · Arch.","strip":"MGKYGBGGBYRW","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"G"},{"v":[[1,0],[1,1],[0,1]],"front":"W","back":"G"},{"v":[[2,0],[1,0],[1,1]],"front":"R","back":"B"},{"v":[[2,-1],[1,-1],[1,0]],"front":"Y","back":"K"},{"v":[[1,-1],[1,0],[0,0]],"front":"G","back":"M"}]},{"id":"foldline-end-goals-5-ribbon-loom","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Ribbon Loom","description":"13 starting triangles · Trapezoid.","strip":"YCBCRCWGCGRKM","goal":[{"v":[[2,0],[1,1],[1,0]],"front":"M","back":"C"},{"v":[[2,1],[2,0],[1,1]],"front":"K","back":"W"},{"v":[[0,0],[1,0],[0,1]],"front":"C","back":"Y"},{"v":[[1,0],[0,1],[1,1]],"front":"B","back":"C"},{"v":[[3,0],[2,1],[2,0]],"front":"R","back":"G"}]},{"id":"foldline-end-goals-5-cross-stitch","groupId":"a94e153a-a828-4189-8755-d192a3b282af","name":"Cross Stitch","description":"14 starting triangles · Pistol.","strip":"GMYCRCWYYCWWKB","goal":[{"v":[[0,1],[1,0],[0,0]],"front":"Y","back":"R"},{"v":[[1,1],[0,1],[1,0]],"front":"M","back":"W"},{"v":[[2,1],[1,1],[1,2]],"front":"K","back":"W"},{"v":[[0,2],[1,1],[0,1]],"front":"G","back":"Y"},{"v":[[1,1],[1,2],[0,2]],"front":"B","back":"C"}]},{"id":"foldline-end-goals-6-tile-press","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Tile Press","description":"10 starting triangles · Bar.","strip":"RGKWMKBYKC","goal":[{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"B"},{"v":[[1,1],[0,1],[1,0]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"C","back":"C"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"K","back":"G"},{"v":[[2,1],[1,1],[2,0]],"front":"M","back":"W"}]},{"id":"foldline-end-goals-6-window-latch","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Window Latch","description":"10 starting triangles · Shoe.","strip":"BYCMRYWGMK","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"G","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[3,-1],[2,-1],[2,0]],"front":"K","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"M"}]},{"id":"foldline-end-goals-6-folded-fan","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Folded Fan","description":"11 starting triangles · Club.","strip":"YKMBCBRBWKG","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"C","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"R","back":"B"},{"v":[[1,-1],[1,0],[0,0]],"front":"K","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"W"},{"v":[[2,1],[3,0],[2,0]],"front":"K","back":"Y"},{"v":[[3,0],[2,0],[3,-1]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-6-porch-light","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Porch Light","description":"11 starting triangles · Hexagon.","strip":"CWKBGWYBWRM","goal":[{"v":[[0,0],[1,-1],[1,0]],"front":"B","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"W","back":"Y"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"R"},{"v":[[0,1],[1,0],[0,0]],"front":"W","back":"M"},{"v":[[2,0],[1,0],[1,1]],"front":"B","back":"B"}]},{"id":"foldline-end-goals-6-tin-carousel","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Tin Carousel","description":"12 starting triangles · Sphinx.","strip":"MGCYBBBKBRBW","goal":[{"v":[[1,-1],[2,-1],[2,-2]],"front":"C","back":"B"},{"v":[[1,0],[1,-1],[2,-1]],"front":"G","back":"B"},{"v":[[1,0],[2,0],[2,-1]],"front":"K","back":"B"},{"v":[[3,-1],[2,0],[3,0]],"front":"B","back":"W"},{"v":[[0,0],[1,0],[1,-1]],"front":"M","back":"M"},{"v":[[2,-1],[3,-1],[2,0]],"front":"R","back":"B"}]},{"id":"foldline-end-goals-6-rooftop-quilt","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Rooftop Quilt","description":"12 starting triangles · Chevron.","strip":"BYKYRYCMYMWG","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"G","back":"M"},{"v":[[4,-2],[3,-2],[3,-1]],"front":"W","back":"Y"},{"v":[[0,0],[1,-1],[1,0]],"front":"Y","back":"B"},{"v":[[1,-1],[1,0],[2,-1]],"front":"K","back":"Y"}]},{"id":"foldline-end-goals-6-pavilion","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Pavilion","description":"13 starting triangles · Snake.","strip":"BYWYKCCCCCGMR","goal":[{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"G"},{"v":[[1,-1],[0,0],[1,0]],"front":"B","back":"Y"},{"v":[[1,-1],[2,-1],[1,0]],"front":"Y","back":"W"},{"v":[[2,-1],[1,0],[2,0]],"front":"K","back":"K"},{"v":[[1,1],[2,1],[2,0]],"front":"C","back":"M"},{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"R"}]},{"id":"foldline-end-goals-6-glass-lantern","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Glass Lantern","description":"13 starting triangles · Butterfly.","strip":"GWMRMKKBKKCMY","goal":[{"v":[[2,-1],[3,-2],[2,-2]],"front":"R","back":"M"},{"v":[[1,-1],[2,-2],[2,-1]],"front":"W","back":"K"},{"v":[[2,-1],[1,-1],[1,0]],"front":"K","back":"C"},{"v":[[1,-1],[1,0],[0,0]],"front":"B","back":"K"},{"v":[[1,-2],[1,-1],[2,-2]],"front":"G","back":"G"},{"v":[[1,0],[2,-1],[2,0]],"front":"M","back":"Y"}]},{"id":"foldline-end-goals-6-ribbonwork","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Ribbonwork","description":"14 starting triangles · Pistol.","strip":"MKWKCGCKRCCKBY","goal":[{"v":[[0,0],[1,0],[1,-1]],"front":"G","back":"K"},{"v":[[2,1],[2,0],[1,1]],"front":"B","back":"C"},{"v":[[2,0],[1,1],[1,0]],"front":"Y","back":"C"},{"v":[[3,-1],[2,0],[2,-1]],"front":"M","back":"M"},{"v":[[2,-1],[1,0],[2,0]],"front":"R","back":"K"},{"v":[[1,-1],[2,-1],[1,0]],"front":"K","back":"W"}]},{"id":"foldline-end-goals-6-mosaic-wheel","groupId":"625bc054-88b1-4956-9853-7884f5a1bc55","name":"Mosaic Wheel","description":"15 starting triangles · Yacht.","strip":"KCRCGBCGCCCWYGM","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"B","back":"C"},{"v":[[0,1],[1,0],[1,1]],"front":"G","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"Y","back":"C"},{"v":[[2,1],[1,1],[2,0]],"front":"W","back":"C"},{"v":[[2,0],[1,0],[2,-1]],"front":"G","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"C","back":"R"}]},{"id":"foldline-end-goals-7-paper-caravan","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Paper Caravan","description":"11 starting triangles.","strip":"YCKCBCCRCGM","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"C","back":"B"},{"v":[[1,1],[2,1],[2,0]],"front":"R","back":"C"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"},{"v":[[2,0],[3,0],[3,-1]],"front":"G","back":"G"},{"v":[[3,0],[3,-1],[4,-1]],"front":"M","back":"M"},{"v":[[0,1],[0,0],[1,0]],"front":"Y","back":"C"},{"v":[[0,1],[1,1],[1,0]],"front":"C","back":"K"}]},{"id":"foldline-end-goals-7-canvas-pocket","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Canvas Pocket","description":"11 starting triangles.","strip":"KBRBMBYGBWC","goal":[{"v":[[1,0],[1,-1],[0,0]],"front":"B","back":"R"},{"v":[[0,0],[1,0],[0,1]],"front":"B","back":"B"},{"v":[[0,1],[1,1],[1,0]],"front":"B","back":"M"},{"v":[[2,-1],[1,0],[1,-1]],"front":"K","back":"K"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"W"},{"v":[[2,1],[2,0],[3,0]],"front":"C","back":"C"},{"v":[[1,1],[1,0],[2,0]],"front":"Y","back":"G"}]},{"id":"foldline-end-goals-7-market-canopy","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Market Canopy","description":"12 starting triangles · Strip 7.","strip":"WYBBKBGCBBRM","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"G","back":"B"},{"v":[[2,0],[1,0],[2,-1]],"front":"B","back":"C"},{"v":[[4,0],[3,0],[4,-1]],"front":"W","back":"W"},{"v":[[3,0],[4,-1],[3,-1]],"front":"Y","back":"B"},{"v":[[3,-1],[3,0],[2,0]],"front":"B","back":"K"},{"v":[[1,0],[2,-1],[1,-1]],"front":"B","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-7-switchback","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Switchback","description":"12 starting triangles.","strip":"MBYCBKBGCRBW","goal":[{"v":[[1,0],[0,0],[0,1]],"front":"C","back":"B"},{"v":[[0,1],[1,0],[1,1]],"front":"K","back":"K"},{"v":[[1,1],[2,0],[1,0]],"front":"G","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"B","back":"W"},{"v":[[2,0],[1,0],[2,-1]],"front":"C","back":"R"},{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"M"},{"v":[[1,-1],[1,0],[0,0]],"front":"Y","back":"Y"}]},{"id":"foldline-end-goals-7-brocade","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Brocade","description":"13 starting triangles.","strip":"GWRYCYWKYWMYB","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"Y"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"W","back":"W"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"Y","back":"K"},{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"B"},{"v":[[2,-1],[2,0],[3,-1]],"front":"M","back":"W"},{"v":[[0,0],[1,-1],[1,0]],"front":"W","back":"G"},{"v":[[1,0],[2,-1],[1,-1]],"front":"Y","back":"R"}]},{"id":"foldline-end-goals-7-footbridge","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Footbridge","description":"13 starting triangles.","strip":"YMRWMKMKGKBMC","goal":[{"v":[[1,1],[2,0],[1,0]],"front":"K","back":"G"},{"v":[[1,1],[0,1],[1,0]],"front":"B","back":"K"},{"v":[[2,1],[2,2],[3,1]],"front":"Y","back":"M"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[3,0],[2,0],[2,1]],"front":"M","back":"W"},{"v":[[2,0],[2,1],[1,1]],"front":"K","back":"M"},{"v":[[0,1],[1,0],[0,0]],"front":"M","back":"C"}]},{"id":"foldline-end-goals-7-patchwork-sail","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Patchwork Sail","description":"14 starting triangles.","strip":"RKYMKWKMKMGCKB","goal":[{"v":[[2,0],[1,0],[1,1]],"front":"K","back":"W"},{"v":[[1,1],[0,1],[1,0]],"front":"C","back":"M"},{"v":[[0,2],[1,1],[0,1]],"front":"G","back":"M"},{"v":[[3,1],[2,1],[3,0]],"front":"R","back":"R"},{"v":[[2,1],[3,0],[2,0]],"front":"K","back":"Y"},{"v":[[0,1],[1,0],[0,0]],"front":"K","back":"B"},{"v":[[2,0],[2,1],[1,1]],"front":"M","back":"K"}]},{"id":"foldline-end-goals-7-threaded-passage","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Threaded Passage","description":"14 starting triangles.","strip":"KMRMCGCCMWMBMY","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"C","back":"G"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"C","back":"C"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"B","back":"C"},{"v":[[3,-1],[4,-2],[3,-2]],"front":"W","back":"M"},{"v":[[0,0],[1,-1],[1,0]],"front":"M","back":"K"},{"v":[[1,-1],[1,0],[2,-1]],"front":"R","back":"M"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"M"}]},{"id":"foldline-end-goals-7-trellis","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Trellis","description":"15 starting triangles.","strip":"CBKRGRBRBBRRMWY","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"R","back":"G"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[2,1],[1,2],[1,1]],"front":"Y","back":"R"},{"v":[[2,2],[2,1],[1,2]],"front":"W","back":"B"},{"v":[[0,1],[0,0],[1,0]],"front":"C","back":"B"},{"v":[[1,0],[0,1],[1,1]],"front":"K","back":"R"},{"v":[[3,1],[2,2],[2,1]],"front":"M","back":"R"}]},{"id":"foldline-end-goals-7-spiral-stair","groupId":"143c5455-d53c-4d7f-8a07-e5563fae6df3","name":"Spiral Stair","description":"16 starting triangles.","strip":"GKCKWKMKMMKBMYKR","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"W"},{"v":[[1,1],[2,1],[2,0]],"front":"Y","back":"M"},{"v":[[2,1],[1,2],[1,1]],"front":"M","back":"K"},{"v":[[0,1],[0,0],[1,0]],"front":"G","back":"K"},{"v":[[0,1],[1,1],[1,0]],"front":"K","back":"C"},{"v":[[1,2],[1,1],[0,2]],"front":"M","back":"B"},{"v":[[2,0],[3,0],[2,1]],"front":"R","back":"K"}]},{"id":"foldline-end-goals-8-twin-sails","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Twin Sails","description":"13 starting triangles.","strip":"YWKWCMWWBWWRG","goal":[{"v":[[2,-1],[1,-1],[1,0]],"front":"B","back":"W"},{"v":[[1,-1],[1,0],[0,0]],"front":"W","back":"W"},{"v":[[0,0],[0,1],[1,0]],"front":"R","back":"W"},{"v":[[2,0],[2,1],[3,0]],"front":"Y","back":"W"},{"v":[[3,0],[2,0],[3,-1]],"front":"K","back":"K"},{"v":[[2,0],[3,-1],[2,-1]],"front":"W","back":"C"},{"v":[[2,0],[1,0],[2,-1]],"front":"W","back":"M"},{"v":[[0,1],[1,0],[1,1]],"front":"G","back":"G"}]},{"id":"foldline-end-goals-8-survey-flag","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Survey Flag","description":"13 starting triangles.","strip":"GMKBMYYRYMCYW","goal":[{"v":[[4,-2],[3,-2],[3,-1]],"front":"M","back":"B"},{"v":[[3,-2],[3,-1],[2,-1]],"front":"Y","back":"Y"},{"v":[[3,-1],[2,-1],[2,0]],"front":"Y","back":"Y"},{"v":[[2,-1],[2,0],[1,0]],"front":"R","back":"Y"},{"v":[[1,0],[0,0],[1,-1]],"front":"W","back":"Y"},{"v":[[2,-1],[1,-1],[1,0]],"front":"C","back":"M"},{"v":[[3,-1],[3,0],[4,-1]],"front":"G","back":"M"},{"v":[[4,-1],[3,-1],[4,-2]],"front":"K","back":"K"}]},{"id":"foldline-end-goals-8-tile-bridge","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Tile Bridge","description":"14 starting triangles.","strip":"CKWBMKBKKRBYBG","goal":[{"v":[[1,0],[2,0],[1,1]],"front":"K","back":"M"},{"v":[[2,0],[1,1],[2,1]],"front":"B","back":"B"},{"v":[[1,1],[2,1],[1,2]],"front":"K","back":"K"},{"v":[[1,2],[2,2],[2,1]],"front":"R","back":"K"},{"v":[[3,1],[2,2],[3,2]],"front":"B","back":"G"},{"v":[[0,1],[0,0],[1,0]],"front":"C","back":"K"},{"v":[[1,0],[0,1],[1,1]],"front":"W","back":"B"},{"v":[[2,1],[3,1],[2,2]],"front":"Y","back":"B"}]},{"id":"foldline-end-goals-8-weathervane","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Weathervane","description":"14 starting triangles.","strip":"MGCGRBGBGGYGKW","goal":[{"v":[[2,-1],[1,-1],[2,-2]],"front":"R","back":"B"},{"v":[[2,-2],[2,-1],[3,-2]],"front":"G","back":"G"},{"v":[[2,-1],[3,-2],[3,-1]],"front":"B","back":"G"},{"v":[[3,-1],[3,0],[2,0]],"front":"K","back":"G"},{"v":[[3,0],[2,0],[2,1]],"front":"W","back":"W"},{"v":[[0,0],[1,-1],[1,0]],"front":"G","back":"M"},{"v":[[2,-1],[2,0],[3,-1]],"front":"Y","back":"G"},{"v":[[1,-1],[1,0],[2,-1]],"front":"C","back":"G"}]},{"id":"foldline-end-goals-8-banner-relay","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Banner Relay","description":"15 starting triangles · Strip 8.","strip":"MKCKYGKGKWKGRKB","goal":[{"v":[[2,-1],[3,-1],[2,0]],"front":"G","back":"K"},{"v":[[2,0],[3,0],[3,-1]],"front":"W","back":"K"},{"v":[[4,-1],[3,0],[4,0]],"front":"R","back":"K"},{"v":[[4,0],[4,-1],[5,-1]],"front":"B","back":"B"},{"v":[[3,0],[3,-1],[4,-1]],"front":"K","back":"G"},{"v":[[1,-1],[0,0],[1,0]],"front":"M","back":"K"},{"v":[[1,0],[1,-1],[2,-1]],"front":"C","back":"K"},{"v":[[1,0],[2,0],[2,-1]],"front":"G","back":"Y"}]},{"id":"foldline-end-goals-8-harbor-weave","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Harbor Weave","description":"15 starting triangles.","strip":"YGMRRCRGRRBGKRW","goal":[{"v":[[3,-1],[2,-1],[2,0]],"front":"R","back":"G"},{"v":[[2,0],[1,0],[2,-1]],"front":"B","back":"R"},{"v":[[3,1],[4,0],[3,0]],"front":"G","back":"Y"},{"v":[[4,0],[3,0],[4,-1]],"front":"M","back":"M"},{"v":[[3,0],[4,-1],[3,-1]],"front":"R","back":"R"},{"v":[[3,-1],[3,0],[2,0]],"front":"C","back":"R"},{"v":[[1,-1],[1,0],[0,0]],"front":"R","back":"W"},{"v":[[1,0],[2,-1],[1,-1]],"front":"G","back":"K"}]},{"id":"foldline-end-goals-8-cornerstones","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Cornerstones","description":"16 starting triangles.","strip":"CRBGRKRKRKRWKYKM","goal":[{"v":[[0,1],[0,2],[1,1]],"front":"R","back":"K"},{"v":[[0,2],[1,1],[1,2]],"front":"K","back":"K"},{"v":[[1,2],[2,1],[1,1]],"front":"W","back":"R"},{"v":[[2,0],[2,1],[3,0]],"front":"K","back":"M"},{"v":[[1,1],[2,0],[2,1]],"front":"Y","back":"K"},{"v":[[1,0],[0,0],[0,1]],"front":"C","back":"R"},{"v":[[1,0],[1,1],[2,0]],"front":"G","back":"K"},{"v":[[0,1],[1,0],[1,1]],"front":"B","back":"R"}]},{"id":"foldline-end-goals-8-workshop-window","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Workshop Window","description":"16 starting triangles.","strip":"MBYKCCYCCCWCYGYR","goal":[{"v":[[2,0],[3,-1],[3,0]],"front":"Y","back":"C"},{"v":[[2,1],[3,0],[2,0]],"front":"B","back":"C"},{"v":[[2,0],[2,1],[1,1]],"front":"C","back":"W"},{"v":[[1,1],[0,1],[1,0]],"front":"Y","back":"G"},{"v":[[0,1],[1,0],[0,0]],"front":"R","back":"R"},{"v":[[2,0],[1,0],[1,1]],"front":"Y","back":"C"},{"v":[[2,-1],[2,0],[3,-1]],"front":"C","back":"K"},{"v":[[3,1],[2,1],[3,0]],"front":"M","back":"M"}]},{"id":"foldline-end-goals-8-paper-tapestry","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Paper Tapestry","description":"17 starting triangles.","strip":"GRCYYMYYYYCYKCWYB","goal":[{"v":[[3,-2],[4,-2],[3,-1]],"front":"Y","back":"G"},{"v":[[4,-2],[4,-3],[3,-2]],"front":"C","back":"R"},{"v":[[4,-2],[3,-1],[4,-1]],"front":"M","back":"Y"},{"v":[[3,-1],[3,-2],[2,-1]],"front":"Y","back":"Y"},{"v":[[3,-2],[2,-1],[2,-2]],"front":"C","back":"C"},{"v":[[2,-1],[2,-2],[1,-1]],"front":"Y","back":"K"},{"v":[[1,-1],[0,0],[1,0]],"front":"B","back":"Y"},{"v":[[2,-1],[1,0],[1,-1]],"front":"W","back":"C"}]},{"id":"foldline-end-goals-8-compass-weave","groupId":"a8ecc8ca-6701-42b7-8808-f99fa695f9d3","name":"Compass Weave","description":"18 starting triangles.","strip":"MGKBKKYKKKKYKKWCKR","goal":[{"v":[[3,0],[3,-1],[2,0]],"front":"B","back":"K"},{"v":[[3,0],[2,1],[2,0]],"front":"Y","back":"K"},{"v":[[2,1],[2,0],[1,1]],"front":"K","back":"R"},{"v":[[1,1],[1,0],[2,0]],"front":"C","back":"K"},{"v":[[0,1],[1,1],[1,0]],"front":"W","back":"K"},{"v":[[0,0],[1,0],[0,1]],"front":"K","back":"Y"},{"v":[[4,-1],[3,0],[3,-1]],"front":"K","back":"G"},{"v":[[4,-2],[3,-1],[4,-1]],"front":"M","back":"M"}]}],"attempts":[],"letters":false,"creaseMode":"folds","triangleDepth":false,"alignedView":true,"inset":{"w":0.26730920176996686,"h":0.31852425094199394}}}</script><!--CATALOG_END-->
 <script>
 'use strict';
 const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
@@ -373,7 +380,7 @@ function starter(){
     puzzleFromRecipe('hex','Blue hexagon','BBBBBBBB','3,6R','Make a six-triangle hexagon.'),
     puzzleFromRecipe('braid','Across the stack','RGRYYCCBRG','3,6R,9R','Fold the long strip into a compact two-sided shape.'),
     puzzleFromRecipe('half-hex','Half a hexagon','BBBBBBBBBB','3,6R,9R,1','Build a hexagon, then fold across one of the straight creases to fold the stack in half.'),
-  ],attempts:[],letters:false,creaseMode:'none',triangleDepth:false,seeThrough:false,inset:{w:1/3,h:1/4}};
+  ],attempts:[],letters:false,creaseMode:'none',triangleDepth:false,alignedView:true,inset:{w:1/3,h:1/4}};
 }
 const HOME=Object.freeze({x:0,y:0,z:1,r:0,flip:false});
 function cleanView(raw){
@@ -462,7 +469,7 @@ function validatedCatalog(raw){
   const creaseMode=['none','number','folds'].includes(raw.creaseMode)?raw.creaseMode
     :raw.instructions?'folds':raw.creaseNumbers?'number':'none';
   return {groups,puzzles,attempts,letters:!!raw.letters,creaseMode,triangleDepth:!!raw.triangleDepth,
-    seeThrough:!!(raw.seeThrough??raw.alignSideB),inset:cleanInset(raw.inset??raw.reverse)};
+    alignedView:raw.alignedView!==false,inset:cleanInset(raw.inset??raw.reverse)};
 }
 const embedded=JSON.parse($('embedded').textContent);
 const STORAGE='foldline.v1.'+(embedded?.key??'main');
@@ -642,6 +649,19 @@ function showHelp(){
       grid.append(append(node('section','help-card'),heading,preview,node('p','',text)));
       previews.push(redraw);
     }
+    const shortcuts=node('dl','help-shortcuts');
+    for(const [action,keys] of [
+      ['Undo',['Ctrl+Z','⌘Z']],['Redo',['Ctrl+Shift+Z','⌘⇧Z','Ctrl+Y']],
+      ['Swap views',['F']],['Rotate',['[',']']]
+    ]){
+      const entry=node('dd');
+      keys.forEach((key,i)=>{
+        if(i)entry.append(' or ');
+        entry.append(node('kbd','',key));
+      });
+      append(shortcuts,node('dt','',action),entry);
+    }
+    grid.append(append(node('section','help-card'),node('h3','','Keyboard shortcuts'),shortcuts));
     body.append(grid);
   });
   for(const redraw of previews)redraw(1);
@@ -681,16 +701,16 @@ function drawTriangle(ctx,pts,color,letter,size,emphasis=false){
     ctx.fillText(letter,x,y);
   }
 }
-function drawMini(canvas,cells,back=false,letters=db?.letters,mirror=back){
+function drawMini(canvas,cells,back=false,letters=db?.letters,mirror=back,xScale=1){
   const m=metrics(canvas);
   if(!m||!cells.length) return;
   const geometry=cells.map(c=>c.v.map(p=>xy(mirror?mirrorLattice(p):p)));
   const box=bounds(geometry.flat());
   const scale=Math.min((m.w-13)/Math.max(.5,box.w),(m.h-12)/Math.max(.5,box.h),88);
-  const items=geometry.map((t,i)=>({i,pts:t.map(([x,y])=>[m.w/2+(x-box.x)*scale,m.h/2+(y-box.y)*scale])}));
+  const items=geometry.map((t,i)=>({i,pts:t.map(([x,y])=>[m.w/2+(x-box.x)*scale*xScale,m.h/2+(y-box.y)*scale])}));
   for(const {i,pts} of items){
     const color=back?cells[i].back:cells[i].front;
-    drawTriangle(m.ctx,pts,color,letters?color:null,scale);
+    drawTriangle(m.ctx,pts,color,letters&&Math.abs(xScale)>.45?color:null,scale);
   }
   hitLists.set(canvas,items);
 }
@@ -722,7 +742,7 @@ function orientPaper(turns,mirrored){
   return ([x,y])=>[x*sign*cos-y*sin,x*sign*sin+y*cos];
 }
 function localProject(m,ref,view){
-  const orient=orientPaper(view.r,view.flip&&!db.seeThrough);
+  const orient=orientPaper(view.r,view.flip);
   const base=Math.min(84,(m.w-35)/Math.max(ref.w,1),(m.h-30)/Math.max(ref.h,1));
   const scale=base*view.z;
   return {scale,point([x,y]){
@@ -773,44 +793,82 @@ function drawBoardBadge(ctx,text,x,y,fill,ink,maxWidth){
   ctx.beginPath();ctx.roundRect(x-width/2,y-6.5,width,13,6.5);
   ctx.fillStyle=fill;ctx.fill();
   ctx.fillStyle=ink;ctx.fillText(text,x,y,width-4);
+  return width;
 }
 function triangleWinding([a,b,c]){
   return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 }
-function instructionFoldsAway(s,step,back){
-  // The command is stored in the pose just before its replay step. Carry
-  // its direction with the stationary panel of that crease to today's pose.
+function instructionMotion(s,step,back,point,center){
+  const source=step.side==='R'?step.index:step.index-1;
   const fixed=step.side==='R'?step.index-1:step.index;
-  const before=s.frames[step.i]?.tiles[fixed],current=s.state.tiles[fixed];
-  const turned=!!(before&&current&&triangleWinding(before)!==triangleWinding(current));
-  return (step.down!==back)!==turned;
+  const tile=s.state.tiles[source],stationary=s.state.tiles[fixed];
+  const sourceTurned=!!step.sourceBefore&&triangleWinding(tile)!==triangleWinding(step.sourceBefore);
+  const fixedTurned=!!step.before&&triangleWinding(stationary)!==triangleWinding(step.before);
+  const from=point(xy(avg(tile)));
+  // Carry the original moving side with the stationary flap. A completed
+  // fold may have already moved its source to the other side of this edge.
+  return {from:sourceTurned!==fixedTurned?from.map((v,i)=>2*center[i]-v):from,
+    away:(step.down!==back)!==fixedTurned};
 }
-function drawInstructionBadge(ctx,step,x,y,width,away,creaseFill){
-  const dir=away?-1:1;
-  const tip=step.text.length>1?width*.23:0;
-  const apex=y-8*dir,base=y+8*dir;
+function foldArrow(a,b,from,width,away){
+  const [x,y]=midpoint(a,b),length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  let tx=(b[0]-a[0])/length,ty=(b[1]-a[1])/length;
+  const horizontal=Math.abs(ty)<=1e-6;
+  if(ty>1e-6||(horizontal&&tx<0)){tx=-tx;ty=-ty;}
+  const direction=(y-from[1])*tx-(x-from[0])*ty<0?-1:1;
+  if(horizontal){
+    // Tilt the marker after choosing the moving side so the curve still
+    // reads as over or under and the arrow still crosses the crease.
+    const tilt=25*Math.PI/180;
+    tx=Math.cos(tilt);ty=-Math.sin(tilt);
+  }
+  const nx=-ty*direction,ny=tx*direction;
+  const reach=Math.max(12,width*.63+3);
+  const rise=11+Math.abs(tx)*Math.max(0,width/2-6.5);
+  const bend=(away?-2:2)*rise;
+  return {
+    start:[x-nx*reach,y-ny*reach],end:[x+nx*reach,y+ny*reach],
+    control:[x+tx*bend,y+ty*bend]
+  };
+}
+function drawInstructionBadge(ctx,step,a,b,from,maxWidth,away,creaseFill){
+  const [x,y]=midpoint(a,b);
+  const fill=step.done?creaseFill:LAYER_BADGE.fill,ink=step.done?CREASE_BADGE.ink:LAYER_BADGE.ink;
+  const width=drawBoardBadge(ctx,step.text,x,y,fill,ink,maxWidth);
+  const {start,end,control}=foldArrow(a,b,from,width,away);
+  const len=Math.hypot(end[0]-control[0],end[1]-control[1]);
+  const dx=(end[0]-control[0])/len,dy=(end[1]-control[1])/len;
+  const [ex,ey]=end;
+  // Outline the arrow in the pill’s fill color so it reads over any tile.
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   ctx.beginPath();
-  ctx.moveTo(x-tip,apex);ctx.lineTo(x+tip,apex);
-  ctx.lineTo(x+width/2,base);ctx.lineTo(x-width/2,base);
+  ctx.moveTo(...start);ctx.quadraticCurveTo(...control,...end);
+  ctx.strokeStyle=fill;ctx.lineWidth=3.6;ctx.stroke();
+  ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ex+dx,ey+dy);
+  ctx.lineTo(ex-dx*4-dy*2.4,ey-dy*4+dx*2.4);
+  ctx.lineTo(ex-dx*4+dy*2.4,ey-dy*4-dx*2.4);
   ctx.closePath();
-  ctx.fillStyle=step.done?creaseFill:LAYER_BADGE.fill;ctx.fill();
-  ctx.font='700 8px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle=step.done?CREASE_BADGE.ink:LAYER_BADGE.ink;
-  ctx.fillText(step.text,x,y+2.5*dir,width-5);
+  ctx.strokeStyle=fill;ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle=ink;ctx.fill();ctx.restore();
+  return width;
 }
 function instructionMarkers(s){
-  // A locked solution has a fixed endpoint. An editable attempt’s redo
-  // tail can include abandoned steps, so only show its applied prefix.
-  const end=Math.min(s.lockedAt??s.cursor,s.commands.length);
+  // Only a locked replay shows upcoming steps. While solving, show the
+  // applied prefix of the current attempt and leave the redo tail hidden.
+  const {commands,frames}=s;
+  const end=Math.min(s.lockedAt??s.cursor,commands.length);
   const previous=s.instructions;
-  if(previous?.commands===s.commands&&previous.end===end&&previous.cursor===s.cursor)return previous.markers;
+  if(previous?.commands===commands&&previous.end===end&&previous.cursor===s.cursor)return previous.markers;
   const markers=new Map();
   for(let i=0;i<end;i++){
-    const cmd=s.commands[i],existing=markers.get(cmd.index);
+    const cmd=commands[i],existing=markers.get(cmd.index);
     if(existing&&!existing.done)continue;
-    markers.set(cmd.index,{...cmd,i,done:i<s.cursor,text:(cmd.open?'~':'')+(i+1)});
+    const source=cmd.side==='R'?cmd.index:cmd.index-1,fixed=source===cmd.index?cmd.index-1:cmd.index;
+    markers.set(cmd.index,{...cmd,i,done:i<s.cursor,text:(cmd.open?'~':'')+(i+1),
+      before:frames[i]?.tiles[fixed],sourceBefore:frames[i]?.tiles[source]});
   }
-  s.instructions={commands:s.commands,end,cursor:s.cursor,markers};
+  s.instructions={commands,end,cursor:s.cursor,markers};
   return markers;
 }
 function instructionAtEdge(markers,indices){
@@ -835,7 +893,8 @@ function drawBoard(s){
   const showDepth=showBadges&&db.triangleDepth&&scale>=47;
   const showCreaseBadges=showBadges&&!s.displayView&&scale>=45;
   const numberCreases=showCreaseBadges&&db.creaseMode==='number';
-  const instructions=showCreaseBadges&&db.creaseMode==='folds'?instructionMarkers(s):null;
+  const instructions=db.creaseMode==='folds'?instructionMarkers(s):null;
+  const showFolds=showBadges&&!s.displayView&&scale>=24;
   const instructionHits=[];
   const visible=new Set(),hits=[];
   for(const [key,stack] of state.stacks){
@@ -861,7 +920,7 @@ function drawBoard(s){
     const isVisible=visible.has(i)||visible.has(i-1);
     const bent=isBent(state,i);
     creases.push({i,a,b,isVisible,bent});
-    if(s.transition||s.displayView||!isVisible||scale<24) continue;
+    if(s.transition||s.displayView||scale<24||(!isVisible&&!instructions?.has(i)))continue;
     const key=edgeKey(...ends);
     if(!markedEdges.has(key))markedEdges.set(key,{a,b,bent:false,indices:[]});
     const mark=markedEdges.get(key);
@@ -874,21 +933,25 @@ function drawBoard(s){
     const fill=bent?CREASE_BADGE.bent:CREASE_BADGE.flat;
     const [x,y]=midpoint(a,b);
     if(numberCreases)drawBoardBadge(ctx,indices.join('/'),x,y,fill,CREASE_BADGE.ink,scale*.9);
-    const step=instructionAtEdge(instructions,indices);
+    const step=showFolds?instructionAtEdge(instructions,indices):null;
     if(step){
-      const width=Math.min(scale*.55,Math.max(16,10+step.text.length*5));
-      const away=instructionFoldsAway(s,step,back);
-      drawInstructionBadge(ctx,step,x,y,width,away,fill);
+      const maxWidth=Math.min(scale*.72,Math.max(16,10+step.text.length*5));
+      const {from,away}=instructionMotion(s,step,back,point,[x,y]);
+      const width=drawInstructionBadge(ctx,step,a,b,from,maxWidth,away,fill);
       instructionHits.push({step,away,x:x+jiggle,y,width});
     }
   }
   ctx.restore();s.hits=hits;s.creases=creases;s.scale=scale;s.instructionHits=instructionHits;
   if(!instructionHits.length&&s.canvas.title)s.canvas.title='';
+  const hint=!instructions||!showBadges?'':!instructions.size
+    ?'Fold markers appear as you make moves.'
+    :scale<24?'Zoom in to see fold markers.':'';
+  s.foldHint.hidden=!hint;s.foldHint.textContent=hint;
   s.boardLabel.textContent=s.state.stacks.size+' visible / '+s.puzzle.strip.length+' triangles';
   drawInset(s);
 }
 function insetProject(m,view,panels){
-  const orient=orientPaper(view.r,view.flip&&!db.seeThrough);
+  const orient=orientPaper(view.r,view.mirror??view.flip);
   const box=bounds(panels.flatMap(({points})=>points.map(orient)));
   const scale=Math.min((m.w-14)/Math.max(.25,box.w),(m.h-10)/Math.max(.25,box.h));
   return {scale,point(p){
@@ -898,12 +961,12 @@ function insetProject(m,view,panels){
 }
 function drawInset(s){
   const {canvas}=s.inset;
-  const view=pairedView(s.displayView??s.view);
+  const view=insetView(s.displayView??s.view);
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(w<15||h<11) return;
   const previous=s.inset.render;
   if(previous?.state===s.state&&previous.transition===s.transition&&previous.flip===view.flip&&previous.r===view.r
-    &&previous.w===w&&previous.h===h&&previous.letters===db.letters&&previous.seeThrough===db.seeThrough)return;
+    &&previous.w===w&&previous.h===h&&previous.letters===db.letters&&previous.mirror===view.mirror)return;
   const m=metrics(canvas);
   if(!m) return;
   const panels=paperPanels(s.transition?.origin??s.state,s.transition,view.flip);
@@ -912,7 +975,7 @@ function drawInset(s){
     const color=s.puzzle.strip[i];
     drawTriangle(m.ctx,points.map(point),color,db.letters?color:null,scale);
   }
-  s.inset.render={state:s.state,transition:s.transition,flip:view.flip,r:view.r,w,h,letters:db.letters,seeThrough:db.seeThrough};
+  s.inset.render={state:s.state,transition:s.transition,flip:view.flip,r:view.r,w,h,letters:db.letters,mirror:view.mirror};
 }
 function refreshInset(s){
   const {root,resize}=s.inset;
@@ -922,8 +985,8 @@ function refreshInset(s){
 function addInset(s,board){
   const root=node('div','paper-inset'),canvas=node('canvas');
   canvas.setAttribute('aria-hidden','true');
-  const expand=button('',()=>swapViews(s),'inset-expand','Enlarge inset (F)');
-  expand.setAttribute('aria-label','Enlarge inset');
+  const expand=button('',()=>swapViews(s),'inset-expand','Turn the paper over and swap views (F)');
+  expand.setAttribute('aria-label','Turn the paper over and swap views');
   const resize=button('',()=>{},'inset-resize','Drag or use the arrow keys to resize the inset');
   resize.setAttribute('aria-label','Resize inset');
   append(root,append(expand,canvas),resize);board.append(root);
@@ -1009,16 +1072,11 @@ function viewWithAnchor(s,view,z,r,anchor,destination=anchor){
   const oy=ratio*(x*Math.sin(theta)+y*Math.cos(theta));
   return {...view,z,r:mod(r,6),x:(destination[0]-m.w/2-ox)/m.unit,y:(destination[1]-m.h/2-oy)/m.unit};
 }
-function reflectedCamera(view){
-  return {...view,x:-view.x,r:mod(-view.r,6)};
+function turnedOverView(view){
+  return {...view,x:-view.x,r:mod(-view.r,6),flip:!view.flip};
 }
-function pairedView(view){
-  return {...(db.seeThrough?view:reflectedCamera(view)),flip:!view.flip};
-}
-function cameraForStorage(view){
-  // Saved cameras use the reflected right-hand coordinates from older builds.
-  // The same transform converts back when restoring a camera in see-through mode.
-  return db.seeThrough&&view.flip?reflectedCamera(view):view;
+function insetView(view){
+  return db.alignedView?{...view,flip:!view.flip,mirror:view.flip}:turnedOverView(view);
 }
 function turnedView(s,n){
   const {view}=s;
@@ -1067,39 +1125,50 @@ async function animateViewSwap(s,to){
     function pane(view){
       const panels=paperPanels(s.state,null,view.flip);
       const x=view.flip?m.w-small.w:0;
-      return {panels,small:{...small,x},large:localProject(m,s.ref,view),
-        preview:insetProject(small,view,panels)};
+      const large=localProject(m,s.ref,view);
+      const center=bounds(panels.flatMap(({points})=>points.map(large.point)));
+      const previewSize={w:s.inset.canvas.clientWidth,h:s.inset.canvas.clientHeight};
+      const {scale:previewScale}=insetProject(previewSize,view,panels);
+      return {panels,small:{...small,x},large,center,previewScale};
     }
+    const aligned=db.alignedView;
     const outgoing=pane(s.view),incoming=pane(to),ctx=m.ctx;
-    function draw({panels,small,large,preview},t){
+    function draw({panels,small,large,center,previewScale},t){
       const lerp=(a,b)=>a+(b-a)*t;
       ctx.save();ctx.beginPath();
       ctx.roundRect(small.x*t,0,lerp(m.w,small.w),lerp(m.h,small.h),8);
       ctx.fillStyle=paper;ctx.fill();
       ctx.lineWidth=1;ctx.strokeStyle='#8ea692';ctx.stroke();ctx.clip();
-      const scale=lerp(large.scale,preview.scale);
+      const scale=lerp(large.scale,previewScale);
+      const squeeze=aligned?Math.cos(Math.PI*t):1;
+      const x=lerp(center.x,small.x+small.w/2),y=lerp(center.y,small.h/2);
+      const ratio=scale/large.scale;
       for(const {i,points} of panels){
         const color=s.puzzle.strip[i];
         const triangle=points.map(point=>{
-          const [a,b]=large.point(point),[x,y]=preview.point(point);
-          return [lerp(a,small.x+x),lerp(b,y)];
+          const [a,b]=large.point(point);
+          return [x+(a-center.x)*ratio*squeeze,y+(b-center.y)*ratio];
         });
-        drawTriangle(ctx,triangle,color,db.letters?color:null,scale);
+        drawTriangle(ctx,triangle,color,db.letters&&Math.abs(squeeze)>.45?color:null,scale);
       }
       ctx.restore();
     }
-    await animate(280,t=>{
+    await animate(aligned?480:280,t=>{
       ctx.fillStyle=paper;ctx.fillRect(0,0,m.w,m.h);
+      if(aligned){
+        s.goalTurn=Math.cos(Math.PI*t);
+        s.drawGoals();
+      }
       if(t<.5){draw(outgoing,t);draw(incoming,1-t);}
       else{draw(incoming,1-t);draw(outgoing,t);}
     });
-  }finally{overlay.remove();}
+  }finally{overlay.remove();s.goalTurn=1;}
 }
 async function swapViews(s){
   if(s.busy||s.gesture||dialog.open)return;
   s.flushWheel?.();s.clearTap?.();
   const focusInset=document.activeElement===s.inset.expand;
-  const to=pairedView(s.view);
+  const to=turnedOverView(s.view);
   setBusy(s,true);
   await animateViewSwap(s,to);
   if(session!==s)return;
@@ -1121,6 +1190,7 @@ async function twitch(s,text){
 }
 async function rejectGesture(s,message){
   if(s.busy) return;
+  if(s.lockedAt!==null){showLockNotice(s);return;}
   setBusy(s,true);await twitch(s,message);setBusy(s,false);
 }
 function tileAt(s,p){return s.hits?.find(item=>inside(p,item.pts));}
@@ -1145,18 +1215,28 @@ function writeSession(s,solved=false){
   if(!s.attempt&&!s.commands.length&&!solved) return;
   s.attempt??=newAttempt(s.puzzle);
   Object.assign(s.attempt,{sequence:s.commands.map(commandText).join(','),cursor:s.cursor,
-    view:cleanView(cameraForStorage(s.view)),solved,updated:Date.now()});
+    view:cleanView(s.view),solved,updated:Date.now()});
   return persist();
 }
 function recordView(s){
   if(s.test||!s.attempt)return;
-  const view=cameraForStorage(s.view);
+  const view=s.view;
   if(viewsEqual(s.attempt.view??HOME,view))return;
   s.attempt.view=cleanView(view);persist();
 }
 function setMessage(s,text='',error=false){
   s.message=text;s.problem=error;
   if(s.status){s.status.textContent=text;s.status.classList.toggle('error',error);}
+}
+function clearLockNotice(s){
+  clearTimeout(s.lockTimer);
+  s.lockNote.hidden=true;
+}
+function showLockNotice(s){
+  clearLockNotice(s);
+  s.lockNote.textContent='Puzzle locked. Only the saved solution steps are allowed.';
+  s.lockNote.hidden=false;
+  s.lockTimer=setTimeout(()=>clearLockNotice(s),4000);
 }
 function updateNearMiss(s,solved){
   const key=solved?null:nearMiss(s.state,s.puzzle);
@@ -1210,15 +1290,15 @@ async function changeView(s,view,ms){
   setBusy(s,true);
   await moveView(s,view,ms);
   if(session!==s) return;
-  s.drawGoals();recordView(s);setBusy(s,false);
+  recordView(s);setBusy(s,false);
 }
 function openSolve(p,a=null,{test=false}={}){
   session?.flushWheel?.();resetObservers();editor=null;
   const commands=parseCommands(a?.sequence??'');
   const prefix=buildPrefix(p,commands,a?.cursor??0);
   session={puzzle:p,attempt:a,test,commands,cursor:prefix.done,frames:prefix.frames,plans:prefix.plans,
-    state:prefix.frames.at(-1),view:cameraForStorage({...(a?.view??HOME)}),ref:bounds(prefix.frames[0].tiles.flat().map(xy)),busy:false,
-    away:false,goalsSwapped:false,replaying:false,pointers:new Map(),message:'',blocked:prefix.error?prefix.done:null,
+    state:prefix.frames.at(-1),view:{...(a?.view??HOME)},ref:bounds(prefix.frames[0].tiles.flat().map(xy)),busy:false,
+    away:false,goalsSwapped:false,goalTurn:1,replaying:false,pointers:new Map(),message:'',blocked:prefix.error?prefix.done:null,
     lockedAt:a?.solved&&!prefix.error?prefix.done:null};
   if(!test) expandedPuzzles.add(p.id);
   renderSolve(session);
@@ -1283,6 +1363,7 @@ async function moveCursor(s,target,play=false){
   }
   target=clamp(target,0,s.lockedAt??s.commands.length);
   if(!play&&s.cursor===target) return;
+  clearLockNotice(s);
   s.flushWheel?.();
   // Share one clock so frame rounding does not add a delay to each step.
   let started=performance.now();
@@ -1365,7 +1446,7 @@ function updateControls(s){
   s.play.textContent=s.playing?'Stop':'Play';
   s.play.title=s.playing?'Stop playback after the current move':'Replay folds from the start at the current view';
   for(const b of s.lockDuring) b.disabled=s.busy;
-  s.edit.disabled=s.busy||locked;s.awayButton.disabled=s.busy||locked;
+  s.edit.disabled=s.busy||locked;s.awayButton.disabled=s.busy;
   s.attemptTitle.textContent=s.test?'Test fold · Puzzle saved':(s.attempt?.name??'New attempt')+(locked?' · Solved':'');
 }
 function renderSolve(s){
@@ -1388,6 +1469,9 @@ function renderSolve(s){
     :button('Attempts',()=>attemptMenu(s),'','Open or manage named attempts for this puzzle');
   append(top,append(node('div','row'),back,title),s.menu);
   const targets=node('div','targets solve-targets');
+  const goalHeading=node('h2','','Goals');goalHeading.id='solve-goals-heading';
+  const goalPanel=append(node('section','solve-goals'),goalHeading,targets);
+  goalPanel.setAttribute('aria-labelledby',goalHeading.id);
   const goalCards=['First goal pattern','Second goal pattern'].map(label=>{
     const canvas=node('canvas');
     canvas.setAttribute('aria-label',label);canvas.setAttribute('role','img');
@@ -1402,15 +1486,10 @@ function renderSolve(s){
   swapGoals.setAttribute('aria-label','Swap goal patterns');
   append(targets,goalCards[0].card,swapGoals,goalCards[1].card);
   s.drawGoals=()=>{
-    let goal=s.puzzle.goal;
-    if(s.goalMatch){
-      const left=s.view.flip?pairedView(s.view):s.view;
-      const turns=mod(-left.r,6);
-      goal=faceTiles(s.goalMatch,s.puzzle.strip).map(c=>({...c,v:c.v.map(p=>transformLattice(p,turns,false))}));
-    }
+    const goal=s.goalMatch?faceTiles(s.goalMatch,s.puzzle.strip):s.puzzle.goal;
     for(const [i,{canvas}] of goalCards.entries()){
       const back=(i===1)!==s.goalsSwapped;
-      drawMini(canvas,goal,back,db.letters,back&&!db.seeThrough);
+      drawMini(canvas,goal,back,db.letters,db.alignedView?s.view.flip:back,s.goalTurn);
     }
   };
   const history=node('div','timeline'), hControls=node('div','row');
@@ -1425,6 +1504,7 @@ function renderSolve(s){
   append(history,s.sequence,hControls);
   const board=node('div','board');s.canvas=node('canvas');s.canvas.id='fold-board';s.canvas.tabIndex=0;s.canvas.setAttribute('aria-label','Paper folding board');
   s.boardLabel=node('span','board-label');append(board,s.canvas,s.boardLabel);
+  s.lockNote=node('span','lock-note');s.lockNote.setAttribute('role','status');s.lockNote.hidden=true;
   const controls=node('div','controls'), turn=(n)=>changeView(s,turnedView(s,n));
   const zoom=(n)=>{
     const m=canvasMetrics.get(s.canvas);
@@ -1437,28 +1517,28 @@ function renderSolve(s){
   s.awayButton=button('Fold away',()=>{s.away=!s.away;s.awayButton.setAttribute('aria-pressed',s.away);},'','Fold underneath the paper while this switch is on');
   s.awayButton.setAttribute('aria-pressed','false');
   addInset(s,board);
-  const seeThrough=button('See through',()=>{
+  board.append(s.lockNote);
+  const alignedView=button('Aligned view',()=>{
     if(s.busy||s.gesture)return;
     s.flushWheel?.();s.clearTap?.();
-    db.seeThrough=!db.seeThrough;
-    seeThrough.setAttribute('aria-pressed',db.seeThrough);
-    if(s.view.flip)s.view=reflectedCamera(s.view);
+    db.alignedView=!db.alignedView;
+    alignedView.setAttribute('aria-pressed',db.alignedView);
     s.drawGoals();drawBoard(s);persist();
-  },'','Use the same orientation for both views and both goals, as if looking through the paper');
-  seeThrough.setAttribute('aria-pressed',db.seeThrough);
-  seeThrough.setAttribute('aria-controls',s.canvas.id);
-  s.lockDuring=[back,s.menu,left,right,less,more,fit,seeThrough,s.inset.expand,s.inset.resize];
+  },'','Align the inset and both goal patterns with the face you’re working on');
+  alignedView.setAttribute('aria-pressed',db.alignedView);
+  alignedView.setAttribute('aria-controls',s.canvas.id);
+  s.lockDuring=[back,s.menu,left,right,less,more,fit,alignedView,swapGoals,s.inset.expand,s.inset.resize];
   const creases=node('select');
-  creases.title='Choose which labels to show at the creases';
   for(const [key,text] of [['none','None'],['number','Number'],['folds','Folds']]){
     const option=node('option','',text);option.value=key;creases.append(option);
   }
   creases.value=db.creaseMode;
   creases.onchange=()=>{db.creaseMode=creases.value;drawBoard(s);persist();};
   const triangleDepth=boardOverlayToggle(s,'triangleDepth','Triangle depth','Show the number of layers in each stack');
-  append(controls,left,right,less,more,fit,s.awayButton,seeThrough,append(node('label','crease-select','Creases'),creases),triangleDepth);
+  append(controls,left,right,less,more,fit,s.awayButton,alignedView,append(node('label','crease-select','Creases'),creases),triangleDepth);
   s.status=node('p','message');s.status.setAttribute('role','status');
-  append(wrap,top,history,targets,board,controls,s.status);
+  s.foldHint=node('p','fold-hint muted');s.foldHint.hidden=true;
+  append(wrap,top,history,goalPanel,board,controls,s.foldHint,s.status);
   s.description=node('p','puzzle-description muted');
   if(s.puzzle.description)s.description.append(node('span','',s.puzzle.description+' '));
   s.nearMiss=node('span','near-miss');
@@ -1515,9 +1595,29 @@ function puzzleSolveMenu(p){
       button('Export puzzle',()=>exportPuzzle(p),'','Download the puzzle as JSON')));
   });
 }
+function lockedGesture(s,open,accept){
+  // Follow the next saved action, or retrace the preceding one. Gestures
+  // navigate the replay cursor and never append to the locked sequence.
+  for(const i of [s.cursor,s.cursor-1]){
+    if(i<0||i>=s.lockedAt)continue;
+    const undo=i<s.cursor,cmd=s.commands[i],plan=s.plans[i];
+    if((undo?!cmd.open:cmd.open)!==open||!plan)continue;
+    if(plan.creases.some(index=>isBent(s.state,index)===open&&accept(index,plan))){
+      void moveCursor(s,undo?i:i+1);
+      return;
+    }
+  }
+  showLockNotice(s);
+}
 function foldAcross(s,from,to,sweepAway){
-  if(s.lockedAt!==null) return;
   const down=s.view.flip!==sweepAway;
+  if(s.lockedAt!==null){
+    lockedGesture(s,false,(i,plan)=>{
+      const source=plan.moving.has(i)?i:i-1,fixed=source===i?i-1:i;
+      return down===plan.down&&s.state.keys[source]===from.key&&s.state.keys[fixed]===to.key;
+    });
+    return;
+  }
   const first=down?from.stack:from.stack.slice().reverse();
   const dest=down?to.stack:to.stack.slice().reverse();
   const candidates=[];
@@ -1538,8 +1638,12 @@ function foldAcross(s,from,to,sweepAway){
   void rejectGesture(s,failure);
 }
 function nearbyCreases(s,p,limit){
-  return (s.creases??[]).filter(c=>c.isVisible).map(c=>({...c,distance:distanceTo(p,c.a,c.b)}))
+  return (s.creases??[]).filter(c=>c.isVisible||s.lockedAt!==null).map(c=>({...c,distance:distanceTo(p,c.a,c.b)}))
     .filter(c=>c.distance<=limit).sort((a,b)=>a.distance-b.distance||Number(b.bent)-Number(a.bent));
+}
+function sameBoardEdge(a,b,x,y){
+  const close=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<.05;
+  return (close(a,x)&&close(b,y))||(close(a,y)&&close(b,x));
 }
 function foldArea(state,moving){
   const vertices=[...moving].flatMap(i=>state.tiles[i]);
@@ -1557,6 +1661,12 @@ function foldArea(state,moving){
 }
 function foldAtCrease(s,index,sweepAway){
   const down=s.view.flip!==sweepAway;
+  if(s.lockedAt!==null){
+    const crease=s.creases[index-1];
+    lockedGesture(s,false,(i,plan)=>plan.down===down
+      &&sameBoardEdge(crease.a,crease.b,s.creases[i-1].a,s.creases[i-1].b));
+    return;
+  }
   let best=null,failure;
   for(const side of ['L','R']){
     const cmd={index,side,down,open:false},plan=planFold(s.state,cmd);
@@ -1570,9 +1680,12 @@ function foldAtCrease(s,index,sweepAway){
   else void rejectGesture(s,failure);
 }
 function openNear(s,p){
-  if(s.lockedAt!==null) return;
   const folded=nearbyCreases(s,p,clamp(s.scale*.21,8,19)).find(c=>c.bent);
   if(!folded){void rejectGesture(s,'There’s no folded crease to open here.');return;}
+  if(s.lockedAt!==null){
+    lockedGesture(s,true,i=>sameBoardEdge(folded.a,folded.b,s.creases[i-1].a,s.creases[i-1].b));
+    return;
+  }
   const index=folded.i,stack=s.state.stacks.get(s.state.keys[index]);
   const near=s.view.flip?stack:stack.slice().reverse();
   const sides=near.indexOf(index)<near.indexOf(index-1)?['R','L']:['L','R'];
@@ -1602,14 +1715,16 @@ function exitEdges(from,to,triangle){
   return exits;
 }
 function unfoldDraggedCrease(s,tile,exits){
-  const samePoint=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<.05;
+  const crossed=s.creases.filter(({i,a,b,bent})=>bent&&s.state.keys[i]===tile.key
+    &&exits.some(([x,y])=>sameBoardEdge(a,b,x,y)));
+  if(s.lockedAt!==null){
+    lockedGesture(s,true,i=>crossed.some(crease=>crease.i===i));
+    return true;
+  }
   const candidates=new Map();
   const previous=s.commands[s.cursor-1],last=s.plans[s.cursor-1];
   let usedLastFold=false;
-  for(const {i,a,b,bent} of s.creases){
-    if(!bent||s.state.keys[i]!==tile.key)continue;
-    const crossed=exits.some(([x,y])=>(samePoint(a,x)&&samePoint(b,y))||(samePoint(a,y)&&samePoint(b,x)));
-    if(!crossed)continue;
+  for(const {i} of crossed){
     if(previous&&!previous.open&&last?.creases.includes(i))usedLastFold=true;
     for(const side of ['L','R'])for(const down of [s.view.flip,!s.view.flip]){
       const cmd={index:i,side,down,open:true},plan=planFold(s.state,cmd);
@@ -1660,7 +1775,7 @@ function bindGesture(s){
     const start=tileAt(s,p);
     const double=lastTap&&performance.now()-lastTap.time<360&&Math.hypot(p[0]-lastTap.p[0],p[1]-lastTap.p[1])<23;
     const under=s.away||e.shiftKey;
-    s.gesture={kind:s.lockedAt!==null||e.button===1||(!start&&!double)?'pan':'fold',p,view:{...s.view},start,double,under,down:under||!!double,didMove:false,to:null,pointerType:e.pointerType};
+    s.gesture={kind:e.button===1||(!start&&!double)?'pan':'fold',p,view:{...s.view},start,double,under,down:under||!!double,didMove:false,to:null,pointerType:e.pointerType};
     drawBoard(s);
   });
   c.addEventListener('pointerleave',()=>{c.title='';});
@@ -1714,12 +1829,11 @@ function bindGesture(s){
     if(g.kind==='pinch'&&s.pointers.size) return;
     s.gesture=null;drawBoard(s);
     if(g.kind==='pinch'||g.kind==='pan'&&g.didMove){
-      if(g.kind==='pinch')s.drawGoals();
       recordView(s);lastTap=null;return;
     }
     if(cancel){lastTap=null;return;}
     const moved=g.didMove||Math.hypot(p[0]-g.p[0],p[1]-g.p[1])>=(g.pointerType==='mouse'?4:7);
-    if(!moved&&s.lockedAt===null&&e.button===0){
+    if(!moved&&e.button===0){
       const crease=nearbyCreases(s,p,clamp(s.scale*.12,5,12))[0];
       if(crease&&!crease.bent){
         lastTap=null;foldAtCrease(s,crease.i,g.under||e.shiftKey);
@@ -2140,7 +2254,7 @@ function renderEditor(e){
   function updateBrush(){for(const canvas of paintSurfaces)canvas.style.cursor=brushCursor(e.color);}
   for(const back of [false,true]){
     const side=back?'back':'front',title=back?'Second goal pattern':'First goal pattern';
-    const mirror=back&&!db.seeThrough;
+    const mirror=back&&!db.alignedView;
     const canvas=node('canvas'),label=node('span','',title);
     canvas.setAttribute('aria-label','Paint the '+title.toLowerCase());
     canvas.title='Paint a triangle on the '+title.toLowerCase();paintSurfaces.push(canvas);
@@ -2255,7 +2369,7 @@ function testPuzzle(e){
 function captureGoal(s){
   if(s.state.stacks.size>MAX_GOAL_SIZE){showError('Fold the strip down to '+MAX_GOAL_SIZE+' visible triangles or fewer first.');return;}
   const {draft,history,position,color}=pendingCapture;
-  const left=s.view.flip?pairedView(s.view):s.view;
+  const left=s.view.flip?turnedOverView(s.view):s.view;
   const turns=mod(-left.r,6);
   const goal=faceTiles(s.state,s.puzzle.strip).map(c=>({
     ...c,v:c.v.map(p=>transformLattice(p,turns,false))
@@ -2325,7 +2439,11 @@ function shapeNames(n){
 let installEvent=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;});
 function illustratedStrip(strip,sequence){
-  return {strip,...buildPrefix({strip},parseCommands(sequence))};
+  const replay=buildPrefix({strip},parseCommands(sequence));
+  // Each projected vertex moves between its flat positions at either end of
+  // the fold, so one envelope fits every frame of the sequence.
+  const sweep=replay.frames.flatMap(frame=>frame.tiles.flatMap(tile=>tile.map(xy)));
+  return {strip,...replay,sweep};
 }
 const logoStrip=illustratedStrip('RMBRCMGY','3,6R');
 function ease(t){
@@ -2333,17 +2451,18 @@ function ease(t){
   return t*t*(3-2*t);
 }
 function paintIllustratedStrip(m,strip,step,amount=0,{
-  x=0,y=0,w=m.w,h=m.h,back=false,mirror=back,turns=0,zoom=1,offset=0,padding=5
+  x=0,y=0,w=m.w,h=m.h,back=false,mirror=back,turns=0,zoom=1,offset=0,padding=5,fitSweep=false,xScale=1
 }={}){
   const state=strip.frames[amount===1?step+1:step];
   const transition=amount>0&&amount<1?{plan:strip.plans[step],progress:amount}:null;
   const panels=paperPanels(state,transition,back);
   const orient=orientPaper(turns,mirror);
-  const box=bounds(panels.flatMap(p=>p.points.map(orient)));
+  const points=fitSweep?strip.sweep:panels.flatMap(p=>p.points);
+  const box=bounds(points.map(orient));
   const scale=zoom*Math.min((w-2*padding)/Math.max(.5,box.w),(h-2*padding)/Math.max(.5,box.h));
   const point=p=>{
     const [u,v]=orient(p);
-    return [x+w/2+offset+(u-box.x)*scale,y+h/2+(v-box.y)*scale];
+    return [x+w/2+offset+(u-box.x)*scale*xScale,y+h/2+(v-box.y)*scale];
   };
   for(const {i,points} of panels)drawTriangle(m.ctx,points.map(point),strip.strip[i],null,scale);
   return point;
@@ -2351,7 +2470,7 @@ function paintIllustratedStrip(m,strip,step,amount=0,{
 function paintRibbonFolds(m,strip,t,options){
   const position=clamp(t,0,1)*strip.plans.length;
   const step=Math.floor(position);
-  return paintIllustratedStrip(m,strip,step,ease(position-step),options);
+  return paintIllustratedStrip(m,strip,step,ease(position-step),{...options,fitSweep:true});
 }
 function runIllustration(canvas,ms,draw,repeat=false){
   let start;
@@ -2374,9 +2493,9 @@ function animateLogo(mark){
   if(reduceMotion.matches){drawFoldlineMark(mark);return;}
   dialog.addEventListener('close',()=>drawFoldlineMark(headerMark),{once:true});
   let last=-1;
-  runIllustration(mark,11000,t=>{
-    const time=t*11000;
-    const progress=time<9000?demoProgress(time,2000,2000):1-demoProgress(time,9000,2000);
+  runIllustration(mark,8000,t=>{
+    const time=t*8000;
+    const progress=time<6000?demoProgress(time,2000,2000):1-demoProgress(time,6000,2000);
     for(const canvas of [mark,headerMark]){
       const previous=canvasMetrics.get(canvas);
       if(progress===last&&previous?.w===canvas.clientWidth&&previous.h===canvas.clientHeight)continue;
@@ -2412,8 +2531,8 @@ function helpDemos(){
     },5100],
     ['Click a crease','Click a crease to fold the smaller side over. Shift-click to fold it under.',(m,t,time)=>{
       const h=m.h-20,w=m.w/2;
-      const a=paintIllustratedStrip(m,over,0,ease(demoProgress(time,300,2800)),{w,h,padding:12});
-      const b=paintIllustratedStrip(m,under,0,ease(demoProgress(time,4100,2800)),{x:w,w,h,padding:12});
+      const a=paintIllustratedStrip(m,over,0,ease(demoProgress(time,300,2800)),{w,h,padding:12,fitSweep:true});
+      const b=paintIllustratedStrip(m,under,0,ease(demoProgress(time,4100,2800)),{x:w,w,h,padding:12,fitSweep:true});
       const crease=midpoint(...hinge(over.frames[0],2).map(xy));
       if(time<520)demoPointer(m,a(crease));
       if(time>=3800&&time<4320)demoPointer(m,b(crease));
@@ -2421,7 +2540,7 @@ function helpDemos(){
     },7200],
     ['Drag and unfold','Drag from one triangle into its neighbor to fold. For the opposite direction, double-press and drag, hold Shift while dragging, or turn on Fold away. Drag across a folded crease into empty space to unfold it. You can also double-tap a folded crease to open it.',(m,t,time)=>{
       const amount=ease(demoProgress(time,700,1260))-ease(demoProgress(time,3000,1050));
-      const point=paintIllustratedStrip(m,drag,0,amount,{h:m.h-19,padding:17});
+      const point=paintIllustratedStrip(m,drag,0,amount,{h:m.h-19,padding:17,fitSweep:true});
       if(time<950||time>=2470&&time<3310){
         const [a,b]=drag.frames[0].tiles.map(v=>avg(v.map(xy)));
         const phase=time<950?ease(time/800):1-ease(demoProgress(time,2470,650));
@@ -2434,37 +2553,41 @@ function helpDemos(){
       paintIllustratedStrip(m,over,0,0,{h:m.h-19,padding:17,offset,zoom:1+.18*ease(t*3-1),turns:ease(t*3-2)});
       caption(m,t<1/3?'Pan':t<2/3?'Zoom':'Rotate');
     }],
-    ['Swap the views','Tap the inset to make that view full size. Tap it again to switch back. Drag its lower inner corner to resize it. Turn on See through to align both views and goals. Turn it off to show the reflected view as if you turned the paper over.',(m,t)=>{
-      const swap=ease((t-.16)/.45),mirrored=t<.78;
-      const small=m.w*.32,h=m.h-18;
+    ['Turn the paper over','Tap the inset to turn the paper over and work on that face. Tap again to turn it back. Aligned view puts the reverse colors at the same positions in the inset and turns the two goal images with the paper. Switch it off to see the inset as if you held that face toward you. Drag the inset’s lower inner corner to resize it.',(m,t)=>{
+      const swap=ease((t-.16)/.54),squeeze=Math.cos(Math.PI*swap);
+      const rowHeight=24,small=m.w*.32,h=m.h-rowHeight-17;
+      paintIllustratedStrip(m,over,1,0,{x:m.w*.24,w:m.w*.26,h:rowHeight,padding:3,xScale:squeeze});
+      paintIllustratedStrip(m,over,1,0,{x:m.w*.50,w:m.w*.26,h:rowHeight,padding:3,back:true,mirror:false,xScale:squeeze});
       function pane(back,amount){
         const w=m.w-(m.w-small)*amount,x=back?m.w-w:0,height=h*(1-amount*.40);
-        m.ctx.fillStyle=amount>.5?'#fcfdf5':'#e9eee4';m.ctx.fillRect(x,0,w,height);
-        m.ctx.strokeStyle='#8ea692';m.ctx.lineWidth=1;m.ctx.strokeRect(x+.5,.5,w-1,height-1);
-        paintIllustratedStrip(m,over,1,0,{x,w,h:height,back,mirror:back&&mirrored,padding:8});
+        m.ctx.fillStyle='#f5f2eb';m.ctx.fillRect(x,rowHeight,w,height);
+        m.ctx.strokeStyle='#8ea692';m.ctx.lineWidth=1;m.ctx.strokeRect(x+.5,rowHeight+.5,w-1,height-1);
+        paintIllustratedStrip(m,over,1,0,{x,y:rowHeight,w,h:height,back,xScale:back?-squeeze:squeeze,padding:6});
       }
       if(swap<.5){pane(false,swap);pane(true,1-swap);}
       else{pane(true,1-swap);pane(false,swap);}
-      if(t<.18)demoPointer(m,[m.w-small/2,h*.28],4);
-      caption(m,t<.62?'Tap to swap':mirrored?'Reflected':'See through');
+      if(t<.18)demoPointer(m,[m.w-small/2,rowHeight+h*.28],4);
+      caption(m,t<.7?'Tap to turn over':'Goals turn with the paper');
     }],
-    ['Undo, redo and replay','Use Undo, Redo and Play to review your folds. Winning locks the attempt. You can still replay it.',(m,t,time)=>{
-      const options={h:m.h-19,padding:10};
+    ['Undo, redo and replay','Use Undo, Redo and Play to review your folds. After winning, use the timeline or repeat the saved folds and unfolds on the paper.',(m,t,time)=>{
+      const options={h:m.h-19,padding:10,fitSweep:true};
       if(time<2750)paintIllustratedStrip(m,history,1,1-ease(demoProgress(time,250,1500)),options);
       else if(time<5250)paintIllustratedStrip(m,history,1,ease(demoProgress(time,2750,1500)),options);
       else paintRibbonFolds(m,history,(demoProgress(time,5250,650)+demoProgress(time,6900,650))/2,options);
       caption(m,time<2750?'Undo':time<5250?'Redo':time<7550?'Play':'✓ Solved');
     },8100],
-    ['Read the step markers','Choose Folds under Creases to mark fold steps on the live creases. An upward point means fold over: the crease recedes as the panels come toward you. A downward point means fold under: the crease comes toward you as the panels move away. ~ marks an unfold. Light markers are done. Dark markers are pending in a saved solution. When an edge is reused, its marker shows the next pending step or the most recent completed step.',(m,t)=>{
-      const h=m.h-20,away=t>=.51;
-      const point=paintIllustratedStrip(m,over,0,0,{h,padding:11});
-      const [x,y]=point(midpoint(...hinge(over.frames[0],2).map(xy)));
-      drawInstructionBadge(m.ctx,{done:t>.79,text:t>.79?'~2':away?'2':'1'},x,y,25,away,CREASE_BADGE.flat);
-      caption(m,t>.79?'Unfold · done':away?'Fold under · pending':'Fold over · pending');
+    ['Read the step markers','Choose Folds under Creases to show numbered fold markers. The arrow starts on the flap that moves and points across the crease. An arc over the badge means fold toward you. An arc under it means fold away. ~ marks an unfold. Light markers are done. Dark markers show upcoming steps when you replay a solved attempt.',(m,t)=>{
+      const h=m.h-20,unfold=t>.79,away=!unfold&&t>=.51;
+      const frame=unfold?1:0,state=over.frames[frame];
+      const point=paintIllustratedStrip(m,over,frame,0,{h,padding:11});
+      const [a,b]=hinge(state,2).map(p=>point(xy(p)));
+      const from=point(xy(avg(state.tiles[away?2:1])));
+      drawInstructionBadge(m.ctx,{done:unfold,text:unfold?'~3':away?'2':'1'},a,b,from,25,away,CREASE_BADGE.flat);
+      caption(m,unfold?'Unfold · done':away?'Fold under · pending':'Fold over · pending');
     }],
     ['Show creases and layers','Choose Number under Creases to see each crease’s position on the original strip. Choose None to hide the labels. Turn on Triangle depth to see layer counts. A ×2 badge means two layers. In the starting view, 2 or 2U folds triangles 1–2 over, and 5RD folds triangles 6 onward under. Swapping views changes how those directions look on the board. ~5 opens a folded crease; ~5RD specifies the side and direction.',(m,t)=>{
       const h=m.h-19,amount=ease((t-.3)/.38);
-      const point=paintIllustratedStrip(m,over,0,amount,{h,padding:10});
+      const point=paintIllustratedStrip(m,over,0,amount,{h,padding:10,fitSweep:true});
       if(amount===0){
         const [x,y]=point(midpoint(...hinge(over.frames[0],2).map(xy)));
         drawBoardBadge(m.ctx,'2',x,y,CREASE_BADGE.flat,CREASE_BADGE.ink,24);
@@ -2473,18 +2596,7 @@ function helpDemos(){
         drawBoardBadge(m.ctx,'×2',x,y,LAYER_BADGE.fill,LAYER_BADGE.ink,24);
       }
       caption(m,t<.3?'Crease 2':amount<1?'2U · fold over':'Two layers');
-    },4500],
-    ['Keyboard shortcuts','Ctrl/⌘+Z to undo, Shift+Ctrl/⌘+Z to redo, F to swap views, and [ or ] to rotate while the workspace has focus.',(m,t)=>{
-      const shortcuts=[['Ctrl/⌘+Z','Undo'],['Shift+Ctrl/⌘+Z','Redo'],['F','Swap views'],['[  ]','Rotate']];
-      const [key,label]=shortcuts[Math.min(shortcuts.length-1,Math.floor(t*shortcuts.length))];
-      const ctx=m.ctx;
-      ctx.font='700 14px ui-monospace,monospace';
-      const w=Math.min(m.w-12,ctx.measureText(key).width+24),x=(m.w-w)/2,y=17,h=35;
-      ctx.beginPath();ctx.roundRect(x,y,w,h,6);ctx.fillStyle='#fffdf7';ctx.fill();
-      ctx.strokeStyle='#9cae9f';ctx.lineWidth=1;ctx.stroke();
-      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#294e3c';ctx.fillText(key,m.w/2,y+h/2,w-6);
-      caption(m,label,m.w/2,m.h-17);
-    }]
+    },4500]
   ];
 }
 function registerIcons(){
