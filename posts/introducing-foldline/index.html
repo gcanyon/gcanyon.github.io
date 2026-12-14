@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foldline — geoffcanyon</title>
-<meta name="description" content="Foldline is a puzzle game I made about folding a strip of colored triangles until it matches two goal patterns at once.">
+<meta name="description" content="Foldline is a puzzle game I made about folding a strip of colored triangles until it matches the front and back goal patterns. It is intended to reflect the difficulty of predicting protein folding.">
 <link rel="canonical" href="https://www.geoffcanyon.com/posts/introducing-foldline/">
-<meta property="og:title" content="Foldline"><meta property="og:description" content="Foldline is a puzzle game I made about folding a strip of colored triangles until it matches two goal patterns at once."><meta property="og:url" content="https://www.geoffcanyon.com/posts/introducing-foldline/">
+<meta property="og:title" content="Foldline"><meta property="og:description" content="Foldline is a puzzle game I made about folding a strip of colored triangles until it matches the front and back goal patterns. It is intended to reflect the difficulty of predicting protein folding."><meta property="og:url" content="https://www.geoffcanyon.com/posts/introducing-foldline/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css">
@@ -14,30 +14,32 @@
 <body>
 <div class="wrap">
 <div class="mast"><a class="logo" href="/">geoffcanyon</a><nav><a href="/ai/">AI</a><span class="sep">·</span><a href="/coding/">Coding</a><span class="sep">·</span><a href="/product/">Product</a><span class="sep">·</span><a href="/people/">People</a><span class="sep">·</span><a href="/games/" class=on>Games</a><span class="sep">·</span><a href="/fiction/">Fiction</a><span class="sep">·</span><a href="/archive/">Archive</a></nav></div>
-<div class="head"><div class="meta" style="font-size:12px"><a href="/games/">Games &amp; Puzzles</a><span class="sep">·</span><span class="d">Dec 14, 2026</span><span class="sep">·</span><span class="d">2 min read</span></div><h1>Foldline</h1><p class="dek">Foldline is a puzzle game I made about folding a strip of colored triangles until it matches two goal patterns at once.</p></div>
+<div class="head"><div class="meta" style="font-size:12px"><a href="/games/">Games &amp; Puzzles</a><span class="sep">·</span><span class="d">Dec 14, 2026</span><span class="sep">·</span><span class="d">2 min read</span></div><h1>Foldline</h1><p class="dek">Foldline is a puzzle game I made about folding a strip of colored triangles until it matches the front and back goal patterns. It is intended to reflect the difficulty of predicting protein folding.</p></div>
 <div class="prose">
 <p><a class="play" href="/foldline.html" target="_blank" rel="noopener"><span><span class="k">Play it</span><span class="n">Foldline</span><span class="s">Pick a puzzle and start folding. The Help button has short animated demos of every control. Opens in a new tab.</span></span><span class="o">Open &rarr;</span></a></p>
-<p>Foldline starts with a paper strip made of triangles. Each triangle has a color on the front and a color on the back. You fold the strip along its creases until the stack matches two goal patterns, one for the front and one for the back, in a single alignment.</p>
+<p>Foldline starts with a paper strip made of triangles. Each triangle has a single color front and back. You fold the strip along its creases until the result matches the front and back goal patterns.</p>
 <p>It&rsquo;s inspired by the challenge of protein folding: a long chain that has to end up in one particular shape, where every fold changes what the next one can do.</p>
 <figure class="video"><video src="/img/foldline-match.mp4" poster="/img/foldline-match.jpg" autoplay loop muted playsinline controls preload="metadata"></video><figcaption>The paper is a strip of triangles; the goals show what the folded stack has to look like.</figcaption></figure>
 
 <h2>How it plays</h2>
-<p>Click a crease and the smaller side folds over. Shift-click folds it under. You can also drag from one triangle into its neighbor to fold, and drag across a folded crease into empty space to unfold it.</p>
+<p>Click a crease to fold the strip. The default is for the smaller side to fold up and over the larger. Shift-click folds the smaller under. You can also drag from one triangle into its neighbor to specify which side folds over; drag across a folded crease into empty space to unfold it.</p>
 <figure class="video"><video src="/img/foldline-click.mp4" poster="/img/foldline-click.jpg" autoplay loop muted playsinline controls preload="metadata"></video><figcaption>Click a crease to fold the smaller side over.</figcaption></figure>
 
 <figure class="video"><video src="/img/foldline-drag.mp4" poster="/img/foldline-drag.jpg" autoplay loop muted playsinline controls preload="metadata"></video><figcaption>Or drag across the crease.</figcaption></figure>
 
 <h2>Two sides</h2>
-<p>The paper has a back, and the second goal is about the back. Tap the inset to turn the paper over and work on that face, and use the ⇄ button to swap the two goal images. Most puzzles are about finding the fold that satisfies both sides at once.</p>
+<p>The paper has a back, and both sides have to match. Tap the inset to turn the paper over and work on that face, and use the ⇄ button to swap the two goal images.</p>
 <figure class="video"><video src="/img/foldline-flip.mp4" poster="/img/foldline-flip.jpg" autoplay loop muted playsinline controls preload="metadata"></video><figcaption>Turning the paper over.</figcaption></figure>
 
 <figure><img src="/img/foldline-workspace.jpg" alt="The Foldline workspace: goals at the top, the strip in the middle, and the reverse side in the inset." loading="lazy"><figcaption>A new attempt at Across the stack: the strip, both goals, and the back of the paper in the inset.</figcaption></figure>
 <h2>Undo, replay, and step markers</h2>
-<p>Every move goes into a history you can undo, redo, and replay, including after you win. Under Creases, choose Folds and the board shows numbered markers for each step, with arrows showing which flap moves and which way. Turn on Triangle depth to see how many layers are stacked on each triangle.</p>
+<p>Every move goes into a history you can undo, redo, and replay, including after you win. Choose Folds on the Creases menu, and the board will show numbered markers for each step, with arrows showing which set of triangles moves, and which way, over or under. Turn on Triangle depth to see how many layers are stacked on each triangle.</p>
 <figure class="video"><video src="/img/foldline-history.mp4" poster="/img/foldline-history.jpg" autoplay loop muted playsinline controls preload="metadata"></video><figcaption>Undo, redo and replay.</figcaption></figure>
 
+<h2>How it was made</h2>
+<p>Foldline was created using Claude Code and ChatGPT. </p>
 <h2>The puzzles</h2>
-<p>Foldline comes with 202 puzzles in eight groups, starting with a handful of First Folds and climbing through goals of 4 to 10 triangles. The strips themselves run from 2 to 56 triangles long. You can also build your own in Create mode, and each puzzle keeps your attempts and stars.</p>
+<p>Foldline comes with over 200 puzzles in eight groups, starting with a handful of First Folds and climbing through goals of 4 to 10 triangles. You can also build your own in Create mode, and each puzzle keeps your attempts and stars.</p>
 <figure><img src="/img/foldline-solve.jpg" alt="The Solve list, showing the First Folds group." loading="lazy"><figcaption>The Solve list.</figcaption></figure>
 <p>Foldline is a single self-contained web page, so there&rsquo;s nothing to install, and what you create is saved in your browser.</p>
 <p><a class="play" href="/foldline.html" target="_blank" rel="noopener"><span><span class="k">Play it</span><span class="n">Foldline</span><span class="s">Pick a puzzle and start folding. The Help button has short animated demos of every control. Opens in a new tab.</span></span><span class="o">Open &rarr;</span></a></p>
