@@ -89,7 +89,7 @@ def render_md(body):
         img = f'<img src="{src.group(1)}" alt="{alt.group(1) if alt else ""}" loading="lazy">'
         return f"<figure>{img}" + (f"<figcaption>{cap.group(1)}</figcaption>" if cap else "") + "</figure>"
     out = re.sub(r"<p>(<img [^>]*>)</p>", fig, out)
-    out = re.sub(r'<p>((?:<span class="pic">.*?</svg></span>)+)(.*?)</p>', r'<p class="piece">\1<span class="pt">\2</span></p>', out, flags=re.S)
+    out = re.sub(r'<p>((?:<span class="pic">.*?</span>)+)(.*?)</p>', r'<p class="piece">\1<span class="pt">\2</span></p>', out, flags=re.S)
     # blockquotes -> pull quotes
     out = re.sub(r"<blockquote>\s*<p>(.*?)</p>\s*</blockquote>", r'<blockquote class="pull"><p>\1</p></blockquote>', out, flags=re.S)
     return out

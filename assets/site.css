@@ -166,10 +166,9 @@ figure.video.player video { aspect-ratio: 16 / 9; }
 .palette .chip b { font-weight: 600; }
 .palette .chip i { font-style: normal; font-size: 11px; opacity: .65; }
 @media (max-width: 600px) { .palette { grid-template-columns: repeat(4, 1fr); } }
-.pic { flex: none; width: 44px; height: 44px; }
-.pic svg { display: block; }
+.pic { flex: none; width: 52px; height: 52px; }
+.pic img { display: block; width: 52px; height: 52px; border-radius: 8px; margin: 0; }
 p.piece { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 6px; }
-p.piece .pic:last-of-type { margin-right: 6px; }
-p.piece .pt { flex: 1; min-width: 0; padding-top: 2px; }
+p.piece .pt { flex: 1; min-width: 0; padding-top: 4px; margin-left: 10px; }
 .star.gold { color: #d99a00; }
 .star.blue { color: #2f8fd8; }

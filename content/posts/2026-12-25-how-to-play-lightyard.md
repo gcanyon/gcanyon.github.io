@@ -37,13 +37,13 @@ When two packets meet or cross at the same time, both take on the union of their
 
 ## The pieces you place
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><line x1="11" y1="33" x2="33" y2="11" stroke="#e8ecf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Mirror.** Reflects a packet 90°. It has two possible orientations, you choose which, and you can optionally set it to flip each time a packet hits it.
+<span class="pic"><img src="/img/lightyard-piece-mirror.png" alt="" loading="lazy"></span>**Mirror.** Reflects a packet 90°. It has two possible orientations, you choose which, and you can optionally set it to flip each time a packet hits it.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><polygon points="9,35 35,9 35,35" fill="rgba(255,255,255,.12)"/><line x1="9" y1="35" x2="35" y2="9" stroke="#e8ecf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Half-mirror.** The bright side reflects like a regular mirror, and the other side lets packets straight through. It can face any of four directions, and can follow a pattern of up to four orientations as packets hit it.
+<span class="pic"><img src="/img/lightyard-piece-half.png" alt="" loading="lazy"></span>**Half-mirror.** The bright side reflects like a regular mirror, and the other side lets packets straight through. It can face any of four directions, and can follow a pattern of up to four orientations as packets hit it.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><polygon points="22,8 37,34 7,34" fill="rgba(255,255,255,.08)" stroke="#cfd5e3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="7" y1="34" x2="37" y2="34" stroke="#e8ecf5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Prism.** A triangle with a flat base. It redirects packets that hit from any of the non-base sides to exit from the base. It also faces four directions, and can follow a pattern of up to four orientations as packets hit it.
+<span class="pic"><img src="/img/lightyard-piece-prism.png" alt="" loading="lazy"></span>**Prism.** A triangle with a flat base. It redirects packets that hit from any of the non-base sides to exit from the base. It also faces four directions, and can follow a pattern of up to four orientations as packets hit it.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><line x1="11" y1="33" x2="33" y2="11" stroke="#ff4d4d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="33" cy="33" r="5" fill="#28f0ff"/></svg></span>**Mirror colors.** Some puzzles let a mirror or half-mirror have a color. A packet reflects if it contains every component of the mirror's color, and passes straight through otherwise. For example:
+<span class="pic"><img src="/img/lightyard-piece-mirrorcolor.png" alt="" loading="lazy"></span><span class="pic"><img src="/img/lightyard-piece-halfcolor.png" alt="" loading="lazy"></span>**Mirror colors.** Some puzzles let a mirror or half-mirror have a color. A packet reflects if it contains every component of the mirror's color, and passes straight through otherwise. For example:
 
 - a <span class="sw" style="background:#ff4d4d"></span>red mirror reflects <span class="sw" style="background:#ff4d4d"></span>red, <span class="sw" style="background:#ffd94d"></span>yellow, <span class="sw" style="background:#e45cff"></span>magenta and <span class="sw" style="background:#f5f6fa"></span>white;
 - a <span class="sw" style="background:#28f0ff"></span>cyan mirror reflects <span class="sw" style="background:#28f0ff"></span>cyan and <span class="sw" style="background:#f5f6fa"></span>white and passes everything else;
@@ -77,9 +77,9 @@ Prisms can split and combine packets.
 
 Some pieces come with the puzzle and can't be moved. They sit on slightly lighter squares.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><circle cx="15" cy="22" r="6.5" fill="#ff4d4d"/><line x1="22" y1="22" x2="36" y2="22" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="31,17 37,22 31,27" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><rect x="21" y="12" width="16" height="20" rx="3" stroke="#cfd5e3" stroke-width="2.5" fill="none"/><line x1="6" y1="22" x2="23" y2="22" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="18,17 24,22 18,27" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="29" cy="37" r="2" fill="#4d4dfe"/><circle cx="35" cy="37" r="2" fill="#32e428"/></svg></span>**Emitters and receivers.** Described above.
+<span class="pic"><img src="/img/lightyard-piece-emitter.png" alt="" loading="lazy"></span><span class="pic"><img src="/img/lightyard-piece-receiver.png" alt="" loading="lazy"></span>**Emitters and receivers.** Described above.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><polygon points="22,7 35,22 22,37 9,22" fill="rgba(40,240,255,.22)" stroke="#28f0ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Crystals.**
+<span class="pic"><img src="/img/lightyard-piece-crystalclear.png" alt="" loading="lazy"></span><span class="pic"><img src="/img/lightyard-piece-crystal.png" alt="" loading="lazy"></span><span class="pic"><img src="/img/lightyard-piece-crystalblack.png" alt="" loading="lazy"></span>**Crystals.**
 
 - A crystal slows any packet passing through it to half speed.
 - Clear crystals leave the color unchanged.
@@ -87,14 +87,14 @@ Some pieces come with the puzzle and can't be moved. They sit on slightly lighte
 - Crystal with a color only let through packets that contain all of their color's components. The packet leaves as exactly the color of the crystal. So for example, a <span class="sw" style="background:#4d4dfe"></span>blue crystal will: absorb a <span class="sw" style="background:#ff4d4d"></span>red packet; pass through a <span class="sw" style="background:#4d4dfe"></span>blue packet; pass through a <span class="sw" style="background:#28f0ff"></span>cyan packet, transforming it to <span class="sw" style="background:#4d4dfe"></span>blue.
 - Some crystals have a durability number and crumble after that many packets hit them.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><defs><linearGradient id="tg"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".2" stop-color="#ffd94d"/><stop offset=".4" stop-color="#32e428"/><stop offset=".6" stop-color="#28f0ff"/><stop offset=".8" stop-color="#4d4dfe"/><stop offset="1" stop-color="#e45cff"/></linearGradient></defs><rect x="7" y="16" width="30" height="12" rx="3" fill="url(#tg)"/><polyline points="30,35 36,35" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Transformers.**
+<span class="pic"><img src="/img/lightyard-piece-transformer.png" alt="" loading="lazy"></span>**Transformers.**
 
 - A transformer moves a packet one step along the color spectrum, <span class="sw" style="background:#ff4d4d"></span>red, <span class="sw" style="background:#ffd94d"></span>yellow, <span class="sw" style="background:#32e428"></span>green, <span class="sw" style="background:#28f0ff"></span>cyan, <span class="sw" style="background:#4d4dfe"></span>blue, <span class="sw" style="background:#e45cff"></span>magenta, or the reverse, as its strip shows.
 - Packets passing through at the same time change independently and don't mix inside.
 - <span class="sw" style="background:#f5f6fa"></span>white has no place on the spectrum, and will fail if it hits a transformer.
 - A packet already at the end of the transformer's spectrum will fail if it hits the transformer.
 
-<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#2a3340"/><line x1="11" y1="33" x2="33" y2="11" stroke="#e8ecf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Other controls.**
+<span class="pic"><img src="/img/lightyard-piece-fixedmirror.png" alt="" loading="lazy"></span>**Other controls.**
 
 - A puzzle design can include pre-placed mirrors, half-mirrors, and prisms. These cannot be configured, moved, nor removed.
 
@@ -124,6 +124,8 @@ Open the gear button in the header for **Preferences**.
 - **Show element sequences** displays the programmed orientations of half-mirrors and prisms in small panes before a run, so you can see what each one will do next.
 - **Player name** is the name used in the solved-puzzle celebration.
 
+![Packets, a blue crystal, a red mirror and a cyan half-mirror, with colorblind mode off (top) and on (bottom).](/img/lightyard-colorblind.png "Colorblind mode off (top) and on (bottom): each packet, colored crystal and mirror color badge gets a letter.")
+
 These preferences are saved in your browser.
 
 ## Creating puzzles
@@ -150,7 +152,7 @@ The Online tab lets you browse daily, built-in and community puzzles. Other play
 
 ## The daily puzzle
 
-The Daily tab has a new puzzle each day. A day's puzzle opens at 10 pm Eastern the evening before and closes at midnight Eastern. Solve it before then and you earn a <span class="star gold">★</span> gold star; solve it after the deadline and the star is <span class="star blue">★</span> blue. Only gold stars count toward your streak, and the tab shows your current and longest streaks.
+The Daily tab has a new puzzle each day. A day's puzzle opens at 10 pm Eastern the evening before and closes at midnight Eastern. Solve it before then and you earn a <span class="star gold" style="color:#d99a00">★</span> gold star; solve it after the deadline and the star is <span class="star blue" style="color:#2f8fd8">★</span> blue. Only gold stars count toward your streak, and the tab shows your current and longest streaks.
 
 Daily stars and streaks are saved in your browser. Sign in with your email to carry them across devices. Once a day ends, its puzzle moves into the daily archive in the Online tab, along with everyone's solutions.
 
