@@ -157,3 +157,19 @@ figure.video.player video { aspect-ratio: 16 / 9; }
   .prose .dialogue .v1 { margin-left: 10%; }
   .prose .dialogue .v2 { margin-left: 20%; }
 }
+
+/* How-to swatches and icons */
+.sw { display: inline-block; width: 0.78em; height: 0.78em; border-radius: 3px; vertical-align: -0.05em; margin: 0 0.3em 0 0.08em; box-shadow: 0 0 0 1px rgba(0,0,0,.28); }
+.sw.big { width: 34px; height: 34px; border-radius: 8px; margin: 0 0 6px; display: block; }
+.palette { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px 6px; margin: 18px 0 22px; }
+.palette .chip { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--mono); font-size: 13px; line-height: 1.25; }
+.palette .chip b { font-weight: 600; }
+.palette .chip i { font-style: normal; font-size: 11px; opacity: .65; }
+@media (max-width: 600px) { .palette { grid-template-columns: repeat(4, 1fr); } }
+.pic { flex: none; width: 44px; height: 44px; }
+.pic svg { display: block; }
+p.piece { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 6px; }
+p.piece .pic:last-of-type { margin-right: 6px; }
+p.piece .pt { flex: 1; min-width: 0; padding-top: 2px; }
+.star.gold { color: #d99a00; }
+.star.blue { color: #2f8fd8; }

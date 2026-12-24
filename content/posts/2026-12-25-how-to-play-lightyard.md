@@ -7,15 +7,15 @@ thumb: /img/lightyard-sizzle-poster.jpg
 ---
 :::play Lightyard | Pick a puzzle, place mirrors, press play. The ? button has the full rules. Opens in a new tab. | /lightyard.html
 
-Lightyard is a puzzle game about guiding packets of colored light. This page covers the rules, every piece on the board, and the extras: creating puzzles, sharing them, and the daily puzzle. The ? button inside the game has the same rules in more detail. For the story of how the game got built, read [Building Lightyard](/posts/building-lightyard/).
+Lightyard is a puzzle game about guiding packets of colored light. This page covers the rules, the pieces on the board, and the extras: creating puzzles, sharing them, and the daily puzzle. The ? button inside the game also lists the rules. For the story of how the game got built, read [Building Lightyard](/posts/building-lightyard/).
 
 :::player /img/lightyard-sizzle.mp4 | /img/lightyard-sizzle-poster.jpg | A tour of Lightyard. Press play, turn the sound on, or go full screen.
 
 ## The goal
 
-Each puzzle is a grid with at least one **emitter** and one **receiver**. An emitter sends out a fixed sequence of colored packets of light when the run starts. A receiver wants a particular sequence of colored packets to arrive. You place pieces on the board so that every receiver gets exactly what it wants, in order, with nothing left over.
+Each puzzle is a grid with **emitter(s)** and **receiver(s)**. An emitter sends out a fixed sequence of colored packets of light when the run starts. The packets all travel at the same speed: one square per tick, unless they are slowed down passing through a crystal (see below). A receiver wants a particular sequence of colored packets to arrive. You place pieces on the board so that every receiver gets exactly what it wants, in order, with nothing left over.
 
-You place pieces, press play, and watch. A failed packet is marked where it went wrong, and the rest of the packets keep going so you can see everything that happens in the run. The speed slider changes playback rate, Step advances one square at a time, and Reset takes you back to the start.
+You place pieces, press play, and watch. A failed packet is marked where it went wrong, and the rest of the packets keep going so you can see everything that happens in the run. The speed slider changes playback rate, Step advances one square at a time, and Reset takes you back to the start, to try the run as many times as you need.
 
 A receiver can accept packets from more than one side. It cycles through its enabled sides clockwise (north, east, south, west), skipping any that are off, and each packet has to arrive from the side that is next in line. A receiver with north and east enabled, wanting red, green, blue, needs red from the north, green from the east, then blue from the north. The next entry side is highlighted on the board.
 
@@ -23,48 +23,88 @@ A receiver can accept packets from more than one side. It cycles through its ena
 
 Packets come in seven colors: red, green and blue; yellow (red and green), magenta (red and blue) and cyan (green and blue); and white, which has all three primaries.
 
+<div class="palette"><span class="chip"><span class="sw big" style="background:#ff4d4d"></span><b>Red</b><i>primary</i></span><span class="chip"><span class="sw big" style="background:#32e428"></span><b>Green</b><i>primary</i></span><span class="chip"><span class="sw big" style="background:#4d4dfe"></span><b>Blue</b><i>primary</i></span><span class="chip"><span class="sw big" style="background:#ffd94d"></span><b>Yellow</b><i>red + green</i></span><span class="chip"><span class="sw big" style="background:#e45cff"></span><b>Magenta</b><i>red + blue</i></span><span class="chip"><span class="sw big" style="background:#28f0ff"></span><b>Cyan</b><i>green + blue</i></span><span class="chip"><span class="sw big" style="background:#f5f6fa"></span><b>White</b><i>all three</i></span></div>
+
+Crossing blends colors. Send two packets through the same square on the same tick and they come out with their colors combined. Timing matters, so one packet will often need a longer path.
 When two packets meet or cross at the same time, both take on the union of their colors:
 
-- Red meets blue: both become magenta.
-- Red meets green: both become yellow.
-- Green meets blue: both become cyan.
-- Magenta meets green: both become white.
-- Magenta meets red: both stay magenta, since red is already part of magenta.
-- White meets anything: both become white.
-
-Crossing is the main way to blend colors. Send two packets through the same square on the same tick and they come out changed. Timing matters, which is why the second packet sometimes needs a longer path.
-
-## Splitting and combining packets
-
-Two things combine packets, and one thing splits them.
-
-- **Merging.** Packets that arrive at the same mirror face together merge into one packet with the combined color. A prism merges packets that arrive on its non-base sides in the same way, and the result leaves through the base.
-- **Splitting.** A packet that hits the flat base of a prism splits in two. Primaries and white become two copies of themselves; a secondary color splits into its two components, so magenta becomes blue and red.
-- **Crossing without merging.** Packets that reflect off opposite faces of a regular mirror at the same time stay separate and keep their own colors.
+- <span class="sw" style="background:#ff4d4d"></span>red meets <span class="sw" style="background:#4d4dfe"></span>blue: both become <span class="sw" style="background:#e45cff"></span>magenta.
+- <span class="sw" style="background:#ff4d4d"></span>red meets <span class="sw" style="background:#32e428"></span>green: both become <span class="sw" style="background:#ffd94d"></span>yellow.
+- <span class="sw" style="background:#32e428"></span>green meets <span class="sw" style="background:#4d4dfe"></span>blue: both become <span class="sw" style="background:#28f0ff"></span>cyan.
+- <span class="sw" style="background:#e45cff"></span>magenta meets <span class="sw" style="background:#32e428"></span>green: both become <span class="sw" style="background:#f5f6fa"></span>white.
+- <span class="sw" style="background:#e45cff"></span>magenta meets <span class="sw" style="background:#ff4d4d"></span>red: both become <span class="sw" style="background:#e45cff"></span>magenta, since red is already part of magenta.
+- <span class="sw" style="background:#f5f6fa"></span>white meets anything: both become <span class="sw" style="background:#f5f6fa"></span>white.
 
 ## The pieces you place
 
-- **Mirror.** Reflects a packet 90°. It has two orientations, and can optionally flip each time a packet hits it.
-- **Half-mirror.** One side reflects and the other lets packets straight through. The bright line is the reflective side. It can face any of four directions, and can follow a pattern of up to four orientations as packets hit it.
-- **Prism.** A triangle with a flat base. It splits packets that hit the base and merges packets that come in from the other sides. It also faces four directions, with the same optional orientation pattern.
-- **Mirror colors.** Some puzzles let a mirror or half-mirror reflect only one color. A packet reflects if it contains every component of that color, and passes straight through otherwise. A red mirror reflects red, yellow, magenta and white; a white mirror reflects only white. The mirror never changes the packet's color.
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><line x1="11" y1="33" x2="33" y2="11" stroke="#e8ecf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Mirror.** Reflects a packet 90°. It has two possible orientations, you choose which, and you can optionally set it to flip each time a packet hits it.
 
-Each puzzle says which tools you get. Regular mirrors are always available; half-mirrors, prisms and mirror colors can each be turned off by the puzzle's designer.
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><polygon points="9,35 35,9 35,35" fill="rgba(255,255,255,.12)"/><line x1="9" y1="35" x2="35" y2="9" stroke="#e8ecf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Half-mirror.** The bright side reflects like a regular mirror, and the other side lets packets straight through. It can face any of four directions, and can follow a pattern of up to four orientations as packets hit it.
+
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><polygon points="22,8 37,34 7,34" fill="rgba(255,255,255,.08)" stroke="#cfd5e3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="7" y1="34" x2="37" y2="34" stroke="#e8ecf5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Prism.** A triangle with a flat base. It redirects packets that hit from any of the non-base sides to exit from the base. It also faces four directions, and can follow a pattern of up to four orientations as packets hit it.
+
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><line x1="11" y1="33" x2="33" y2="11" stroke="#ff4d4d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="33" cy="33" r="5" fill="#28f0ff"/></svg></span>**Mirror colors.** Some puzzles let a mirror or half-mirror have a color. A packet reflects if it contains every component of the mirror's color, and passes straight through otherwise. For example:
+
+- a <span class="sw" style="background:#ff4d4d"></span>red mirror reflects <span class="sw" style="background:#ff4d4d"></span>red, <span class="sw" style="background:#ffd94d"></span>yellow, <span class="sw" style="background:#e45cff"></span>magenta and <span class="sw" style="background:#f5f6fa"></span>white;
+- a <span class="sw" style="background:#28f0ff"></span>cyan mirror reflects <span class="sw" style="background:#28f0ff"></span>cyan and <span class="sw" style="background:#f5f6fa"></span>white and passes everything else;
+- a <span class="sw" style="background:#f5f6fa"></span>white mirror reflects only <span class="sw" style="background:#f5f6fa"></span>white.
+
+The mirror doesn't change the packet's color.
+
+Each puzzle says which tools you get. Regular mirrors are always available; half-mirrors, prisms and mirror colors can each be turned off in the puzzle's design.
+
+## Splitting and combining packets
+
+Half-mirrors can combine packets.
+
+Prisms can split and combine packets.
+
+**Merging.**
+
+- Merging combines colors the same way crossing packets does.
+- Packets that arrive at a prism from its non-base sides at the same time emerge from its base combined. Up to three packets can be merged this way.
+- Packets that arrive at the reflective side and back of a half-mirror at the same time and emerging in the same direction will combine. Two sets of two packets can be merged this way in a single tick.
+
+**Splitting.**
+
+- A packet that hits the flat base of a prism splits in two, coming out the two non-base sides.
+- Primaries and white become two copies of themselves.
+- Secondary colors split into their two components, so for example <span class="sw" style="background:#e45cff"></span>magenta becomes <span class="sw" style="background:#4d4dfe"></span>blue and <span class="sw" style="background:#ff4d4d"></span>red.
+
+**Passing without merging.** Packets that reflect off opposite faces of a regular mirror at the same time stay separate and keep their own colors.
 
 ## What's already on the board
 
 Some pieces come with the puzzle and can't be moved. They sit on slightly lighter squares.
 
-- **Emitters and receivers**, described above.
-- **Crystals.** A crystal slows any packet passing through it to half speed. A clear crystal leaves the color alone. A black crystal absorbs everything. A colored crystal only lets through packets that contain all of its color's components, and the packet leaves as exactly that color, so a cyan packet entering a blue crystal comes out blue. Everything else is absorbed. Some crystals have a durability number and crumble after that many packets.
-- **Transformers.** A transformer moves a packet one step along the color spectrum, red, yellow, green, cyan, blue, magenta, or the reverse, as its strip shows. Packets passing through at the same time change independently and don't mix inside. White has no place on the spectrum, and neither does a packet already at the end of it.
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><circle cx="15" cy="22" r="6.5" fill="#ff4d4d"/><line x1="22" y1="22" x2="36" y2="22" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="31,17 37,22 31,27" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><rect x="21" y="12" width="16" height="20" rx="3" stroke="#cfd5e3" stroke-width="2.5" fill="none"/><line x1="6" y1="22" x2="23" y2="22" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="18,17 24,22 18,27" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="29" cy="37" r="2" fill="#4d4dfe"/><circle cx="35" cy="37" r="2" fill="#32e428"/></svg></span>**Emitters and receivers.** Described above.
+
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><polygon points="22,7 35,22 22,37 9,22" fill="rgba(40,240,255,.22)" stroke="#28f0ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Crystals.**
+
+- A crystal slows any packet passing through it to half speed.
+- Clear crystals leave the color unchanged.
+- Black crystals absorb everything, removing the packet from the board. For some puzzles this is a failure; for others it's a key part of the solution.
+- Crystal with a color only let through packets that contain all of their color's components. The packet leaves as exactly the color of the crystal. So for example, a <span class="sw" style="background:#4d4dfe"></span>blue crystal will: absorb a <span class="sw" style="background:#ff4d4d"></span>red packet; pass through a <span class="sw" style="background:#4d4dfe"></span>blue packet; pass through a <span class="sw" style="background:#28f0ff"></span>cyan packet, transforming it to <span class="sw" style="background:#4d4dfe"></span>blue.
+- Some crystals have a durability number and crumble after that many packets hit them.
+
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#131820"/><defs><linearGradient id="tg"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".2" stop-color="#ffd94d"/><stop offset=".4" stop-color="#32e428"/><stop offset=".6" stop-color="#28f0ff"/><stop offset=".8" stop-color="#4d4dfe"/><stop offset="1" stop-color="#e45cff"/></linearGradient></defs><rect x="7" y="16" width="30" height="12" rx="3" fill="url(#tg)"/><polyline points="30,35 36,35" stroke="#e8ecf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Transformers.**
+
+- A transformer moves a packet one step along the color spectrum, <span class="sw" style="background:#ff4d4d"></span>red, <span class="sw" style="background:#ffd94d"></span>yellow, <span class="sw" style="background:#32e428"></span>green, <span class="sw" style="background:#28f0ff"></span>cyan, <span class="sw" style="background:#4d4dfe"></span>blue, <span class="sw" style="background:#e45cff"></span>magenta, or the reverse, as its strip shows.
+- Packets passing through at the same time change independently and don't mix inside.
+- <span class="sw" style="background:#f5f6fa"></span>white has no place on the spectrum, and will fail if it hits a transformer.
+- A packet already at the end of the transformer's spectrum will fail if it hits the transformer.
+
+<span class="pic"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#2a3340"/><line x1="11" y1="33" x2="33" y2="11" stroke="#e8ecf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>**Other controls.**
+
+- A puzzle design can include pre-placed mirrors, half-mirrors, and prisms. These cannot be configured, moved, nor removed.
+
 
 ## How a run fails
 
 A run fails if a packet hits an emitter, leaves the board, enters a receiver from the wrong side, or arrives at a receiver in the wrong color. Packets left over after every receiver is full also count as a failure. Some puzzles add their own rules:
 
 - **No Interactions:** packets can't mix or merge at all, even when they are the same color.
-- **Strict Count:** the number of packets can't change through merging, splitting or absorption.
+- **Strict Count:** the number of packets can't change through merging, splitting or absorption. Note that it is possible to merge two packets while splitting another to maintain the count.
 - **Strict Crystals:** a crystal can't absorb any packet.
 
 ## Solving
@@ -95,7 +135,7 @@ Switch to Create mode to design your own. Puzzles are organized into sets, and y
 - Setup also holds the rule switches (No Interactions, Strict Count, Strict Crystals) and which solution tools players get.
 - **Try It Now** opens a fresh solution on your puzzle so you can test it right away.
 
-Built-in puzzles are read-only, but you can clone one into your own set and change it.
+Built-in puzzles are read-only, but you can clone one into your own set and change the clone.
 
 ## Sharing puzzles and solutions
 
@@ -110,7 +150,7 @@ The Online tab lets you browse daily, built-in and community puzzles. Other play
 
 ## The daily puzzle
 
-The Daily tab has a new puzzle each day. A day's puzzle opens at 10 pm Eastern the evening before and closes at midnight Eastern. Solve it before then and you earn a gold star; solve it after the deadline and the star is blue. Only gold stars count toward your streak, and the tab shows your current and longest streaks.
+The Daily tab has a new puzzle each day. A day's puzzle opens at 10 pm Eastern the evening before and closes at midnight Eastern. Solve it before then and you earn a <span class="star gold">★</span> gold star; solve it after the deadline and the star is <span class="star blue">★</span> blue. Only gold stars count toward your streak, and the tab shows your current and longest streaks.
 
 Daily stars and streaks are saved in your browser. Sign in with your email to carry them across devices. Once a day ends, its puzzle moves into the daily archive in the Online tab, along with everyone's solutions.
 
