@@ -46,10 +46,11 @@ def load_posts(drafts=False):
             slug=slug, title=meta["title"], date=datetime.date.fromisoformat(meta["date"]),
             topic=meta["topic"], dek=meta.get("dek", ""), pinned=meta.get("pinned", "").lower() == "true",
             thumb=meta.get("thumb"), hero=meta.get("hero"), hero_caption=meta.get("hero_caption", ""),
-            signoff=meta.get("signoff", ""), needs_review=meta.get("needs_review", ""),
+            signoff=meta.get("signoff", ""), also=[x.strip() for x in meta.get("also", "").split(",") if x.strip()], needs_review=meta.get("needs_review", ""),
             legacy=legacy, body=body, src=p.name, time=meta.get("time","00:00"),
         )
         assert post["topic"] in TOPICS, f"{p.name}: unknown topic {post['topic']}"
+        assert all(a in TOPICS for a in post["also"]), f"{p.name}: unknown 'also' topic"
         post["url"] = legacy if legacy else f"/posts/{slug}/"
         post["external"] = bool(legacy and legacy.startswith("http"))
         words = len(re.findall(r"\w+", body))
@@ -72,6 +73,12 @@ def render_md(body):
         return (f'<figure class="video"><video src="{E(src)}" poster="{E(poster)}" autoplay loop muted playsinline controls preload="metadata"></video>'
                 f'<figcaption>{E(cap)}</figcaption></figure>')
     body = re.sub(r"^:::video (.+)$", video, body, flags=re.M)
+
+    def player(m):
+        src, poster, cap = [x.strip() for x in m.group(1).split("|")]
+        return (f'<figure class="video player"><video src="{E(src)}" poster="{E(poster)}" playsinline controls preload="none"></video>'
+                f'<figcaption>{E(cap)}</figcaption></figure>')
+    body = re.sub(r"^:::player (.+)$", player, body, flags=re.M)
     out = markdown.markdown(body, extensions=["fenced_code", "tables", "sane_lists", "smarty"])
     # images -> figures
     def fig(m):
@@ -209,7 +216,7 @@ def build_home(posts):
 
 
 def build_topic(t, posts):
-    mine = [p for p in posts if p["topic"] == t["slug"]]
+    mine = [p for p in posts if p["topic"] == t["slug"] or t["slug"] in p["also"]]
     h = head(t["name"], t["description"], f"/{t['slug']}/") + masthead(t["slug"])
     h += (f'<div class="head"><div class="kicker">Topic</div><h1>{E(t["name"])}</h1>'
           f'<p class="desc">{E(t["description"])}</p></div>\n')

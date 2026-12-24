@@ -12,6 +12,10 @@ In Lightyard you position mirrors and other controls to guide packets of light f
 
 You place mirrors, half-mirrors, and prisms to guide packets of colored light from emitters to receivers. Each emitter gives a determined sequence of colors, and each receiver wants a specific sequence of colors. Those sequences can be in a different order, or different colors completely, and you have to find ways to get the receivers what they want.
 
+:::player /img/lightyard-sizzle.mp4 | /img/lightyard-sizzle-poster.jpg | A tour of Lightyard. Press play, turn the sound on, or go full screen.
+
+New to the game? [How to Play Lightyard](/posts/how-to-play-lightyard/) covers the rules, the pieces, and the daily puzzle.
+
 :::video /img/lightyard.mp4 | /img/lightyard-board.png | A puzzle being solved: packets of light run from the emitters to the receivers.
 
 ## Mixing light
@@ -24,7 +28,7 @@ Lightyard comes with many puzzles built in, and you can create your own and shar
 
 ## Building Lightyard
 
-I initiated Lightyard in Claude, one-shotting the initial gameplay with emitters, receivers, mirrors and prisms; design mode and play mode. Here's [the prompt I used](/prompts/lightyard-first-prompt.txt).
+I initiated Lightyard in Claude, one-shotting the initial gameplay with emitters, receivers, mirrors and prisms; design mode and play mode. The whole story, including that first prompt, is in [Building Lightyard](/posts/building-lightyard/).
 
 That prompt worked, and produced a working app, but if you try Lightyard now, you will immediately see that a lot has changed since that first implementation. As I've built and solved puzzles and tried things out, I've iterated well over 100 times. I started with Claude, but I've taken the app to ChatGPT and gone back and forth at various times.
 

@@ -2,6 +2,7 @@
 title: Building Lightyard
 date: 2026-12-13
 topic: ai
+also: coding
 dek: One prompt, a lot of iterations, two AIs, and a small server. How Lightyard grew from a one-shot prototype into a game with verified leaderboards and a puzzle of the day.
 hero: /img/building-lightyard-splash.jpg
 thumb: /img/building-lightyard-splash.jpg
