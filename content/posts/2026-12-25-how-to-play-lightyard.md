@@ -73,7 +73,18 @@ Open the game, pick a puzzle in Solve mode, and choose New Solution. Pick a piec
 
 A solved puzzle gets a star, and the game records how many pieces you used and how many ticks the run took. Some puzzles show goals for both, and you can try to beat them. Each puzzle can hold many solutions, so you can keep an old attempt around while you try another idea. Undo and redo cover everything you do on the board.
 
-The gear menu has a few settings: your player name, a colorblind mode that labels packets with letters, sound, and an option to show the sequences programmed into half-mirrors and prisms before a run.
+The gear menu holds your settings. See Colorblind mode and Sound below.
+
+## Colorblind mode and sound
+
+Open the gear button in the header for **Preferences**.
+
+- **Colorblind mode** adds a letter to each moving packet, each colored crystal, and each mirror color badge, so every color can be identified by its letter as well as its hue. Emitter and receiver sequences show color letters when their configuration is open.
+- **Sound** turns on audio for packet interactions and for the celebration when you solve a puzzle. The copy on this site starts with sound on; switch it off in Preferences any time.
+- **Show element sequences** displays the programmed orientations of half-mirrors and prisms in small panes before a run, so you can see what each one will do next.
+- **Player name** is the name used in the solved-puzzle celebration.
+
+These preferences are saved in your browser.
 
 ## Creating puzzles
 
